@@ -1,0 +1,477 @@
+/* ===============================================
+   FARRAZONE - SOPORTE FAQ RESERVADOR STYLES
+   Diseño con Detalles del Proyecto
+   =============================================== */
+
+:root {
+    /* === COLORES DEL PROYECTO === */
+    --raisin-black: #1E1F26;
+    --white: #F9F9F9;
+    --rose: #FF007F;
+    --grape: #6A0DAD;
+    --gold: #FFD700;
+    
+    /* === COLORES ADICIONALES === */
+    --color-primary: #ff007f;
+    --color-secondary: #6a0dad;
+    --color-accent: #ffd700;
+    --color-dark: #1e1f26;
+    --color-light: #f9f9f9;
+    
+    /* === GRADIENTES === */
+    --gradient-primary: linear-gradient(135deg, var(--rose), var(--grape));
+    --gradient-accent: linear-gradient(135deg, var(--gold), #ffed4e);
+    --gradient-card: linear-gradient(135deg, var(--rose) 0%, var(--grape) 100%);
+    
+    /* === SOMBRAS === */
+    --shadow-card: 0 8px 24px rgba(0, 0, 0, 0.15);
+    --shadow-hover: 0 12px 28px rgba(0, 0, 0, 0.2);
+    --shadow-glow: 0 0 20px rgba(255, 0, 127, 0.3);
+    
+    /* === TRANSICIONES === */
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-bounce: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* === ESTILOS BASE === */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: var(--raisin-black);
+    background-image: 
+        radial-gradient(circle at 20% 50%, rgba(255, 0, 127, 0.1) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, rgba(106, 13, 173, 0.1) 0%, transparent 50%);
+    color: var(--white);
+    padding: 2rem;
+    line-height: 1.6;
+    min-height: 100vh;
+}
+
+/* === SCROLLBAR PERSONALIZADO === */
+::-webkit-scrollbar {
+    width: 12px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--raisin-black);
+    border-radius: 6px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--gradient-primary);
+    border-radius: 6px;
+    border: 2px solid var(--raisin-black);
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(135deg, var(--grape), var(--rose));
+}
+
+/* === ANIMACIONES === */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes shimmer {
+    0% { background-position: -200% center; }
+    100% { background-position: 200% center; }
+}
+
+@keyframes pulse-glow {
+    0%, 100% { box-shadow: var(--shadow-card); }
+    50% { box-shadow: var(--shadow-glow); }
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-5px); }
+}
+
+/* === NAVBAR Y FOOTER CONSISTENCIA === */
+.navbar {
+    border-bottom: 2px solid var(--color-accent);
+}
+
+.footer {
+    border-top: 2px solid var(--color-accent);
+    background-color: #ffffff;
+    color: #333333;
+}
+
+/* === TÍTULOS CON DETALLES === */
+h1 {
+    text-align: center;
+    color: var(--rose);
+    margin-bottom: 2.5rem;
+    font-size: 2.5rem;
+    font-weight: 700;
+    position: relative;
+    animation: fadeInUp 0.8s ease-out;
+}
+
+h1::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 150px;
+    height: 150px;
+    background: var(--gradient-primary);
+    border-radius: 50%;
+    filter: blur(80px);
+    opacity: 0.2;
+    z-index: -1;
+    animation: float 4s ease-in-out infinite;
+}
+
+h1::after {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80px;
+    height: 3px;
+    background: var(--gradient-primary);
+    border-radius: 2px;
+}
+
+h2 {
+    color: var(--rose);
+    border-left: 6px solid var(--gold);
+    padding-left: 1rem;
+    margin: 3rem 0 1rem;
+    font-size: 1.8rem;
+    position: relative;
+    animation: fadeInUp 0.8s ease-out 0.2s both;
+}
+
+h2::before {
+    content: '';
+    position: absolute;
+    left: -6px;
+    top: 0;
+    width: 6px;
+    height: 100%;
+    background: var(--gradient-accent);
+    border-radius: 0 3px 3px 0;
+}
+
+h2::after {
+    content: '';
+    position: absolute;
+    left: 8px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 6px;
+    height: 6px;
+    background: var(--rose);
+    border-radius: 50%;
+    box-shadow: 0 0 8px var(--rose);
+}
+
+/* === TARJETAS FAQ DESTACADAS === */
+.faq-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 2rem;
+    margin-bottom: 3rem;
+    animation: fadeInUp 0.8s ease-out 0.4s both;
+}
+
+.faq-card {
+    background: var(--white);
+    width: 320px;
+    border-radius: 16px;
+    box-shadow: var(--shadow-card);
+    overflow: hidden;
+    transition: var(--transition-smooth);
+    color: var(--raisin-black);
+    position: relative;
+    backdrop-filter: blur(10px);
+}
+
+.faq-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: var(--gradient-card);
+}
+
+.faq-card:hover {
+    transform: translateY(-8px) scale(1.02);
+    box-shadow: var(--shadow-hover);
+    animation: pulse-glow 2s infinite;
+}
+
+.faq-card img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    transition: var(--transition-smooth);
+}
+
+.faq-card:hover img {
+    transform: scale(1.05);
+    filter: brightness(1.1);
+}
+
+.faq-card .content {
+    padding: 1.5rem;
+    position: relative;
+}
+
+.faq-card h3 {
+    font-size: 1.2rem;
+    color: var(--rose);
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+    position: relative;
+}
+
+.faq-card h3::after {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: var(--gradient-primary);
+    transition: width 0.3s ease;
+}
+
+.faq-card:hover h3::after {
+    width: 100%;
+}
+
+.faq-card p {
+    font-size: 0.95rem;
+    color: #333;
+    line-height: 1.5;
+}
+
+/* === SECCIONES COLAPSABLES === */
+.faq-section {
+    margin-bottom: 2rem;
+    animation: fadeInUp 0.8s ease-out 0.6s both;
+}
+
+.faq-item {
+    background: linear-gradient(135deg, var(--grape) 0%, rgba(106, 13, 173, 0.9) 100%);
+    border-radius: 12px;
+    margin-bottom: 1rem;
+    overflow: hidden;
+    box-shadow: var(--shadow-card);
+    transition: var(--transition-smooth);
+    position: relative;
+    backdrop-filter: blur(10px);
+}
+
+.faq-item::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: var(--gradient-primary);
+}
+
+.faq-item:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-hover);
+}
+
+.faq-question {
+    background: linear-gradient(135deg, var(--raisin-black) 0%, rgba(30, 31, 38, 0.95) 100%);
+    color: var(--white);
+    padding: 1rem 1.2rem;
+    cursor: pointer;
+    font-weight: bold;
+    position: relative;
+    transition: var(--transition-smooth);
+    border: none;
+    width: 100%;
+    text-align: left;
+}
+
+.faq-question:hover {
+    background: var(--gradient-primary);
+    color: white;
+}
+
+.faq-question::after {
+    content: '+';
+    position: absolute;
+    right: 1.2rem;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 1.2rem;
+    font-weight: bold;
+    transition: var(--transition-bounce);
+    color: var(--gold);
+}
+
+.faq-question.active::after {
+    content: '−';
+    transform: translateY(-50%) rotate(180deg);
+    color: var(--white);
+}
+
+.faq-answer {
+    display: none;
+    padding: 1rem 1.2rem;
+    background: linear-gradient(135deg, var(--raisin-black) 0%, rgba(30, 31, 38, 0.98) 100%);
+    color: var(--white);
+    transition: var(--transition-smooth);
+    font-size: 0.95rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    line-height: 1.6;
+}
+
+/* === GRID FAQ === */
+.faq-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2rem;
+    justify-content: center;
+    margin-top: 2rem;
+    margin-bottom: 4rem;
+    animation: fadeInUp 0.8s ease-out 0.8s both;
+}
+
+.faq-grid .faq-card {
+    background-color: var(--white);
+    color: var(--raisin-black);
+    border-radius: 16px;
+    padding: 1.5rem;
+    width: 300px;
+    box-shadow: var(--shadow-card);
+    transition: var(--transition-smooth);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+    backdrop-filter: blur(10px);
+}
+
+.faq-grid .faq-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: var(--gradient-card);
+    border-radius: 16px 16px 0 0;
+}
+
+.faq-grid .faq-card:hover {
+    transform: translateY(-8px) scale(1.02);
+    box-shadow: var(--shadow-hover);
+    animation: pulse-glow 2s infinite;
+}
+
+.faq-grid .faq-card h3 {
+    color: var(--rose);
+    font-size: 1.2rem;
+    margin-bottom: 0.75rem;
+    font-weight: 600;
+    position: relative;
+}
+
+.faq-grid .faq-card h3::after {
+    content: '';
+    position: absolute;
+    bottom: -8px;
+    left: 0;
+    width: 0;
+    height: 3px;
+    background: var(--gradient-primary);
+    transition: width 0.3s ease;
+    border-radius: 2px;
+}
+
+.faq-grid .faq-card:hover h3::after {
+    width: 100%;
+}
+
+.faq-grid .faq-card p {
+    font-size: 0.95rem;
+    color: #333;
+    line-height: 1.5;
+}
+
+/* === RESPONSIVE === */
+@media (max-width: 768px) {
+    body {
+        padding: 1rem;
+    }
+    
+    .faq-card,
+    .faq-grid .faq-card {
+        width: 100%;
+        max-width: 100%;
+    }
+
+    h1 {
+        font-size: 2rem;
+    }
+
+    h2 {
+        font-size: 1.4rem;
+        margin: 2rem 0 1rem;
+    }
+    
+    .faq-container,
+    .faq-grid {
+        gap: 1.5rem;
+    }
+    
+    .faq-question {
+        padding: 1rem 1.2rem;
+        font-size: 0.95rem;
+    }
+    
+    .faq-answer {
+        padding: 1rem 1.2rem;
+        font-size: 0.9rem;
+    }
+}
+
+@media (max-width: 480px) {
+    h1 {
+        font-size: 1.8rem;
+    }
+    
+    h1::before {
+        width: 120px;
+        height: 120px;
+    }
+    
+    h2 {
+        font-size: 1.2rem;
+    }
+    
+    .faq-card .content,
+    .faq-grid .faq-card {
+        padding: 1.2rem;
+    }
+}

@@ -1,0 +1,62 @@
+{% extends 'base-reservador.html' %}
+{% load humanize %}
+
+{% block title %}Pago Aprobado - FarraZone{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card border-0 shadow">
+                <div class="card-header bg-success text-white text-center">
+                    <h2 class="mb-0"><i class="fas fa-check-circle me-2"></i> ¡Pago Aprobado!</h2>
+                </div>
+                <div class="card-body text-center p-5">
+                    <div class="mb-4">
+                        <div class="d-inline-flex align-items-center justify-content-center rounded-circle bg-success bg-opacity-10 mb-3" style="width: 100px; height: 100px;">
+                            <i class="fas fa-check text-success" style="font-size: 3rem;"></i>
+                        </div>
+                        <h3 class="mb-3">¡Gracias por tu pago!</h3>
+                        <p class="lead">Tu reserva ha sido confirmada exitosamente.</p>
+                    </div>
+
+                    <div class="alert alert-success">
+                        <h5 class="alert-heading">Detalles del pago:</h5>
+                        <hr>
+                        <div class="row text-start">
+                            <div class="col-md-6">
+                                <p class="mb-1"><strong>Número de pago:</strong></p>
+                                <p class="mb-1"><strong>Número de reserva:</strong></p>
+                                <p class="mb-1"><strong>Fecha del pago:</strong></p>
+                                <p class="mb-1"><strong>Método de pago:</strong></p>
+                                <p class="mb-1"><strong>Monto total:</strong></p>
+                            </div>
+                            <div class="col-md-6">
+                                <p class="mb-1">#{{ pago.id }}</p>
+                                <p class="mb-1">#{{ pago.reserva.id }}</p>
+                                <p class="mb-1">{{ pago.fecha_creacion|date:"d/m/Y H:i" }}</p>
+                                <p class="mb-1">{{ pago.metodo_pago.get_nombre_display }}</p>
+                                <p class="mb-1">${{ pago.monto|floatformat:0|intcomma }}</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-4">
+                        <p>Hemos enviado un correo con los detalles de tu reserva a <strong>{{ pago.reserva.reservador.usuario.email }}</strong>.</p>
+                        <p>Si tienes alguna pregunta, no dudes en <a href="#">contactarnos</a>.</p>
+                    </div>
+
+                    <div class="d-grid gap-2 d-md-flex justify-content-center mt-4">
+                        <a href="{% url 'reservations:reserva_detail' pago.reserva.id %}" class="btn btn-primary me-md-2">
+                            <i class="fas fa-calendar-check me-1"></i> Ver mi reserva
+                        </a>
+                        <a href="{% url 'payments:factura_detail' pago.reserva.id %}" class="btn btn-outline-secondary">
+                            <i class="fas fa-file-invoice me-1"></i> Ver factura
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

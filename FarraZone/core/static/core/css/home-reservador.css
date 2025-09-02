@@ -1,0 +1,1698 @@
+/* Variables */
+:root {
+  --primary-color: #ff007f;
+  --secondary-color: #6a0dad;
+  --accent-color: #ffd700;
+  --dark-color: #1a1a1a;
+  --darker-color: #0f0f0f;
+  --light-color: #ffffff;
+  --muted-color: #888888;
+  
+  /* Gradientes */
+  --gradient-primary: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+  --gradient-dark: linear-gradient(135deg, #1a1a1a, #2d2d2d);
+  --gradient-card: linear-gradient(145deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.05));
+  
+  /* Sombras */
+  --shadow-glow: 0 0 20px rgba(255, 0, 127, 0.3);
+  --shadow-card: 0 8px 32px rgba(0, 0, 0, 0.3);
+  --shadow-hover: 0 12px 40px rgba(255, 0, 127, 0.2);
+  
+  /* Transiciones */
+  --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-bounce: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+/* Estilos base */
+body {
+  background: var(--dark-color);
+  color: var(--light-color);
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  font-size: 1.1rem;
+  line-height: 1.6;
+}
+
+/* Scrollbar personalizado */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--darker-color);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--gradient-primary);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(135deg, #ff1a8c, #7d1aff);
+}
+
+/* Hero Section */
+.hero-section {
+  background: var(--gradient-primary);
+  color: white;
+  margin-top: -76px;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-section::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.05'%3E%3Ccircle cx='30' cy='30' r='2'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  animation: backgroundPulse 4s ease-in-out infinite;
+}
+
+@keyframes backgroundPulse {
+  0%, 100% { opacity: 0.3; }
+  50% { opacity: 0.6; }
+}
+
+.hero-section h1 {
+  margin-bottom: 2rem;
+  text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.7);
+  font-size: 3.5rem;
+  font-weight: 700;
+  position: relative;
+  z-index: 2;
+}
+
+.hero-section .lead {
+  text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.6);
+  font-size: 1.5rem;
+  position: relative;
+  z-index: 2;
+}
+
+/* Hero Image */
+.hero-image {
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  min-height: 750px;
+  width: 100%;
+  position: relative;
+  height: 500px;
+  border-radius: 0 0 30px 30px;
+  overflow: hidden;
+}
+
+.hero-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(45deg, rgba(255, 0, 127, 0.4), rgba(106, 13, 173, 0.6));
+  display: flex;
+  align-items: flex-end;
+  padding-bottom: 4rem;
+}
+
+/* Cards */
+.feature-card, .step-card {
+  background: var(--gradient-card);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 20px;
+  box-shadow: var(--shadow-card);
+  transition: var(--transition-smooth);
+  position: relative;
+  overflow: hidden;
+}
+
+.feature-card::before, .step-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: var(--gradient-primary);
+  transform: scaleX(0);
+  transition: var(--transition-smooth);
+}
+
+.feature-card:hover, .step-card:hover {
+  transform: translateY(-10px) scale(1.02);
+  box-shadow: var(--shadow-hover);
+  border-color: rgba(255, 0, 127, 0.3);
+}
+
+.feature-card:hover::before, .step-card:hover::before {
+  transform: scaleX(1);
+}
+
+/* Step Number */
+.step-number {
+  width: 80px;
+  height: 80px;
+  background: var(--gradient-primary);
+  border-radius: 50%;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 20px;
+  font-size: 32px;
+  font-weight: bold;
+  box-shadow: var(--shadow-glow);
+  position: relative;
+  overflow: hidden;
+}
+
+.step-number::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+  transform: rotate(45deg);
+  animation: shimmer 2s infinite;
+}
+
+@keyframes shimmer {
+  0% { transform: translateX(-100%) translateY(-100%) rotate(45deg); }
+  100% { transform: translateX(100%) translateY(100%) rotate(45deg); }
+}
+
+/* CTA Section */
+.cta-section {
+  background: var(--gradient-primary);
+  position: relative;
+  overflow: hidden;
+}
+
+.cta-section::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23ffffff' fill-opacity='0.1'%3E%3Cpath d='M20 20c0-5.5-4.5-10-10-10s-10 4.5-10 10 4.5 10 10 10 10-4.5 10-10zm10 0c0-5.5-4.5-10-10-10s-10 4.5-10 10 4.5 10 10 10 10-4.5 10-10z'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+.cta-section h2 {
+  margin-bottom: 2rem;
+  position: relative;
+  z-index: 2;
+}
+
+/* Botones */
+.btn-primary {
+  background: var(--gradient-primary);
+  border: none;
+  padding: 1rem 2.5rem;
+  border-radius: 25px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  transition: var(--transition-bounce);
+  position: relative;
+  overflow: hidden;
+  font-size: 1.1rem;
+  margin: 0 0.5rem;
+}
+
+.btn-primary::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  background: rgba(255, 255, 255, 0.3);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  transition: width 0.6s, height 0.6s;
+}
+
+.btn-primary:hover::before {
+  width: 300px;
+  height: 300px;
+}
+
+.btn-primary:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-glow);
+  color: white;
+}
+
+.btn-outline-primary {
+  color: var(--primary-color);
+  border: 2px solid var(--primary-color);
+  background: transparent;
+  padding: 1rem 2.5rem;
+  border-radius: 25px;
+  font-weight: 600;
+  transition: var(--transition-smooth);
+  font-size: 1.1rem;
+  margin: 0 0.5rem;
+}
+
+.btn-outline-primary:hover {
+  background: var(--gradient-primary);
+  color: white;
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-glow);
+}
+
+/* Carrusel */
+.carrusel-section-inicio {
+  width: 100%;
+  overflow: hidden;
+  position: relative;
+  margin: 0;
+  padding: 0;
+  background: var(--dark-color);
+}
+
+.carrusel-container {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  padding: 3rem 0;
+  background: var(--gradient-dark);
+  box-sizing: border-box;
+}
+
+.carrusel {
+  width: 100%;
+  overflow: hidden;
+  position: relative;
+  padding: 2rem 0;
+}
+
+.carrusel-contenedor {
+  display: flex;
+  transition: transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  gap: 2rem;
+  width: max-content;
+  will-change: transform;
+  padding: 0 2rem;
+  margin: 0;
+}
+
+/* Tarjetas del Carrusel */
+.tarjeta {
+  flex: 0 0 340px;
+  background: var(--gradient-card);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+  transition: var(--transition-smooth);
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  margin: 0 0.5rem;
+}
+
+.tarjeta::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: var(--gradient-primary);
+  transform: scaleX(0);
+  transition: var(--transition-smooth);
+  z-index: 2;
+}
+
+.tarjeta:hover::before {
+  transform: scaleX(1);
+}
+
+.tarjeta:hover {
+  transform: translateY(-15px) scale(1.05);
+  box-shadow: var(--shadow-hover);
+  border-color: rgba(255, 0, 127, 0.4);
+}
+
+.estado {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  background: var(--gradient-primary);
+  color: white;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 1.1rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  z-index: 3;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.evento-imagen {
+  width: 100%;
+  height: 250px;
+  object-fit: cover;
+  transition: var(--transition-smooth);
+}
+
+.tarjeta:hover .evento-imagen {
+  transform: scale(1.1);
+}
+
+.evento-sin-imagen {
+  width: 100%;
+  height: 250px;
+  background: var(--gradient-dark);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: var(--muted-color);
+  border: 2px dashed rgba(255, 255, 255, 0.2);
+}
+
+.evento-sin-imagen i {
+  font-size: 3.5rem;
+  margin-bottom: 0.5rem;
+  color: var(--primary-color);
+}
+
+.evento-info {
+  padding: 1.5rem;
+  flex-grow: 1;
+  color: white;
+}
+
+.evento-info h3 {
+  font-size: 1.3rem;
+  margin: 0 0 1rem 0;
+  color: white;
+  font-weight: 700;
+}
+
+.evento-bar, .evento-fecha, .evento-precio {
+  margin: 0.5rem 0;
+  font-size: 1.1rem;
+  color: white;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.evento-bar i, .evento-fecha i, .evento-precio i {
+  color: var(--primary-color);
+  width: 18px;
+  text-align: center;
+}
+
+.evento-precio {
+  color: var(--accent-color);
+  font-weight: 700;
+  margin-top: 1rem;
+  font-size: 1.2rem;
+}
+
+.evento-acciones {
+  display: flex;
+  padding: 0 1.5rem 1.5rem 1.5rem;
+  gap: 1.5rem;
+}
+
+.btn-reservar, .btn-detalles {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.9rem;
+  font-size: 1.1rem;
+  border-radius: 12px;
+  transition: var(--transition-smooth);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  min-width: 120px;
+}
+
+.btn-reservar {
+  background: var(--gradient-primary);
+  border: none;
+  color: white;
+  box-shadow: 0 4px 15px rgba(255, 0, 127, 0.3);
+  flex: 1.2;
+}
+
+.btn-reservar:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(255, 0, 127, 0.4);
+  color: white;
+}
+
+.btn-detalles {
+  background: transparent;
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  color: var(--light-color);
+}
+
+.btn-detalles:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: var(--primary-color);
+  color: var(--primary-color);
+  transform: translateY(-2px);
+}
+
+/* Botones de Navegación del Carrusel */
+.btn-carrusel {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 80px;
+  height: 80px;
+  background: var(--gradient-card);
+  backdrop-filter: blur(15px);
+  border: 3px solid rgba(255, 0, 127, 0.4);
+  border-radius: 50%;
+  color: var(--primary-color);
+  cursor: pointer;
+  z-index: 15;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: var(--transition-smooth);
+  box-shadow: var(--shadow-card), 0 0 0 0 rgba(255, 0, 127, 0.4);
+  opacity: 0.9;
+}
+
+.btn-carrusel::before {
+  content: '';
+  position: absolute;
+  top: -3px;
+  left: -3px;
+  right: -3px;
+  bottom: -3px;
+  background: var(--gradient-primary);
+  opacity: 0;
+  transition: var(--transition-smooth);
+  z-index: -1;
+}
+
+.btn-carrusel:hover {
+  background: var(--gradient-primary);
+  color: white;
+  transform: translateY(-50%) scale(1.15);
+  box-shadow: var(--shadow-glow), 0 0 0 8px rgba(255, 0, 127, 0.2);
+  opacity: 1;
+  border-color: rgba(255, 255, 255, 0.6);
+}
+
+.btn-carrusel:hover::before {
+  opacity: 0.3;
+  transform: scale(1.2);
+}
+
+.btn-carrusel i {
+  font-size: 2rem;
+  font-weight: 900;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.izquierda {
+  left: 10px;
+}
+
+.derecha {
+  right: 10px;
+}
+
+/* Sección de Eventos de Hoy */
+.carrusel-section-eventos_hoy {
+  padding: 4rem 0;
+  min-height: 750px;
+  display: flex;
+  align-items: center;
+  background: var(--dark-color);
+}
+
+.carrusel-section-eventos_hoy .container {
+  width: 100%;
+}
+
+.carrusel-section-eventos_hoy .card {
+  height: 100%;
+  transition: var(--transition-smooth);
+  min-height: 580px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--gradient-card);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 20px;
+  box-shadow: var(--shadow-card);
+}
+
+.carrusel-section-eventos_hoy .card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: var(--gradient-primary);
+  transform: scaleX(0);
+  transition: var(--transition-smooth);
+}
+
+.carrusel-section-eventos_hoy .card:hover {
+  transform: translateY(-10px) scale(1.02);
+  box-shadow: var(--shadow-hover);
+  border-color: rgba(255, 0, 127, 0.4);
+}
+
+.carrusel-section-eventos_hoy .card:hover::before {
+  transform: scaleX(1);
+}
+
+.carrusel-section-eventos_hoy .card-img-top {
+  height: 320px;
+  object-fit: cover;
+  transition: var(--transition-smooth);
+}
+
+.carrusel-section-eventos_hoy .card:hover .card-img-top {
+  transform: scale(1.05);
+}
+
+.carrusel-section-eventos_hoy .card-body {
+  padding: 1.8rem;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+  background: var(--gradient-card);
+  color: white;
+}
+
+.carrusel-section-eventos_hoy .card-title {
+  color: white;
+  font-weight: 700;
+  margin-bottom: 1rem;
+  font-size: 1.3rem;
+}
+
+.carrusel-section-eventos_hoy .card-text {
+  flex-grow: 1;
+  margin-bottom: 1.5rem;
+  color: var(--muted-color);
+  font-size: 1.1rem;
+}
+
+.carrusel-section-eventos_hoy .btn {
+  font-weight: 600;
+  padding: 0.9rem 1.8rem;
+  border-radius: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  font-size: 1.1rem;
+}
+
+.carrusel-section-eventos_hoy .badge {
+  background: var(--gradient-primary) !important;
+  color: white;
+  font-weight: 700;
+  padding: 0.6rem 1.2rem;
+  border-radius: 15px;
+  font-size: 1.1rem;
+}
+
+/* Footer */
+footer {
+  background: var(--darker-color);
+  border-top: 3px solid var(--primary-color);
+  color: var(--light-color);
+}
+
+footer a {
+  text-decoration: none;
+  color: var(--muted-color);
+  transition: var(--transition-smooth);
+}
+
+footer a:hover {
+  color: var(--primary-color);
+  text-decoration: none;
+}
+
+/* Alertas */
+.alert-info {
+  background: var(--gradient-card);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 0, 127, 0.3);
+  color: var(--light-color);
+  padding: 1.8rem;
+  border-radius: 15px;
+  margin: 2rem 0;
+  box-shadow: var(--shadow-card);
+  font-size: 1.1rem;
+}
+
+.alert-info i {
+  margin-right: 0.75rem;
+  color: var(--primary-color);
+  font-size: 1.2rem;
+}
+
+/* Cards de Bares Populares */
+.card.border-0.shadow-sm {
+  background: var(--gradient-card) !important;
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  border-radius: 20px;
+  box-shadow: var(--shadow-card) !important;
+  transition: var(--transition-smooth);
+  position: relative;
+  overflow: hidden;
+  min-height: 420px;
+}
+
+.card.border-0.shadow-sm::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: var(--gradient-primary);
+  transform: scaleX(0);
+  transition: var(--transition-smooth);
+  z-index: 2;
+}
+
+.card.border-0.shadow-sm:hover {
+  transform: translateY(-10px) scale(1.02);
+  box-shadow: var(--shadow-hover) !important;
+  border-color: rgba(255, 0, 127, 0.4) !important;
+}
+
+.card.border-0.shadow-sm:hover::before {
+  transform: scaleX(1);
+}
+
+.card.border-0.shadow-sm .card-body {
+  background: transparent;
+  color: white;
+}
+
+.card.border-0.shadow-sm .card-title {
+  color: white !important;
+  font-weight: 700;
+}
+
+.card.border-0.shadow-sm .card-text {
+  color: white !important;
+}
+
+.card.border-0.shadow-sm .card-text i {
+  color: var(--primary-color);
+}
+
+.card.border-0.shadow-sm .badge {
+  background: var(--gradient-primary) !important;
+  color: white !important;
+  font-weight: 700;
+}
+
+.card.border-0.shadow-sm .btn-primary {
+  background: var(--gradient-primary);
+  border: none;
+  color: white;
+  font-weight: 600;
+  transition: var(--transition-smooth);
+}
+
+.card.border-0.shadow-sm .btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-glow);
+  color: white;
+}
+
+.card.border-0.shadow-sm .btn-outline-primary {
+  color: var(--primary-color);
+  border: 2px solid var(--primary-color);
+  background: transparent;
+  font-weight: 600;
+  transition: var(--transition-smooth);
+}
+
+.card.border-0.shadow-sm .btn-outline-primary:hover {
+  background: var(--gradient-primary);
+  color: white;
+  border-color: var(--primary-color);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-glow);
+}
+
+/* Fondo oscuro para imágenes sin contenido */
+.card.border-0.shadow-sm .bg-light {
+  background: var(--gradient-dark) !important;
+  color: var(--light-color) !important;
+  border: 2px dashed rgba(255, 255, 255, 0.2);
+}
+
+.card.border-0.shadow-sm .bg-light i {
+  color: var(--light-color) !important;
+}
+
+/* Navbar Search */
+.navbar-search-container {
+  width: 90%;
+  max-width: 900px;
+}
+
+.navbar-search-container .form-control {
+  font-size: 1.1rem;
+  padding: 0.8rem 1.2rem;
+  border-radius: 25px;
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  color: var(--light-color);
+  min-height: 50px;
+}
+
+.navbar-search-container .form-control:focus {
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 0.2rem rgba(255, 0, 127, 0.25);
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.navbar-search-container .form-control::placeholder {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+/* Botón Filtrar */
+.btn-filter {
+  font-size: 1.1rem;
+  padding: 1rem 1.5rem;
+  border-radius: 25px;
+  font-weight: 600;
+  align-items: center;
+  justify-content: center;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  transition: var(--transition-smooth);
+  min-width: 200px;
+  white-space: nowrap;
+}
+
+.btn-outline-light {
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  color: var(--light-color);
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+}
+
+.btn-outline-light:hover {
+  background: var(--gradient-primary);
+  border-color: var(--primary-color);
+  color: white;
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-glow);
+}
+
+/* Estilos para formularios de búsqueda */
+.search-form {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  width: 100%;
+}
+
+.search-input-group {
+  flex: 1;
+  position: relative;
+}
+
+.search-input-group .form-control {
+  width: 100%;
+  font-size: 1.1rem;
+  padding: 0.8rem 1.2rem;
+  border-radius: 25px;
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  color: var(--light-color);
+  min-height: 50px;
+}
+
+.search-input-group .form-control:focus {
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 0.2rem rgba(255, 0, 127, 0.25);
+  background: rgba(255, 255, 255, 0.15);
+  outline: none;
+}
+
+.search-input-group .form-control::placeholder {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+/* Botones de búsqueda */
+.btn-search {
+  background: var(--gradient-primary);
+  border: none;
+  color: white;
+  font-size: 1.1rem;
+  padding: 0.8rem 1.5rem;
+  border-radius: 25px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  transition: var(--transition-smooth);
+  min-width: 100px;
+  white-space: nowrap;
+}
+
+.btn-search:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-glow);
+  color: white;
+}
+
+/* Paginador */
+.pagination {
+  margin: 2rem 0;
+  gap: 0.5rem;
+}
+
+.pagination .page-item {
+  margin: 0;
+}
+
+.pagination .page-link {
+  background: var(--gradient-card);
+  backdrop-filter: blur(10px);
+  border: 2px solid rgba(255, 255, 255, 0.1);
+  color: var(--light-color);
+  padding: 0.75rem 1rem;
+  border-radius: 12px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: var(--transition-smooth);
+  position: relative;
+  overflow: hidden;
+  min-width: 45px;
+  text-align: center;
+}
+
+.pagination .page-link::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: var(--gradient-primary);
+  opacity: 0;
+  transition: var(--transition-smooth);
+  z-index: -1;
+}
+
+.pagination .page-link:hover {
+  background: var(--gradient-primary);
+  border-color: rgba(255, 0, 127, 0.6);
+  color: white;
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-glow);
+}
+
+.pagination .page-link:hover::before {
+  opacity: 1;
+}
+
+.pagination .page-item.active .page-link {
+  background: var(--gradient-primary);
+  border-color: var(--primary-color);
+  color: white;
+  box-shadow: var(--shadow-glow);
+  transform: scale(1.05);
+}
+
+.pagination .page-item.disabled .page-link {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: rgba(255, 255, 255, 0.1);
+  color: var(--muted-color);
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.pagination .page-item.disabled .page-link:hover {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: rgba(255, 255, 255, 0.1);
+  color: var(--muted-color);
+  transform: none;
+  box-shadow: none;
+}
+
+/* Estilos especiales para botones de navegación (anterior/siguiente) */
+.pagination .page-item:first-child .page-link,
+.pagination .page-item:last-child .page-link {
+  padding: 0.75rem 1.25rem;
+  font-weight: 700;
+  border-radius: 15px;
+}
+
+.pagination .page-item:first-child .page-link:hover,
+.pagination .page-item:last-child .page-link:hover {
+  transform: translateY(-3px) scale(1.05);
+}
+
+/* Responsive Design */
+@media (max-width: 992px) {
+  .hero-image {
+    height: 400px;
+  }
+
+  .hero-section h1 {
+    font-size: 3rem;
+  }
+
+  .hero-section .lead {
+    font-size: 1.3rem;
+  }
+
+  .tarjeta {
+    flex: 0 0 320px;
+  }
+
+  .btn-carrusel {
+    width: 60px;
+    height: 60px;
+  }
+
+  .btn-carrusel i {
+    font-size: 1.6rem;
+  }
+
+  .navbar-search-container {
+    width: 85%;
+    max-width: 800px;
+  }
+
+  .navbar-search-container .form-control {
+    font-size: 1rem;
+    padding: 0.7rem 1rem;
+    min-height: 45px;
+  }
+
+  .btn-filter, .btn-search {
+    font-size: 1rem;
+    padding: 0.7rem 1.2rem;
+    min-width: 100px;
+  }
+}
+
+.text-muted {
+    color: white !important;
+}
+
+@media (max-width: 768px) {
+  .hero-section h1 {
+    font-size: 2.5rem;
+  }
+
+  .hero-section .lead {
+    font-size: 1.2rem;
+  }
+
+  .tarjeta {
+    flex: 0 0 300px;
+  }
+
+  .evento-imagen, .evento-sin-imagen {
+    height: 220px;
+  }
+
+  .evento-info h3 {
+    font-size: 1.1rem;
+  }
+
+  .btn-reservar, .btn-detalles {
+    font-size: 0.9rem;
+    padding: 0.7rem;
+  }
+
+  .btn-carrusel {
+    width: 55px;
+    height: 55px;
+  }
+
+  .btn-carrusel i {
+    font-size: 1.4rem;
+  }
+
+  .izquierda {
+    left: 15px;
+  }
+
+  .derecha {
+    right: 15px;
+  }
+
+  .carrusel-section-eventos_hoy .card-img-top {
+    height: 280px;
+  }
+
+  .carrusel-section-eventos_hoy .card-title {
+    font-size: 1.2rem;
+  }
+
+  .carrusel-section-eventos_hoy .card-text {
+    font-size: 1rem;
+  }
+
+  .btn-primary, .btn-outline-primary {
+    padding: 0.8rem 2rem;
+    font-size: 1rem;
+  }
+
+  .navbar-search-container {
+    width: 100%;
+    max-width: none;
+  }
+
+  .navbar-search-container .form-control {
+    font-size: 1rem;
+    padding: 0.6rem 1rem;
+    min-height: 42px;
+  }
+
+  .btn-filter, .btn-search {
+    font-size: 0.9rem;
+    padding: 0.6rem 1rem;
+    min-width: 90px;
+  }
+
+  .search-form {
+    flex-direction: column;
+    gap: 0.8rem;
+  }
+
+  .search-input-group {
+    width: 100%;
+  }
+}
+
+@media (max-width: 576px) {
+  .tarjeta {
+    flex: 0 0 280px;
+  }
+
+  .evento-imagen, .evento-sin-imagen {
+    height: 200px;
+  }
+
+  .evento-acciones {
+    gap: 1rem;
+    flex-direction: column;
+  }
+
+  .btn-reservar, .btn-detalles {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .btn-carrusel {
+    width: 50px;
+    height: 50px;
+  }
+
+  .btn-carrusel i {
+    font-size: 1.3rem;
+  }
+
+  .hero-section h1 {
+    font-size: 2rem;
+  }
+
+  .hero-section .lead {
+    font-size: 1.1rem;
+  }
+
+  .step-number {
+    width: 70px;
+    height: 70px;
+    font-size: 28px;
+  }
+
+  .btn-primary, .btn-outline-primary {
+    padding: 0.75rem 1.8rem;
+    font-size: 0.9rem;
+  }
+
+  .carrusel-section-eventos_hoy .card-img-top {
+    height: 250px;
+  }
+
+  .navbar-search-container .form-control {
+    font-size: 0.9rem;
+    padding: 0.6rem 0.8rem;
+    min-height: 40px;
+  }
+
+  .btn-filter, .btn-search {
+    font-size: 0.85rem;
+    padding: 0.6rem 0.8rem;
+    min-width: 80px;
+  }
+}
+
+/* Animaciones Adicionales */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulse-glow {
+  0%, 100% {
+    box-shadow: 0 0 5px rgba(255, 0, 127, 0.5);
+  }
+  50% {
+    box-shadow: 0 0 20px rgba(255, 0, 127, 0.8);
+  }
+}
+
+.fade-in-up {
+  animation: fadeInUp 0.8s ease-out;
+}
+
+.pulse-glow {
+  animation: pulse-glow 2s infinite;
+}
+
+/* ===========================
+   RESPONSIVE DESIGN
+=========================== */
+
+/* Tablets y pantallas medianas */
+@media (max-width: 992px) {
+  /* Hero */
+  .hero-section h1 {
+    font-size: 2.5rem;
+  }
+  .hero-section .lead {
+    font-size: 1.2rem;
+  }
+  .hero-image {
+    min-height: 500px;
+    height: 400px;
+  }
+
+  /* Carrusel */
+  .tarjeta {
+    flex: 0 0 280px;
+  }
+  .btn-carrusel {
+    width: 60px;
+    height: 60px;
+  }
+  .btn-carrusel i {
+    font-size: 1.5rem;
+  }
+
+  /* Eventos de hoy */
+  .carrusel-section-eventos_hoy {
+    padding: 3rem 0;
+  }
+  .carrusel-section-eventos_hoy .card-img-top {
+    height: 250px;
+  }
+}
+
+/* Móviles */
+@media (max-width: 768px) {
+  body {
+    font-size: 1rem;
+  }
+
+  /* Hero */
+  .hero-section h1 {
+    font-size: 2rem;
+    text-align: center;
+  }
+  .hero-section .lead {
+    font-size: 1rem;
+    text-align: center;
+  }
+  .hero-image {
+    min-height: 350px;
+    height: 300px;
+  }
+
+  /* Carrusel */
+  .carrusel-contenedor {
+    gap: 1rem;
+    padding: 0 1rem;
+  }
+  .tarjeta {
+    flex: 0 0 220px;
+    margin: 0 0.3rem;
+  }
+  .evento-imagen,
+  .evento-sin-imagen {
+    height: 180px;
+  }
+  .evento-info h3 {
+    font-size: 1.1rem;
+  }
+  .btn-reservar,
+  .btn-detalles {
+    font-size: 0.9rem;
+    padding: 0.7rem;
+  }
+
+  /* Botones carrusel */
+  .btn-carrusel {
+    width: 50px;
+    height: 50px;
+  }
+
+  /* Formularios */
+  .search-form {
+    flex-direction: column;
+    gap: 0.8rem;
+  }
+  .btn-filter, .btn-search {
+    width: 100%;
+    min-width: unset;
+  }
+}
+
+/* Móviles pequeños */
+@media (max-width: 480px) {
+  .hero-section h1 {
+    font-size: 1.7rem;
+  }
+  .hero-section .lead {
+    font-size: 0.9rem;
+  }
+  .hero-image {
+    min-height: 250px;
+  }
+
+  /* Carrusel */
+  .tarjeta {
+    flex: 0 0 90%;
+    margin: 0 auto;
+  }
+
+  /* Botones */
+  .btn-primary,
+  .btn-outline-primary {
+    padding: 0.8rem 1.2rem;
+    font-size: 0.9rem;
+  }
+
+  /* Eventos hoy */
+  .carrusel-section-eventos_hoy .card {
+    min-height: auto;
+  }
+  .carrusel-section-eventos_hoy .card-img-top {
+    height: 200px;
+  }
+}
+
+/* BOTONES DEL NAVBAR */
+.top-bar .btn {
+  min-width: 140px;
+  padding: 0.75rem 1.25rem;
+  font-size: 1rem;
+  font-weight: 600;
+  border-radius: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  transition: var(--transition-smooth);
+}
+
+.top-bar .btn i {
+  margin-right: 0.5rem;
+  font-size: 1rem;
+}
+
+/* Botón Mi Perfil */
+.top-bar .btn-outline-primary {
+  color: var(--primary-color);
+  border: 2px solid var(--primary-color);
+  background: transparent;
+}
+
+.top-bar .btn-outline-primary:hover {
+  background: var(--gradient-primary);
+  color: white;
+  border-color: var(--primary-color);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-glow);
+}
+
+/* Botón Cerrar Sesión */
+.top-bar .btn-danger {
+  background: linear-gradient(135deg, #dc3545, #c82333);
+  border: 2px solid #dc3545;
+  color: white;
+}
+
+.top-bar .btn-danger:hover {
+  background: linear-gradient(135deg, #c82333, #bd2130);
+  border-color: #bd2130;
+  color: white;
+  transform: translateY(-2px);
+  box-shadow: 0 0 20px rgba(220, 53, 69, 0.4);
+}
+
+/* Dropdown del perfil */
+.dropdown-menu {
+  background: white;
+  backdrop-filter: blur(15px);
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  border-radius: 15px;
+  box-shadow: var(--shadow-card);
+  margin-top: 0.5rem;
+  max-height: 300px;
+  overflow-y: auto;
+}
+
+.dropdown-item {
+  color: black;
+  padding: 0.75rem 1.25rem;
+  font-size: 1rem;
+  transition: var(--transition-smooth);
+}
+
+.dropdown-item:hover {
+  background: rgba(0, 0, 0, 0.1);
+  color: black;
+}
+
+/* BOTONES MEJORADOS PARA EVENTOS DE HOY Y PRÓXIMOS EVENTOS */
+/* Eventos de hoy - dentro de carousel */
+#todayEventsCarousel .btn,
+#upcomingEventsCarousel .btn {
+  font-weight: 700;
+  padding: 0.8rem 1.5rem;
+  border-radius: 15px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-size: 1rem;
+  position: relative;
+  overflow: hidden;
+  transition: var(--transition-bounce);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 45px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+/* Efecto de brillo en botones */
+#todayEventsCarousel .btn::before,
+#upcomingEventsCarousel .btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+  transition: left 0.6s ease;
+}
+
+#todayEventsCarousel .btn:hover::before,
+#upcomingEventsCarousel .btn:hover::before {
+  left: 100%;
+}
+
+/* Botón Primario Mejorado */
+#todayEventsCarousel .btn-primary,
+#upcomingEventsCarousel .btn-primary {
+  background: var(--gradient-primary);
+  border: none;
+  color: white;
+  box-shadow: 0 6px 20px rgba(255, 0, 127, 0.4), 0 0 0 0 rgba(255, 0, 127, 0.3);
+  animation: pulse-glow 3s infinite;
+}
+
+#todayEventsCarousel .btn-primary:hover,
+#upcomingEventsCarousel .btn-primary:hover {
+  transform: translateY(-4px) scale(1.05);
+  box-shadow: 0 10px 30px rgba(255, 0, 127, 0.6), 0 0 0 8px rgba(255, 0, 127, 0.2);
+  color: white;
+}
+
+/* Botón Outline Mejorado */
+#todayEventsCarousel .btn-outline-secondary,
+#upcomingEventsCarousel .btn-outline-secondary {
+  background: rgba(255, 255, 255, 0.05);
+  border: 2px solid var(--primary-color);
+  color: var(--primary-color);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 4px 15px rgba(255, 0, 127, 0.2);
+}
+
+#todayEventsCarousel .btn-outline-secondary:hover,
+#upcomingEventsCarousel .btn-outline-secondary:hover {
+  background: var(--gradient-primary);
+  border-color: var(--primary-color);
+  color: white;
+  transform: translateY(-4px) scale(1.05);
+  box-shadow: 0 8px 25px rgba(255, 0, 127, 0.5);
+}
+
+/* Iconos en botones */
+#todayEventsCarousel .btn i,
+#upcomingEventsCarousel .btn i {
+  font-size: 1.1rem;
+  margin-right: 0.5rem;
+  transition: var(--transition-smooth);
+}
+
+#todayEventsCarousel .btn:hover i,
+#upcomingEventsCarousel .btn:hover i {
+  transform: scale(1.2);
+}
+
+/* Efecto de ondas al hacer clic */
+#todayEventsCarousel .btn:active,
+#upcomingEventsCarousel .btn:active {
+  transform: scale(0.95);
+}
+
+/* También aplicar a la sección de bares populares */
+.card.border-0.shadow-sm .btn {
+  font-weight: 700;
+  padding: 0.8rem 1.5rem;
+  border-radius: 15px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-size: 1rem;
+  position: relative;
+  overflow: hidden;
+  transition: var(--transition-bounce);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 45px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.card.border-0.shadow-sm .btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+  transition: left 0.6s ease;
+}
+
+.card.border-0.shadow-sm .btn:hover::before {
+  left: 100%;
+}
+
+/* BOTONES DE NAVEGACIÓN ESPECÍFICOS PARA CARRUSELES DE EVENTOS */
+/* Solo para eventos de hoy y próximos eventos */
+#todayEventsCarousel .carousel-control-prev,
+#todayEventsCarousel .carousel-control-next,
+#upcomingEventsCarousel .carousel-control-prev,
+#upcomingEventsCarousel .carousel-control-next {
+  width: 60px;
+  height: 60px;
+  background: rgba(255, 0, 127, 0.1);
+  border: 2px solid var(--primary-color);
+  border-radius: 50%;
+  backdrop-filter: blur(10px);
+  transition: var(--transition-smooth);
+  opacity: 0.8;
+  top: 50%;
+  transform: translateY(-50%);
+  box-shadow: 0 4px 15px rgba(255, 0, 127, 0.3);
+}
+
+#todayEventsCarousel .carousel-control-prev {
+  left: 10px;
+}
+
+#todayEventsCarousel .carousel-control-next {
+  right: 10px;
+}
+
+#upcomingEventsCarousel .carousel-control-prev {
+  left: -50px !important;
+  width: 45px;
+  height: 45px;
+  background: rgba(255, 0, 127, 0.9);
+  opacity: 0.9;
+  z-index: 25;
+  top: 40%;
+}
+
+#upcomingEventsCarousel .carousel-control-next {
+  right: -50px !important;
+  width: 45px;
+  height: 45px;
+  background: rgba(255, 0, 127, 0.9);
+  opacity: 0.9;
+  z-index: 25;
+  top: 40%;
+}
+
+/* Hover específico para próximos eventos */
+#upcomingEventsCarousel .carousel-control-prev:hover,
+#upcomingEventsCarousel .carousel-control-next:hover {
+  background: var(--gradient-primary) !important;
+  transform: translateY(-50%) scale(1.1);
+  box-shadow: 0 8px 25px rgba(255, 0, 127, 0.6);
+}
+
+/* Contenedor con margen para dar espacio a botones externos */
+#upcomingEventsCarousel {
+  margin: 0 60px;
+  position: relative;
+}
+
+/* Responsive para próximos eventos */
+@media (max-width: 992px) {
+  #upcomingEventsCarousel {
+    margin: 0 10px;
+  }
+  
+  #upcomingEventsCarousel .carousel-control-prev {
+    left: 5px !important;
+    top: 85%;
+  }
+  
+  #upcomingEventsCarousel .carousel-control-next {
+    right: 5px !important;
+    top: 85%;
+  }
+}
+
+/* Iconos de las flechas mejorados para eventos */
+#todayEventsCarousel .carousel-control-prev-icon,
+#todayEventsCarousel .carousel-control-next-icon,
+#upcomingEventsCarousel .carousel-control-prev-icon,
+#upcomingEventsCarousel .carousel-control-next-icon {
+  width: 24px;
+  height: 24px;
+  background-size: 24px 24px;
+  filter: invert(1) brightness(0) saturate(100%) invert(16%) sepia(99%) saturate(7404%) hue-rotate(314deg) brightness(97%) contrast(106%);
+  transition: var(--transition-smooth);
+}
+
+/* Cambiar color de iconos en hover para eventos */
+#todayEventsCarousel .carousel-control-prev:hover .carousel-control-prev-icon,
+#todayEventsCarousel .carousel-control-next:hover .carousel-control-next-icon,
+#upcomingEventsCarousel .carousel-control-prev:hover .carousel-control-prev-icon,
+#upcomingEventsCarousel .carousel-control-next:hover .carousel-control-next-icon {
+  filter: invert(1) brightness(2);
+  transform: scale(1.2);
+}
+
+/* Efecto de pulsación al hacer clic para eventos */
+#todayEventsCarousel .carousel-control-prev:active,
+#todayEventsCarousel .carousel-control-next:active,
+#upcomingEventsCarousel .carousel-control-prev:active,
+#upcomingEventsCarousel .carousel-control-next:active {
+  transform: translateY(-50%) scale(0.95);
+}
+
+/* Animación sutil de aparición para eventos */
+#todayEventsCarousel .carousel-control-prev,
+#todayEventsCarousel .carousel-control-next,
+#upcomingEventsCarousel .carousel-control-prev,
+#upcomingEventsCarousel .carousel-control-next {
+  animation: fadeInScale 0.5s ease-out;
+}
+
+@keyframes fadeInScale {
+  0% {
+    opacity: 0;
+    transform: translateY(-50%) scale(0.8);
+  }
+  100% {
+    opacity: 0.8;
+    transform: translateY(-50%) scale(1);
+  }
+}
+
+/* ESTILOS ESPECÍFICOS PARA PRÓXIMOS EVENTOS */
+/* Mismo estilo que eventos de hoy pero posicionados externamente */
+#upcomingEventsCarousel .carousel-control-prev {
+  left: -70px !important;
+}
+
+#upcomingEventsCarousel .carousel-control-next {
+  right: -70px !important;
+}
+
+/* Contenedor con margen para dar espacio a botones externos */
+#upcomingEventsCarousel {
+  margin: 0 80px;
+  position: relative;
+}
+
+/* Responsive para próximos eventos */
+@media (max-width: 992px) {
+  #upcomingEventsCarousel {
+    margin: 0;
+  }
+  
+  #upcomingEventsCarousel .carousel-control-prev {
+    left: 10px !important;
+  }
+  
+  #upcomingEventsCarousel .carousel-control-next {
+    right: 10px !important;
+  }
+}

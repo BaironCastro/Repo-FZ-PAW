@@ -1,0 +1,68 @@
+{% extends 'base-reservador.html' %}
+
+{% load static %}
+
+{% load crispy_forms_tags %}
+
+{% block title %}Iniciar Sesión - Reservador{% endblock %}
+
+{% block content %}
+  <!-- Vincula tu hoja de estilos personalizada -->
+  <link rel="stylesheet" href="{% static 'accounts/css/Reservador_css/login_reservador.css' %}">
+
+  <!-- Contenedor principal de la página de login -->
+  <div class="login-container">
+
+    <!-- Imagen de fondo está gestionada desde CSS, este div queda vacío -->
+    <div class="login-image"></div>
+
+    <!-- Contenedor del formulario, aparece encima de la imagen -->
+    <div class="login-form-overlay">
+      <div class="login-form-box">
+        <div class="card">
+          <!-- Encabezado del formulario -->
+          <div class="card-header">
+            <h3 class="text-center">Iniciar Sesión</h3>
+          </div>
+
+          <!-- Cuerpo del formulario -->
+          <div class="card-body">
+            <form method="post">
+              {% csrf_token %}
+              
+              <div class="mb-3">
+                <input type="text" name="username" 
+                       class="form-control" 
+                       placeholder="Correo"
+                       required>
+              </div>
+              
+              <div class="mb-3">
+                <input type="password" name="password" 
+                       class="form-control" 
+                       placeholder="Contraseña"
+                       required>
+              </div>
+
+              <!-- Botón de enviar -->
+              <div class="d-grid gap-2 mt-3">
+                <button type="submit" class="btn btn-primary">Iniciar Sesión</button>
+              </div>
+            </form>
+
+            <!-- Enlace de registro -->
+            <div class="text-center mt-1">
+              <p>¿No tienes cuenta?
+                <a href="{% url 'accounts:registro_usuario_reservador' %}">
+                  Regístrate como reservador
+                </a>
+              </p>
+            </div>
+
+          </div> <!-- card-body -->
+        </div> <!-- card -->
+      </div> <!-- login-form-box -->
+    </div> <!-- login-form-overlay -->
+
+  </div> <!-- login-container -->
+{% endblock %}

@@ -1,0 +1,230 @@
+:root {
+  --color-1: #ff007f;
+  --color-2: #6a0dad;
+  --color-3: #ffd700;
+  --color-4: #1e1f26;
+  --color-light: #ffffff;
+  --color-muted: #bfbfbf;
+  --radius: 20px;
+  --transition: 0.3s ease;
+  --color-card: #2b2c34;
+}
+
+/* Texto base */
+body {
+  background: linear-gradient(120deg, var(--color-4), var(--color-card), var(--color-2));
+  color: var(--color-light);
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-size: 300% 300%;
+  animation: backgroundMove 8s ease infinite;
+}
+
+@keyframes backgroundMove {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+
+h3 {
+  color: var(--color-light);
+  font-size: 0.9rem; /* más pequeño */
+}
+
+label {
+  color: var(--color-1);
+  font-weight: bold;
+  font-size: 1.1rem; /* más pequeño */
+}
+
+/* Contenedor del formulario */
+.card {
+  background: linear-gradient(135deg, #ff007f, #000000, #af81eb);
+  background-size: 400% 400%;
+  border: 1.5px solid var(--color-3);
+  border-radius: var(--radius);
+  padding: 6px;
+  margin-bottom: 10px;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.4);
+  max-width: 600px;
+  margin: auto;
+  animation: backgroundMove 8s ease infinite; /* Solo una animación para el fondo */
+}
+
+@keyframes borderGlow {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+@keyframes backgroundMove {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.card-header {
+  border-bottom: 1px solid var(--color-3);
+  padding-bottom: 3px;
+  margin-bottom: 6px;
+  text-align: center;
+}
+
+.card-header h3 {
+  margin: 0;
+  font-size: 2rem; /* más compacto */
+}
+
+/* Inputs y selects */
+input, select, textarea {
+  background-color: var(--color-4);
+  color: var(--color-light);
+  border: 1px solid var(--color-1);
+  padding: 3px 5px; /* menos padding */
+  font-size: 0.95rem; /* más pequeño */
+  border-radius: var(--radius);
+  transition: border var(--transition), box-shadow var(--color-1);
+}
+
+input::placeholder,
+textarea::placeholder,
+select::placeholder {
+  color: black !important;
+  opacity: 1;
+}
+input:focus, select:focus, textarea:focus {
+  border-color: var(--color-1); /* #ff007f */
+  box-shadow: 0 0 5px 2px var(--color-1);
+  outline: none;
+}
+
+/* Botón principal */
+.btn-primary {
+  background: linear-gradient(to right, #f7b2d9,#e43737,#000000 );
+  border: none;
+  color: var(--color-light);
+  padding: 8px;
+  font-size: 0.85rem;
+  border-radius: 8px;
+  font-weight: bold;
+  width: 100%;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.3s ease;
+  animation: glowBorder 2s infinite alternate;
+}
+
+.btn-primary:hover {
+  transform: scale(1.04);
+  box-shadow: 0 0 6px var(--color-1);
+}
+
+/* Botón secundario */
+.btn-secondary {
+  background: linear-gradient(45deg, #444, #000000);
+  border: none;
+  color: var(--color-light);
+  padding: 8px;
+  font-size: 0.85rem;
+  border-radius: 8px;
+  font-weight: bold;
+  transition: transform var(--transition), box-shadow var(--transition);
+  margin-bottom: 4px;
+}
+
+.btn-secondary:hover {
+  transform: scale(1.04);
+  box-shadow: 0 0 6px var(--color-muted);
+}
+
+/* Botón peligro */
+.btn-danger {
+    background: linear-gradient(135deg, #ff4f4f, #b30000);
+    color: var(--si-white);
+    border: none;
+    border-radius: 12px;
+    padding: 10px 18px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    box-shadow: 0 6px 14px rgba(179, 0, 0, 0.4);
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.3s ease;
+}
+
+/* Brillo animado */
+.btn-danger::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -50%;
+    width: 50%;
+    height: 100%;
+    background: rgba(255, 255, 255, 0.25);
+    transform: skewX(-25deg);
+    transition: left 0.5s ease;
+}
+
+.btn-danger:hover::before {
+    left: 150%;
+}
+
+.btn-danger:hover {
+    transform: scale(1.07);
+    background: linear-gradient(135deg, #ff6666, #cc0000);
+    box-shadow: 0 10px 20px rgba(179, 0, 0, 0.6);
+}
+
+
+/* Animaciones */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.form-group {
+  color: #ffffff;
+  margin-bottom: 2px; /* menos separación */
+}
+
+.imagen-bar {
+    max-width: 80px;  /* ancho máximo */
+    max-height: 100px; /* alto máximo */
+    object-fit: cover;
+    border-radius: 10px;
+    border: 2px solid var(--color-2);
+}
+
+form {
+    position: relative;
+    padding: 2rem;
+    border-radius: 10px;
+    animation: borderGlow 3s linear infinite;
+    margin-bottom: 8px; /* Usa altura relativa para adaptarse a la pantalla */
+}
+
+/* Margen entre formulario y footer */
+form {
+    margin-bottom: 5px; /* más espacio fijo */
+}
+
+.container {
+    padding-bottom: 30px; /* asegura que el contenido no pegue al footer */
+}
+
+@media (max-width: 768px) {
+    form {
+        margin-bottom: 30x; /* más espacio en pantallas pequeñas */
+    }
+}

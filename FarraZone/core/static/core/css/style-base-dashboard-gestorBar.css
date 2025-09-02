@@ -1,0 +1,287 @@
+:root {
+    --sidebar-collapsed-width: 70px;
+    --sidebar-expanded-width: 280px;
+    --floating-menu-width: 220px;
+    --dropdown-item-padding: 1rem;
+    --dropdown-menu-width: 120px;
+    --transition-duration: 0.3s;
+}
+
+body {
+    overflow-x: hidden;
+}
+
+.sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    z-index: 1030;
+    width: var(--sidebar-expanded-width);
+    background-color: #f8f9fa;
+    transition: all var(--transition-duration) ease;
+    overflow-y: auto;
+    box-shadow: 2px 0 10px rgba(0, 0, 0, 0.1);
+    display: flex;
+    flex-direction: column;
+}
+
+.sidebar-collapsed {
+    width: var(--sidebar-collapsed-width);
+}
+
+.main-content {
+    margin-left: var(--sidebar-expanded-width);
+    transition: margin-left var(--transition-duration) ease;
+    min-height: 100vh;
+    padding-bottom: 100px; /* Espacio para el footer */
+    padding: 20px;
+    position: relative;
+    z-index: 1;
+}
+
+.main-content-collapsed {
+    margin-left: var(--sidebar-collapsed-width);
+    transition: all var(--transition-duration) ease;
+}
+
+/* Elementos de la sidebar */
+.sidebar-header {
+    padding: 15px;
+    border-bottom: 1px solid #dee2e6;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 60px;
+}
+
+.sidebar-logo {
+    font-weight: bold;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.sidebar-logo > a {
+    text-decoration: none;
+}
+
+.sidebar-logo-text {
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-left: 10px;
+    color: #2c3e50;
+}
+
+.sidebar-menu {
+    padding: 10px 0;
+    flex-grow: 1;
+    overflow-y: auto;
+}
+
+/* Ítems del menú */
+.menu-item {
+    position: relative;
+    padding: 12px 15px;
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+/* Agrega esto en tu sección de estilos CSS */
+.titulo-menuFlotante {
+    padding: 12px 15px;
+    font-weight: 600;
+    font-size: 1.1rem;
+    color: #2c3e50;
+    background-color: #f8f9fa;
+    border-bottom: 1px solid #e9ecef;
+    margin-bottom: 5px;
+    display: flex;
+    align-items: center;
+}
+
+.menu-item:hover {
+    background-color: rgba(13, 110, 253, 0.1);
+}
+
+.menu-item i {
+    font-size: 1.2rem;
+    min-width: 24px;
+}
+
+.menu-item-text {
+    margin-left: 10px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Menús flotantes */
+.floating-menu {
+    position: fixed;
+    left: var(--sidebar-collapsed-width);
+    background: white;
+    width: var(--floating-menu-width);
+    border: 1px solid #dee2e6;
+    border-radius: 0.25rem;
+    box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15);
+    z-index: 1040;
+    display: none;
+    max-height: 80vh;
+    overflow-y: auto;
+}
+
+.floating-menu.show {
+    display: block;
+    animation: fadeIn var(--transition-duration) ease;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateX(-10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.menu-option {
+    padding: 10px 15px;
+    display: flex;
+    align-items: center;
+    color: #212529;
+    text-decoration: none;
+    transition: all 0.2s;
+}
+
+.menu-option:hover,
+.menu-option:focus {
+    background-color: rgba(13, 110, 253, 0.1);
+    color: #0d6efd;
+}
+
+.menu-option i {
+    margin-right: 10px;
+    font-size: 1rem;
+}
+
+/* Menús desplegables en modo expandido */
+.submenu {
+    padding-left: 15px;
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height var(--transition-duration) ease;
+}
+
+.submenu.show {
+    max-height: 500px;
+}
+
+/* Estilos para modo colapsado */
+.sidebar-collapsed .menu-item-text,
+.sidebar-collapsed .sidebar-logo-text,
+.sidebar-collapsed .toggle-text {
+    display: none;
+}
+
+.sidebar-collapsed .menu-item {
+    justify-content: center;
+    padding: 12px 0;
+}
+
+/* Toggle button */
+.toggle-btn-container {
+    padding: 15px;
+    border-top: 1px solid #dee2e6;
+    background-color: #f8f9fa;
+}
+
+.toggle-btn {
+    background: none;
+    border: none;
+    font-size: 1.2rem;
+    cursor: pointer;
+    color: #495057;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+}
+
+.toggle-btn:hover {
+    color: #0d6efd;
+}
+
+.toggle-icon {
+    transition: transform var(--transition-duration) ease;
+}
+
+.sidebar-collapsed .toggle-icon {
+    transform: rotate(180deg);
+}
+
+/* Dropdown de topbar */
+.dropdown-menu {
+    width: var(--dropdown-menu-width);
+}
+
+.dropdown-item {
+    padding: var(--dropdown-item-padding) !important;
+    font-size: 0.95rem;
+}
+
+.dropdown-item i {
+    font-size: 1.2rem;
+}
+
+.dropdown-item small {
+    font-size: 0.85rem;
+}
+
+.dropdown-item:hover {
+    background-color: rgba(0, 0, 0, 0.05);
+}
+
+.dropdown-toggle {
+    padding: 0.5rem 1rem !important;
+    font-size: 1rem;
+}
+
+.dropdown-toggle i {
+    font-size: 1.3rem;
+}
+
+.footer {
+    position: fixed;
+    bottom: 0;
+    left: var(--sidebar-expanded-width);
+    right: 0;
+    z-index: 1000;
+    background-color: #f8f9fa;
+    padding: 1rem 40px;
+    border-top: 1px solid #dee2e6;
+    transition: left 0.3s ease;
+}
+
+/* Cuando la sidebar está colapsada */
+.footer.footer-collapsed {
+    left: var(--sidebar-collapsed-width);
+}
+
+/* Ajuste para el contenido principal para evitar que se oculte detrás del footer */
+.content-with-padding {
+    padding-bottom: 60px; /* Ajusta este valor según la altura de tu footer */
+    transition: all var(--transition-duration) ease;
+}
+
+/* Estilos para el contenedor principal */
+.content-page {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}

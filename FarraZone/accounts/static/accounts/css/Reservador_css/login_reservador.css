@@ -1,0 +1,256 @@
+:root {
+    /* 🎨 Colores principales */
+    --color-bg: #1e1f26;
+    --color-card: #2b2c34;
+    --color-accent: #ff007f;
+    --color-purple: #6a0dad;
+    --color-gold: #ffd700;
+    --color-text: #ffffff;
+
+    /* 🎨 Paleta extendida */
+    --si-primary: #6366f1;
+    --si-pink: #d63384;
+    --si-purple: #6f42c1;
+    --si-black: #000;
+    --si-white: #fff;
+    --si-gray: #9397ad;
+    --si-gray-dark: #33354d;
+    --si-gray-800: #33354d;
+    --si-gray-900: #0b0f19;
+
+    /* 🎨 Degradado personalizado */
+    --gradient-start: #1a1325;
+    --gradient-middle: #3b2b3f;
+    --gradient-end: #1c1c1c;
+}
+
+/* 🌌 Fondo del body con degradado animado */
+body {
+    background: linear-gradient(135deg, var(--gradient-start), var(--gradient-middle), var(--gradient-end));
+    background-size: 400% 400%;
+    animation: gradientBG 18s ease infinite;
+    color: var(--color-text);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* 🎞️ Animación de aparición */
+@keyframes fadeIn {
+    0% { opacity: 0; transform: translateY(20px); }
+    100% { opacity: 1; transform: translateY(0); }
+}
+
+/* 🃏 Estilos de tarjeta */
+.card {
+    background-color: var(--color-card);
+    color: var(--color-text);
+    border: 1px solid var(--si-gray-800);
+    border-radius: 16px;
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.4);
+    transition: transform 0.3s ease;
+    background: linear-gradient(135deg, #af81eb, #000000, #ff007f); 
+    overflow: hidden;
+    z-index: 0;
+}
+
+.card::before {
+    content: "";
+    position: absolute;
+    top: -2px;
+    left: -2px;
+    right: -2px;
+    bottom: -2px;
+    z-index: -1;
+    background: linear-gradient(135deg, #af81eb, #000000, #ff007f); 
+    background-size: 400% 400%;
+    animation: borderGlow 6s ease infinite;
+    border-radius: 20px;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
+
+.card-header {
+    color: var(--color-text);
+    text-align: center;
+    border-radius: 14px;
+    padding: 1.2rem 1rem;
+}
+
+.card-header h3 {
+    margin: 0;
+    font-size: 1.8rem;
+    font-weight: 700;
+}
+
+.card-body {
+    padding: 2rem;
+}
+
+/* ----------------------------------------------
+   ANIMACIONES
+---------------------------------------------- */
+@keyframes slideFadeIn {
+    0% {
+        opacity: 0;
+        transform: translateY(180px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes borderGlow {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+.login-form-box {
+    animation: slideFadeIn 1.2s ease-in-out;
+}
+
+
+/* 🧾 Inputs */
+.form-control {
+    background-color: var(--si-gray-dark);
+    color: var(--color-text);
+    border: 1px solid var(--color-gold);
+    border-radius: 8px;
+    padding: 0.75rem;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.form-control::placeholder {
+    color: var(--si-gray);
+}
+
+.form-control:focus {
+    background-color: var(--si-gray-900);
+    border-color: var(--color-accent);
+    box-shadow: 0 0 10px var(--color-accent);
+    color: var(--color-text);
+}
+
+/* 🔘 Botón */
+.btn-primary {
+    background: linear-gradient(to right, var(--color-accent), var(--color-purple));
+    border: none;
+    padding: 0.75rem;
+    font-weight: bold;
+    border-radius: 8px;
+    transition: background 0.4s ease;
+    box-shadow: 0 4px 10px rgba(255, 0, 127, 0.3);
+}
+
+.btn-primary:hover {
+    background: linear-gradient(to right, var(--color-gold), var(--si-pink));
+    color: var(--si-black);
+}
+
+/* 🔗 Enlaces */
+.text-center a {
+    color: var(--si-purple);
+    font-weight: 600;
+    text-decoration: underline;
+    transition: color 0.3s ease;
+}
+
+.text-center a:hover {
+    color: var(--color-accent);
+}
+
+/* 🖼️ Imágenes */
+.img-fluid {
+    max-width: 100%;
+    height: auto;
+    border-radius: 16px;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.5);
+    transition: transform 0.3s ease;
+}
+
+.img-fluid:hover {
+    transform: scale(1.02);
+}
+
+/* 🔳 Unificar imagen y formulario */
+.card,
+.img-fluid {
+    height: 100%;
+    border-radius: 16px;
+    border: none;
+}
+
+/* 📱 Responsividad */
+@media (max-width: 768px) {
+    .col-md-6 {
+        margin-bottom: 1.5rem;
+    }
+}
+
+/* 🧱 Contenedor principal de login */
+.login-container {
+    position: relative;
+    height: 100vh;
+    background-image: url('/static/accounts/img/login-reservador.png');
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    justify-content: center; /* Centrado horizontal */
+    align-items: center;     /* Centrado vertical */
+    padding: 0;
+}
+
+/* ❌ Ocultar imagen si se usaba como contenedor separado */
+.login-image {
+    display: none;
+}
+
+/* 🧩 Contenedor del formulario */
+.login-form-overlay {
+    max-width: 400px;
+    width: 100%;
+    z-index: 10;
+}
+
+/* 💡 Caja con fondo semi-transparente */
+.login-form-box .card {
+    background-color: rgba(15, 15, 25, 0.95);
+    color: #fff;
+    border-radius: 20px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.8);
+    padding: 2rem;
+    border: none;
+}
+
+.login-form-box {
+    animation: fadeIn 1.2s ease-in-out;
+}
+
+.login-form-box {
+    margin-bottom: 0 !important;
+}
+
+.card {
+    margin-bottom: 0 !important;
+}
+
+footer {
+    margin-top: 0 !important;
+    padding-top: 5rem; /* opcional, si quieres algo mínimo de separación visual */
+}
+
+.card-body {
+    padding-bottom: 0.5rem !important; /* antes era más alto */
+}
+
+.card-body .text-center {
+    margin-bottom: 0 !important;
+    padding-bottom: 0.25rem; /* opcional */
+}
+
+.card-body .text-center p {
+    margin-bottom: 0 !important; /* elimina margen del párrafo */
+}
+

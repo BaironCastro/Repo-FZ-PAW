@@ -1,0 +1,79 @@
+<div class="row mt-4">
+    <div class="col-md-3">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title">Perfil</h5>
+                <p class="card-text">Ver y actualizar tu perfil</p>
+                <a href="{% url 'profiles:ver_perfil' %}" class="btn btn-primary">Ver Perfil</a>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-3">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title">Bares y Eventos</h5>
+                <p class="card-text">Explora y descubre nuevos lugares</p>
+                <a href="{% url 'bars:buscar_bares' %}" class="btn btn-primary">Buscar Bares</a>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-3">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title">Reservas</h5>
+                <p class="card-text">Realiza nuevas reservas</p>
+                <a href="{% url 'reservations:nueva_reserva' %}" class="btn btn-primary">Hacer Reserva</a>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-3">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title">Mis Reservas</h5>
+                <p class="card-text">Ver y gestionar tus reservas</p>
+                <a href="{% url 'reservations:ver_reservas' %}" class="btn btn-primary">Ver Reservas</a>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-3 mt-4">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title">Pagos</h5>
+                <p class="card-text">Realizar pagos</p>
+                <a href="{% url 'payments:realizar_pago' %}" class="btn btn-primary">Realizar Pago</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-md-12">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title">Estadísticas</h5>
+                <div class="row">
+                    <div class="col-md-3">
+                        <div class="card text-white bg-primary mb-3">
+                            <div class="card-body">
+                                <h5 class="card-title">Total Reservas</h5>
+                                <p class="card-text">{{ total_reservas }}</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="card text-white bg-warning mb-3">
+                            <div class="card-body">
+                                <h5 class="card-title">Pendientes</h5>
+                                <p class="card-text">{{ reservas_pendientes }}</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

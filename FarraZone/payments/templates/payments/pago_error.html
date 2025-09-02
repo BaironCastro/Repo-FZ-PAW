@@ -1,0 +1,85 @@
+{% extends 'base-reservador.html' %}
+{% load humanize %}
+
+{% block title %}Error en el Pago - FarraZone{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card border-0 shadow">
+                <div class="card-header bg-danger text-white text-center">
+                    <h2 class="mb-0"><i class="fas fa-exclamation-triangle me-2"></i> Error en el Pago</h2>
+                </div>
+                <div class="card-body text-center p-5">
+                    <div class="mb-4">
+                        <div class="d-inline-flex align-items-center justify-content-center rounded-circle bg-danger bg-opacity-10 mb-3" style="width: 100px; height: 100px;">
+                            <i class="fas fa-times-circle text-danger" style="font-size: 3rem;"></i>
+                        </div>
+                        <h3 class="mb-3">¡Ups! Algo salió mal</h3>
+                        <p class="lead">No pudimos procesar tu pago correctamente.</p>
+                    </div>
+
+                    <div class="alert alert-danger">
+                        <h5 class="alert-heading">Detalles del error:</h5>
+                        <hr>
+                        <div class="text-start">
+                            <p class="mb-2">
+                                <strong>Razón:</strong> 
+                                {% if pago.status_detail %}
+                                    {{ pago.status_detail }}
+                                {% else %}
+                                    No se pudo completar la transacción (Error: {{ pago.status|default:"desconocido" }})
+                                {% endif %}
+                            </p>
+                            <p class="mb-2">
+                                <strong>Número de referencia:</strong> {{ pago.id }}
+                            </p>
+                            <p class="mb-0">
+                                <strong>Reserva #:</strong> {{ pago.reserva.id }}
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="mt-4">
+                        <p>Por favor, intenta nuevamente o elige otro método de pago.</p>
+                        <p class="mb-4">Si el problema persiste, verifica los fondos en tu cuenta o contacta a tu entidad bancaria.</p>
+                        
+                        <div class="alert alert-info">
+                            <i class="fas fa-info-circle me-2"></i>
+                            <strong>¿Necesitas ayuda?</strong> Si el error persiste, puedes intentar con otro método de pago o contactar a nuestro soporte.
+                        </div>
+                    </div>
+
+                    <div class="d-grid gap-2 d-md-flex justify-content-center mt-4">
+                        <a href="{% url 'reservations:reserva_detail' pago.reserva.id %}" class="btn btn-primary me-md-2">
+                            <i class="fas fa-credit-card me-1"></i> Reintentar pago
+                        </a>
+                        <a href="{% url 'payments:procesar_pago_efectivo' pago.reserva.id %}" class="btn btn-outline-primary me-md-2">
+                            <i class="fas fa-money-bill-wave me-1"></i> Pagar en efectivo
+                        </a>
+                        {% url 'contacto' as contacto_url %}
+                        {% if contacto_url %}
+                        <a href="{{ contacto_url }}" class="btn btn-outline-secondary">
+                            <i class="fas fa-headset me-1"></i> Contactar soporte
+                        </a>
+                        {% endif %}
+                    </div>
+
+                    <div class="mt-4 pt-3 border-top">
+                        <p class="text-muted small mb-0">
+                            <i class="fas fa-info-circle me-1"></i>
+                            Si el monto fue descontado de tu cuenta, por favor contáctanos con el número de referencia.
+                        </p>
+                    </div>
+                </div>
+                <div class="card-footer bg-light text-center">
+                    <a href="{% url 'core:reservador_home' %}" class="text-muted">
+                        <i class="fas fa-arrow-left me-1"></i> Volver al inicio
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

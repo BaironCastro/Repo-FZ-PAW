@@ -1,0 +1,498 @@
+/* ===================================================================
+   EDITAR BEBIDA - ESTILOS CSS
+   Archivo: editar_bebida.css
+   Propósito: Estilos para la página de edición de bebidas
+   Tema: Oscuro con acentos rosa/morado y animaciones
+=================================================================== */
+
+/* ===========================
+   VARIABLES CSS GLOBALES
+=========================== */
+:root {
+    /* Colores principales del tema */
+    --color-bg: #0e0e14;           /* Fondo principal oscuro */
+    --color-card: #2b2c34;         /* Fondo de tarjetas */
+    --color-accent: #ff007f;       /* Rosa principal */
+    --color-purple: #6a0dad;       /* Morado secundario */
+    --color-gold: #ffd700;         /* Dorado para acentos */
+    --color-text: #ffffff;         /* Texto principal */
+
+    /* Paleta de colores secundarios */
+    --si-primary: #6366f1;         /* Azul primario */
+    --si-pink: #d63384;           /* Rosa Bootstrap */
+    --si-gray: #9ca3af;           /* Gris neutro */
+    --si-white: #fff;             /* Blanco puro */
+    --si-black: #000;             /* Negro puro */
+}
+
+/* ===========================
+   CONFIGURACIÓN GLOBAL
+=========================== */
+/* Fondo animado con textura de fibra de carbono */
+body {
+    background-image: url("https://www.transparenttextures.com/patterns/carbon-fibre.png");
+    background-repeat: repeat;
+    background-color: #181a1f;
+    background-attachment: fixed;
+    background-size: auto;
+    color: var(--color-purple);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    padding: 0;
+    animation: moverFondo 80s linear infinite;
+}
+
+/* Animación sutil del fondo */
+@keyframes moverFondo {
+    0% { background-position: 0 0; }
+    100% { background-position: 400px 400px; }
+}
+
+/* ===========================
+   ENCABEZADOS Y TÍTULOS
+=========================== */
+/* Título principal de la página */
+.page-title {
+    font-size: 1.6rem;
+    font-weight: 600;
+    color: var(--color-accent);
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+/* Títulos de sección h5 */
+h5.mb-4 {
+    color: var(--color-accent) !important;
+    font-weight: 600;
+    font-size: 1.25rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 1.5rem !important;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+    padding-bottom: 8px;
+    display: inline-block;
+}
+
+/* Título h4 en card-header */
+.card-header h4.mb-0 {
+    color: #ffffff !important;
+    font-weight: 700;
+    font-size: 1.5rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    text-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
+    margin: 0 !important;
+    text-align: center;
+}
+
+/* Contenedor del título con fondo */
+.page-title-box {
+    background-color: rgba(30, 30, 35, 0.7);
+    padding: 12px 18px;
+    border-radius: 8px;
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--color-accent);
+}
+
+/* ===========================
+   TARJETAS Y CONTENEDORES
+=========================== */
+.card {
+    background-color: rgba(24, 26, 31, 0.95);
+    border: 1px solid var(--color-accent);
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+    backdrop-filter: blur(5px);
+    overflow: hidden;
+    animation: fadeInUp 0.6s ease-out;
+}
+
+.card-body {
+    padding: 2rem;
+    position: relative;
+}
+
+/* Mejorar el card-header */
+.card-header.bg-primary {
+    background: var(--color-accent) !important;
+    border: none !important;
+    border-radius: 10px 10px 0 0 !important;
+    padding: 1.5rem 2rem !important;
+    box-shadow: 0 4px 12px rgba(255, 0, 127, 0.3);
+}
+
+/* ===========================
+   FORMULARIOS - CAMPOS BASE
+=========================== */
+.form-control {
+    background-color: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    color: #ffffff !important;
+    transition: all 0.3s ease;
+    padding: 12px 15px;
+    border-radius: 8px;
+    font-size: 1rem;
+    backdrop-filter: blur(5px);
+}
+
+.form-control:focus {
+    border-color: #1e88e5;
+    box-shadow: 0 0 0 0.2rem rgba(255, 215, 0, 0.25);
+    background-color: rgba(255, 255, 255, 0.08);
+    outline: none;
+    transform: translateY(-1px);
+}
+
+/* ===========================
+   CAMPOS SELECT
+=========================== */
+.form-select {
+    background-color: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    color: #ffffff !important;
+    padding: 10px 12px;
+    border-radius: 8px;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+    appearance: none;
+    background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg fill='%23ffffff' height='20' viewBox='0 0 20 20' width='20' xmlns='http://www.w3.org/2000/svg'%3E%3Cpolygon points='0,0 20,0 10,10'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+    background-size: 12px;
+    cursor: pointer;
+}
+
+.form-select:focus {
+    border-color: #1e88e5;
+    box-shadow: 0 0 0 0.2rem rgba(30, 136, 229, 0.25);
+    outline: none;
+    background-color: rgba(255, 255, 255, 0.08);
+}
+
+.form-select option {
+    background-color: #2b2c34 !important;
+    color: #ffffff !important;
+    padding: 12px 15px;
+    font-weight: 500;
+    border: none;
+}
+
+/* ===========================
+   ETIQUETAS Y TEXTO
+=========================== */
+.form-label,
+label {
+    color: #ffffff !important;
+    font-weight: 600;
+    font-size: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 0.5rem;
+    display: block;
+}
+
+.form-text {
+    color: #ffffff !important;
+    font-size: 1rem;
+    margin-top: 5px;
+}
+
+::placeholder {
+    color: rgba(255, 255, 255, 0.6) !important;
+    font-style: italic;
+}
+
+/* ===========================
+   GRUPOS DE INPUT
+=========================== */
+.input-group-text {
+    background-color: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    color: #fff;
+    transition: all 0.3s ease;
+    border-radius: 0 8px 8px 0;
+    border-left: none;
+    padding: 12px 15px;
+    display: flex;
+    align-items: center;
+    font-size: 1.1rem;
+}
+
+.input-group:hover .input-group-text {
+    background-color: rgba(255, 0, 127, 0.1);
+    border-color: var(--color-accent);
+}
+
+/* ===========================
+   CAMPOS DE ARCHIVO E IMAGEN
+=========================== */
+.img-thumbnail {
+    border-radius: 8px;
+    border: 2px solid rgba(255, 255, 255, 0.15);
+    padding: 4px;
+    background-color: rgba(255, 255, 255, 0.05);
+}
+
+.form-check-input:checked {
+    background-color: var(--color-accent);
+    border-color: var(--color-accent);
+}
+
+.form-check-label {
+    color: #ffffff !important;
+    font-weight: 500;
+    margin-bottom: 0;
+}
+
+/* ===========================
+   BOTONES
+=========================== */
+.btn {
+    display: inline-block;
+    font-weight: 500;
+    line-height: 1.5;
+    color: #fff;
+    text-align: center;
+    text-decoration: none;
+    vertical-align: middle;
+    cursor: pointer;
+    border: 1px solid transparent;
+    padding: 12px 24px;
+    font-size: 0.875rem;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.btn-primary {
+    background-color: var(--color-accent);
+    border-color: var(--color-accent);
+    box-shadow: 0 4px 12px rgba(255, 0, 127, 0.3);
+}
+
+.btn-primary:hover {
+    background-color: var(--color-purple);
+    border-color: var(--color-purple);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(106, 13, 173, 0.4);
+}
+
+.btn-secondary {
+    background-color: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    color: #ffffff;
+}
+
+.btn-secondary:hover {
+    background-color: rgba(255, 255, 255, 0.2);
+    border-color: rgba(255, 255, 255, 0.5);
+    color: #ffffff;
+    transform: translateY(-1px);
+}
+
+/* ===========================
+   ALERTAS
+=========================== */
+.alert {
+    border-radius: 8px;
+    border: none;
+    backdrop-filter: blur(10px);
+    font-weight: 500;
+}
+
+.alert-info {
+    background-color: rgba(23, 162, 184, 0.2);
+    color: #17a2b8;
+    border-left: 4px solid #17a2b8;
+}
+
+/* ===========================
+   RESPONSIVE DESIGN
+=========================== */
+@media (max-width: 768px) {
+    .page-title-box {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .card-body {
+        padding: 1.5rem;
+    }
+    
+    .btn {
+        width: 100%;
+        margin-bottom: 10px;
+    }
+    
+    .d-flex.justify-content-between {
+        flex-direction: column;
+    }
+}
+
+@media (max-width: 576px) {
+    .page-title {
+        font-size: 1.3rem;
+    }
+    
+    .card-body {
+        padding: 1rem;
+    }
+    
+    .form-control,
+    .form-select {
+        font-size: 16px;
+    }
+}
+
+/* ===========================
+   ANIMACIONES Y TRANSICIONES
+=========================== */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.form-control:focus,
+.form-select:focus {
+    animation: focusGlow 0.3s ease-out;
+}
+
+@keyframes focusGlow {
+    0% {
+        box-shadow: 0 0 0 0 rgba(255, 215, 0, 0.4);
+    }
+    100% {
+        box-shadow: 0 0 0 0.2rem rgba(255, 215, 0, 0.25);
+    }
+}
+
+/* ===========================
+   UTILIDADES ADICIONALES
+=========================== */
+::selection {
+    background-color: rgba(255, 0, 127, 0.3);
+    color: white;
+}
+
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--color-accent);
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--color-purple);
+}
+
+/* ===========================
+   FOOTER
+=========================== */
+.footer {
+    background-color: #ffffff !important;
+    color: #333333 !important;
+    padding: 20px 0;
+    border-top: 2px solid var(--color-accent);
+    margin-top: 2rem;
+}
+
+.footer a {
+    color: #1e88e5 !important;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.footer a:hover {
+    text-decoration: underline;
+    color: var(--color-accent) !important;
+}
+
+.footer .text-muted {
+    color: #666666 !important;
+}
+
+.footer .bg-light {
+    background-color: #ffffff !important;
+}
+
+/* ===========================
+   NAVBAR Y BUSCADOR
+=========================== */
+.navbar {
+    background: linear-gradient(90deg, #ffffff, #ffffff);
+    border-bottom: 2px solid var(--color-accent);
+    border-radius: 8px;
+}
+
+.navbar .nav-link,
+.navbar-brand {
+    color: #000000 !important;
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+
+.navbar .nav-link:hover {
+    color: #1e88e5 !important;
+    transform: translateY(-1px);
+}
+
+.navbar .input-group .form-control {
+    background-color: rgba(255, 255, 255, 0.95) !important;
+    border: 1px solid rgba(255, 0, 127, 0.3);
+    color: #333333 !important;
+    padding: 8px 12px;
+    border-radius: 6px 0 0 6px;
+    font-size: 0.9rem;
+    min-width: 200px;
+}
+
+.navbar .input-group .form-control:focus {
+    border-color: var(--color-accent);
+    box-shadow: 0 0 0 0.2rem rgba(255, 0, 127, 0.25);
+    background-color: #ffffff !important;
+    outline: none;
+}
+
+.navbar .input-group .form-control::placeholder {
+    color: rgba(51, 51, 51, 0.6) !important;
+    font-style: italic;
+}
+
+.navbar .btn-primary {
+    background-color: var(--color-accent);
+    border-color: var(--color-accent);
+    border-radius: 0 6px 6px 0;
+    padding: 8px 12px;
+    transition: all 0.3s ease;
+}
+
+.navbar .btn-primary:hover {
+    background-color: var(--color-purple);
+    border-color: var(--color-purple);
+    transform: translateY(-1px);
+}
+
+.navbar .btn-primary i {
+    font-size: 1rem;
+}
+
+/* Forzar visibilidad del buscador */
+.navbar form.d-none.d-lg-block {
+    display: block !important;
+}
+
+.d-none.d-lg-block.me-3 {
+    display: block !important;
+}

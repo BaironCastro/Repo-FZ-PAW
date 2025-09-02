@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}FarraZone{% endblock %}</title>
+    {% load static %}
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{% static 'core/css/base-reservador.css' %}">
+</head>
+<body class="d-flex flex-column min-vh-100">
+    <!-- Top Bar -->
+    <div class="top-bar" style="position: relative; z-index: 1000; background-color: #2c2c3d; padding: 20px 20px;">
+        <div class="container">
+            <div class="row align-items-center">
+                <!-- Logo alineado a la izquierda -->
+                <div class="col-auto">
+                    <div class="logo">
+                        {% if request.user.is_authenticated %}
+                            <a href="{% url 'core:reservador_home' %}">
+                        {% else %}
+                            <a href="{% url 'core:homepage_reservador' %}">
+                        {% endif %}
+                            <img src="{% static 'core/images/Logo.png' %}" alt="Logo FarraZone" class="logo-img" />
+                        </a>
+                    </div>
+                </div>            
+                
+                <!-- Redes sociales centrados -->
+                <div class="col">
+                    <div class="social-icons text-center">
+                        <a href="https://x.com/FarraZoneX"><i class="fab fa-twitter"></i></a>
+                        <a href="https://www.facebook.com/profile.php?id=61579713759638"><i class="fab fa-facebook-f"></i></a>
+                        <a href="https://www.instagram.com/farrazone_"><i class="fab fa-instagram"></i></a>
+                        <a href="https://www.youtube.com/channel/UC5x_lYwjxeyU8RJ26jI59lw"><i class="fab fa-youtube"></i></a>
+                        <a href="https://x.com/FarraZoneX"><i class="fab fa-x"></i></a>
+                    </div>
+                </div>
+                
+                <!-- Botones alineados a la derecha -->
+                <div class="col-auto">
+                    <div class="d-flex align-items-center">
+                        {% if request.user.is_authenticated %}
+                            <div class="dropdown me-2">
+                                <button class="btn btn-outline-primary dropdown-toggle" type="button" data-bs-toggle="dropdown">
+                                    <i class="bi bi-person-circle me-1"></i> Mi Perfil
+                                </button>
+                                <ul class="dropdown-menu dropdown-menu-end">
+                                    <li><a class="dropdown-item" href="{% url 'core:reservador_home' %}">Ver Mis Reservas</a></li>
+                                    <li><a class="dropdown-item" href="{% url 'accounts:editar_perfil_reservador' %}">Editar Perfil</a></li>
+                                </ul>
+                            </div>
+                            <a href="{% url 'accounts:logout_reservador' %}?next={% url 'core:homepage_reservador' %}" class="btn btn-danger">
+                                <i class="bi bi-box-arrow-right me-1"></i> Cerrar Sesión
+                            </a>
+                        {% else %}
+                            <a href="{% url 'accounts:login_reservador' %}?next={{ request.path }}" class="btn btn-primary">
+                                <i class="bi bi-box-arrow-in-right me-1"></i> Iniciar Sesión como Reservador
+                            </a>
+                            <a href="{% url 'accounts:registro_usuario_reservador' %}" class="btn btn-outline-primary ms-2">
+                                <i class="bi bi-person-plus me-1"></i> Registrarse como Reservador
+                            </a>
+                            <a href="{% url 'core:homepage_gestorBar' %}" class="btn btn-outline-success ms-2">
+                                <i class="bi bi-building me-1"></i> Registra tu Bar
+                            </a>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    {% block extra_css %}{% endblock %}
+
+    <!-- Main Content -->
+    <div class="flex-grow-1 content-with-padding">
+        <main>
+            {% block content %}{% endblock %}
+        </main>
+    </div>
+
+    <!-- Footer -->
+<footer class="bg-dark text-white py-5">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-lg-4">
+          <img src="{% static 'core/images/Logo.png' %}" alt="Logo" class="mb-3" style="height: 40px;">
+          <p>Encuentra los mejores bares y vive experiencias inolvidables en la ciudad.</p>
+          <p>La mejor plataforma para reservar y gestionar tus eventos nocturnos.</p>
+          <div class="social-links">
+            <a href="https://www.facebook.com/profile.php?id=61579713759638" class="text-white me-3"><i class="fab fa-facebook-f"></i></a>
+            <a href="https://x.com/FarraZoneX" class="text-white me-3"><i class="fab fa-twitter"></i></a>
+            <a href="https://www.instagram.com/farrazone_" class="text-white me-3"><i class="fab fa-instagram"></i></a>
+            <a href="#" class="text-white"><i class="fab fa-tiktok"></i></a>
+          </div>
+        </div>
+        <div class="col-md-4 col-lg-2">
+          <h5>Explorar</h5>
+          <ul class="list-unstyled">
+            <li class="mb-2"><a href="#" class="text-white text-decoration-none">Inicio</a></li>
+            <li class="mb-2"><a href="#bares_populares" class="text-white text-decoration-none">Bares</a></li>
+            <li class="mb-2"><a href="#eventos_hoy" class="text-white text-decoration-none">Eventos</a></li>
+          </ul>
+        </div>
+        <div class="col-md-4 col-lg-3">
+          <h5>Empresa</h5>
+          <ul class="list-unstyled">
+            <li class="mb-2"><a href="#" class="text-white text-decoration-none">Acerca de nosotros</a></li>
+            <li class="mb-2"><a href="#" class="text-white text-decoration-none">Contáctanos</a></li>
+            <li class="mb-2"><a href="#" class="text-white text-decoration-none">Términos y condiciones</a></li>
+            <li class="mb-2"><a href="#" class="text-white text-decoration-none">Política de privacidad</a></li>
+          </ul>
+        </div>
+        
+        <div class="col-md-4 col-lg-3">
+          <div class="contact-info">
+            <p><i class="fas fa-location-dot"></i> Bogotá / Carrera XX #11-10</p>
+            <p><i class="fas fa-envelope"></i> FarraZone@Thebest.page.com</p>
+            <p><i class="fas fa-phone"></i> +57 3019122731</p>
+            <p><i class="fas fa-globe"></i> www.FarraZone.com</p>
+          </div>
+        </div>
+      </div>
+      <hr class="my-4">
+      <div class="text-center">
+        <p class="mb-0">&copy; 2024 FarraZone. Todos los derechos reservados.</p>
+      </div>
+    </div>
+  </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Custom JS -->
+    <script src="{% static 'js/main.js' %}"></script>
+    {% block extra_js %} {% endblock %}
+</body>
+</html>

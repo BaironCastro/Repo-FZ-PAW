@@ -1,0 +1,185 @@
+/* =====================
+    🎬 ANIMACIONES
+===================== */
+@keyframes fadeInUp {
+    0% {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes gradientBG {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* =====================
+    🎨 FONDO Y BODY
+===================== */
+body {
+    background: linear-gradient(-45deg, #1e1f26, #2b2c34, #6a0dad, #ff007f);
+    background-size: 400% 400%;
+    animation: gradientBG 12s ease infinite;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: #ffffff;
+    margin: 0;
+    padding: 0;
+}
+
+/* =====================
+    📦 FORMULARIO - CONTENEDOR
+===================== */
+.registro-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 80vh;
+    padding: 20px;
+}
+
+.registro-container {
+    background: rgba(30, 31, 38, 0.92);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 105, 180, 0.2);
+    border-radius: 16px;
+    box-shadow: 0 10px 20px rgba(255, 0, 128, 0.15);
+    width: 100%;
+    max-width: 400px;
+    padding: 16px 18px;
+    animation: fadeInUp 0.8s ease-out;
+    background: linear-gradient(135deg, #af81eb, #000000, #ff007f); 
+    background-size: 400% 400%;
+    animation: borderGlow 6s ease infinite;
+}
+
+@keyframes borderGlow {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* =====================
+    📝 TITULO
+===================== */
+.registro-header h2 {
+    text-align: center;
+    color: #ffffff;
+    font-size: 2.0rem;
+    margin-bottom: 34px;
+    letter-spacing: 0.5px;
+    font-weight: 700;
+    text-shadow: 0 0 6px rgba(199, 13, 13, 0.5);
+}
+
+
+/* =====================
+    📋 FORMULARIO - CAMPOS
+===================== */
+.registro-form {
+    display: grid;
+    gap: 8px; /* 🔹 Menos espacio entre campos */
+}
+
+.form-control {
+    background-color: #2b2c34;
+    color: #ffffff;
+    border: 1px solid #ffd700;
+    border-radius: 8px;
+    padding: 6px 10px;
+    font-size: 0.85rem;
+    transition: all 0.3s ease;
+    height: 34px;
+}
+
+.form-control::placeholder {
+    color: rgba(255, 255, 255, 0.7);
+}
+
+.form-control:focus {
+    border-color: #ff007f;
+    box-shadow: 0 0 6px rgba(255, 215, 0, 0.4);
+    outline: none;
+}
+
+/* =====================
+    🔘 BOTONES
+===================== */
+.registro-botones {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 14px;
+}
+
+.btn-register, .btn-login {
+    flex: 1;
+    padding: 8px 10px;
+    font-size: 0.85rem;
+    border-radius: 8px;
+    font-weight: 600;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+/* Botón principal */
+.btn-register {
+    background: linear-gradient(90deg, #ff007f, #6a0dad);
+    color: white;
+    border: none;
+    box-shadow: 0 0 10px rgba(255, 105, 180, 0.3);
+}
+
+.btn-register:hover {
+    background: linear-gradient(90deg, #ffd700, #ff007f);
+    color: #000000;
+}
+
+.btn-primary:hover {
+    background: linear-gradient(to right, var(--color-gold), var(--si-pink));
+    color: var(--si-black);
+}
+
+/* =====================
+    📌 FOOTER
+===================== */
+.registro-footer p {
+    text-align: center;
+    margin-top: 8px;
+    font-size: 1rem;
+    color: #ffffff;
+}
+
+.registro-footer a {
+    color:  #6f42c1;;
+    text-decoration: underline;
+    transition: color 0.3s ease;
+    font-size: 1rem;
+}
+
+.registro-footer a:hover {
+    color: #ff007f;
+}
+
+/* =====================
+    ℹ️ TEXTOS DE AYUDA
+===================== */
+small.form-text,
+.help-block,
+.invalid-feedback,
+.text-muted {
+    color: #c77dff !important;
+    font-size: 0.7rem;
+}
+
+
+
+
+
+
+

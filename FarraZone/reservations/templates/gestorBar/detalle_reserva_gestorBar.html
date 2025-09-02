@@ -1,0 +1,425 @@
+{% extends 'base-dashboard-gestorBar.html' %}
+{% load static %}
+{% load humanize %}
+{% load custom_filters %}
+{% load tz %}
+
+{% block title %}Reserva #{{ reserva.id }} - Gestión{% endblock %}
+
+{% block extra_css %}
+<style>
+    @media print {
+        .no-print {
+            display: none !important;
+        }
+        body {
+            font-size: 12px;
+        }
+        .card {
+            border: 1px solid #dee2e6 !important;
+            box-shadow: none !important;
+        }
+    }
+    .price {
+        font-family: 'Courier New', monospace;
+        font-weight: bold;
+    }
+    
+    
+</style>
+{% endblock %}
+
+{% block content %}
+<link rel="stylesheet" href="{% static 'reservations/css/gestorBar/detalle_reserva_gestorBar.css' %}">
+<div class="container mt-4">
+    <div class="row">
+        <div class="col-12">
+            
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <div>
+                    <h1 class="h3 mb-0">Reserva #{{ reserva.id }}</h1>
+                </div>
+                <div class="d-flex align-items-center">
+                    <div class="dropdown me-2 status-dropdown">
+                        <button class="btn btn-{% if reserva.estado == 'ACTIVA' %}success{% elif reserva.estado == 'PENDIENTE_POR_PAGO' %}warning{% elif reserva.estado == 'CANCELADA' or reserva.estado == 'RECHAZADA' %}danger{% else %}secondary{% endif %} dropdown-toggle" 
+                                type="button" id="estadoDropdown" data-bs-toggle="dropdown" aria-expanded="false">
+                            {{ reserva.get_estado_display }}
+                        </button>
+                        <ul class="dropdown-menu" aria-labelledby="estadoDropdown" style="min-width: 230px; width: 230px;">
+                            {% if reserva.estado == 'ACTIVA' or reserva.estado == 'POR PAGAR' %}
+                                <li>
+                                    <form method="post" action="{% url 'reservations:actualizar_estado_reserva' pk=reserva.id %}" class="d-inline">
+                                        {% csrf_token %}
+                                        <input type="hidden" name="nuevo_estado" value="ASISTIO">
+                                        <button type="submit" class="dropdown-item" onclick="return confirm('¿Estás seguro de marcar esta reserva como ASISTIÓ? Esta acción no se puede deshacer.');">
+                                            <i class="fas fa-check-circle text-success me-1"></i> Marcar como Asistió
+                                        </button>
+                                    </form>
+                                </li>
+                                <li>
+                                    <form id="formNoAsistio" method="post" action="{% url 'reservations:actualizar_estado_reserva' pk=reserva.id %}" class="d-inline">
+                                        {% csrf_token %}
+                                        <input type="hidden" name="nuevo_estado" value="NO_ASISTIO">
+                                        <button type="button" class="dropdown-item" onclick="confirmarNoAsistio()">
+                                            <i class="fas fa-times-circle text-danger me-1"></i> Marcar como No Asistió
+                                        </button>
+                                    </form>
+                                </li>
+                                <script>
+                                function confirmarNoAsistio() {
+                                    if (confirm('¿Estás seguro de marcar esta reserva como NO ASISTIÓ? Se aplicará una multa según los términos del servicio.')) {
+                                        // Mostrar un indicador de carga
+                                        const btn = document.querySelector('button[onclick="confirmarNoAsistio()"]');
+                                        const originalHtml = btn.innerHTML;
+                                        btn.innerHTML = '<i class="fas fa-spinner fa-spin me-1"></i> Procesando...';
+                                        btn.disabled = true;
+                                        
+                                        // Enviar el formulario
+                                        document.getElementById('formNoAsistio').submit();
+                                    }
+                                }
+                                </script>
+                                <li><hr class="dropdown-divider"></li>
+                                <li>
+                                    <form method="post" action="{% url 'reservations:actualizar_estado_reserva' pk=reserva.id %}" class="d-inline">
+                                        {% csrf_token %}
+                                        <input type="hidden" name="nuevo_estado" value="CANCELADA">
+                                        <button type="submit" class="dropdown-item text-danger" onclick="return confirm('¿Estás seguro de cancelar esta reserva? Se reembolsará el 100% del monto al reservador.');">
+                                            <i class="fas fa-times-circle me-1"></i> Cancelar Reserva
+                                        </button>
+                                    </form>
+                                </li>
+                            {% endif %}
+                            
+                        </ul>
+                    </div>
+                    <button type="button" class="btn btn-outline-primary me-2" onclick="window.print()">
+                        <i class="fas fa-print me-1"></i> Imprimir
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Client Information -->
+            <div class="card mb-4">
+                <div class="card-header bg-light">
+                    <h5 class="mb-0">Información del Cliente</h5>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <h6 class="text-muted">Nombre</h6>
+                            <p class="mb-3">
+                                <i class="fas fa-user me-2"></i>
+                                {% if reserva.reservador.usuario.nombre and reserva.reservador.usuario.apellido %}
+                                    {{ reserva.reservador.usuario.nombre }} {{ reserva.reservador.usuario.apellido }}
+                                {% else %}
+                                    {{ reserva.reservador.usuario.email }}
+                                {% endif %}
+                            </p>
+                            
+                            
+                        </div>
+                        <div class="col-md-6">
+                            <h6 class="text-muted">Contacto</h6>
+                            <p class="mb-1">
+                                <i class="fas fa-envelope me-2">Email:</i>
+                                {{ reserva.reservador.usuario.email }}
+                            </p>
+                            {% if reserva.reservador.usuario.telefono %}
+                            <p class="mb-0">
+                                <i class="fas fa-phone me-2">Telefono:</i>
+                                {{ reserva.reservador.usuario.telefono }}
+                            </p>
+                            {% endif %}
+
+                            
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Imagen del Evento o Bar -->
+            {% if reserva.evento %}
+                <div class="card mb-4 no-print">
+                    <img src="{% if reserva.evento.imagen_evento %}{{ reserva.evento.imagen_evento.url }}{% else %}{% static 'img/evento-default.jpg' %}{% endif %}" 
+                         class="card-img-top" 
+                         alt="{{ reserva.evento.nombre }}" 
+                         style="max-height: 300px; object-fit: cover;">
+                    <div class="card-img-overlay d-flex flex-column justify-content-end" style="background: linear-gradient(transparent 0%, rgba(0,0,0,0.7) 100%);">
+                        
+                        <div class="d-flex justify-content-between align-items-center">
+                            <h5 class="text-primary mb-0">
+                                {% if reserva.evento %}
+                                    Detalles del Evento
+                                {% else %}
+                                    Detalles de la Reserva
+                                {% endif %}
+                            </h5>
+                            <div>
+                                {% if reserva.evento %}
+                                    <span class="badge bg-{% if reserva.evento.estado == 'ACTIVO' %}success{% elif reserva.evento.estado == 'FINALIZADO' %}info{% elif reserva.evento.estado == 'CANCELADO' %}danger{% else %}secondary{% endif %}">
+                                        {{ reserva.evento.get_estado_display }}
+                                    </span>
+                                {% else %}
+                                    <span class="badge bg-{% if reserva.estado == 'ACTIVA' %}success{% elif reserva.estado == 'PENDIENTE_POR_PAGO' %}warning{% elif reserva.estado == 'CANCELADA' or reserva.estado == 'RECHAZADA' %}danger{% else %}secondary{% endif %}">
+                                        {{ reserva.get_estado_display }}
+                                    </span>
+                                {% endif %}
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="text-white col-md-6 mt-4">
+                                {% if reserva.evento %}
+                                    <h6 class="text-white">Evento</h6>
+                                    <h4>{{ reserva.evento.nombre }}</h4>
+                                    <p class="text-white mb-2">
+                                        <i class="fas fa-map-marker-alt"></i>En {{ reserva.bar.nombre_bar }}
+                                    </p>
+                                {% else %}
+                                    <h6 class="text-muted">Bar</h6>
+                                    <h4>{{ reserva.bar.nombre_bar }}</h4>
+                                {% endif %}
+                                <p class="text-white mb-2">
+                                    <i class="fas fa-map-marker-alt"></i> 
+                                    {% if reserva.bar.ubicacion %}
+                                        {{ reserva.bar.ubicacion.direccion }}, {{ reserva.bar.ubicacion.localidad }}
+                                    {% else %}
+                                        Dirección no disponible
+                                    {% endif %}
+                                </p>
+                                <p class="text-white mb-0">
+                                    <i class="fas fa-phone"></i> 
+                                    {% if reserva.bar.usuario.telefono %}
+                                        {{ reserva.bar.usuario.telefono }}
+                                    {% else %}
+                                        No disponible
+                                    {% endif %}
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            {% elif reserva.bar.imagen_bar %}
+                <div class="card mb-4 no-print">
+                    <img src="{{ reserva.bar.imagen_bar.url }}" class="card-img-top" alt="{{ reserva.bar.nombre_bar }}" style="max-height: 300px; object-fit: cover;">
+                </div>
+            {% endif %}
+
+            <!-- Datos de la Reserva -->
+            <div class="card mb-4">
+                <div class="card-header bg-light">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <h5 class="mb-0">
+                            Datos reserva
+                        </h5>
+                        <div>
+                            <span class="badge bg-{% if reserva.estado == 'ACTIVA' %}success{% elif reserva.estado == 'PENDIENTE_POR_PAGO' %}warning{% elif reserva.estado == 'CANCELADA' or reserva.estado == 'RECHAZADA' %}danger{% else %}secondary{% endif %}">
+                                {{ reserva.get_estado_display }}
+                            </span>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <h6 class="text-muted">Fecha y Hora de la reserva</h6>
+                            <p class="mb-2">
+                                <i class="far fa-calendar-alt"></i> 
+                                {{ reserva.dia_reserva|date:"l, d F Y"|title }}
+                            </p>
+                            <p class="mb-2">
+                                <i class="far fa-clock me-2"></i>
+                                {{ reserva.dia_reserva|date:"d/m/Y h:i A" }}
+                            </p>
+                            <h6 class="text-muted">Cantidad de personas</h6>
+                            <p class="mb-0">
+                                <i class="fas fa-users"></i> 
+                                {{ reserva.cantidad_sillas }} persona{{ reserva.cantidad_sillas|pluralize }}
+                            </p>
+                        </div>
+
+                        <div class="col-md-6">
+                            {% if reserva.sugerencias %}
+                            <h6 class="text-muted">Sugerencias del Cliente</h6>
+                            <div class="alert alert-light">
+                                <i class="fas fa-comment-alt me-2"></i>
+                                {{ reserva.sugerencias }}
+                            </div>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Cover o entrada -->
+            {% if reserva.tipo_reserva and reserva.tipo_reserva.nombre == 'RESERVA EN GRUPO' %}
+            <div class="card mb-4">
+                <div class="card-header bg-light">
+                    <h5 class="mb-0">Cobro de Cover</h5>
+                </div>
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table mb-0">
+                            <thead class="table-light">
+                                <tr>
+                                    <th class="border-0">Concepto</th>
+                                    <th class="text-end border-0">Precio Unit.</th>
+                                    <th class="text-center border-0">Cantidad</th>
+                                    <th class="text-end border-0">Subtotal</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Cover por persona</td>
+                                    <td class="text-end">${{ reserva.bar.valor_cover|default:0|floatformat:2 }}</td>
+                                    <td class="text-center">{{ reserva.cantidad_sillas }}</td>
+                                    <td class="text-end fw-bold">${{ reserva.total_cover|default:0|floatformat:2 }}</td>
+                                </tr>
+                                <tr class="table-light">
+                                    <td colspan="3" class="text-end fw-bold">Total Cover:</td>
+                                    <td class="text-end fw-bold">${{ reserva.total_cover|default:0|floatformat:2 }}</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            {% elif reserva.evento %}
+            <div class="card mb-4">
+                <div class="card-header bg-light">
+                    <h5 class="mb-0">Entrada al Evento</h5>
+                </div>
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table mb-0">
+                            <thead class="table-light">
+                                <tr>
+                                    <th class="border-0">Concepto</th>
+                                    <th class="text-end border-0">Precio Unit.</th>
+                                    <th class="text-center border-0">Cantidad</th>
+                                    <th class="text-end border-0">Subtotal</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Entrada al evento: {{ reserva.evento.nombre|default:"Evento" }}</td>
+                                    <td class="text-end">${{ reserva.evento.precio_entrada|default:0|floatformat:2 }}</td>
+                                    <td class="text-center">{{ reserva.cantidad_sillas }}</td>
+                                    <td class="text-end fw-bold">${{ reserva.total_entrada|default:0|floatformat:2 }}</td>
+                                </tr>
+                                <tr class="table-light">
+                                    <td colspan="3" class="text-end fw-bold">Total Entrada:</td>
+                                    <td class="text-end fw-bold">${{ reserva.total_entrada|default:0|floatformat:2 }}</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            {% endif %}
+
+            <!-- Bebidas Pedidas -->
+            {% if reservas_bebidas %}
+            <div class="card mb-4">
+                <div class="card-header bg-light">
+                    <h5 class="mb-0">Bebidas Pedidas</h5>
+                </div>
+                <div class="card-body p-0">
+                    <div class="table-responsive">
+                        <table class="table table-hover mb-0">
+                            <thead class="table-light">
+                                <tr>
+                                    <th class="border-0">Bebida</th>
+                                    <th class="border-0">Descripción</th>
+                                    <th class="text-center border-0">Cantidad</th>
+                                    <th class="text-end border-0">Precio Unit.</th>
+                                    <th class="text-end border-0">Subtotal</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for bebida in reservas_bebidas %}
+                                <tr>
+                                    <td class="align-middle">
+                                        <div class="d-flex align-items-center">
+                                            {% if bebida.bebida.imagen %}
+                                            <img src="{{ bebida.bebida.imagen.url }}" alt="{{ bebida.bebida.nombre }}" class="rounded me-3" style="width: 40px; height: 40px; object-fit: cover;">
+                                            {% endif %}
+                                            <div>
+                                                <h6 class="mb-0">{{ bebida.bebida.marca.nombre }} {{ bebida.bebida.nombre }}</h6>
+                                                <small class="text-muted">{{ bebida.bebida.marca.tipo_bebida.nombre }}</small>
+                                                <small class="text-muted">{{ bebida.bebida.mililitros }}ml</small>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="align-middle">
+                                        {{ bebida.bebida.descripcion|default:"" }}
+                                    </td>
+                                    <td class="text-center align-middle">
+                                        {{ bebida.cantidad }}
+                                    </td>
+                                    <td class="text-end align-middle">
+                                        ${{ bebida.precio_unitario|floatformat:2 }}
+                                    </td>
+                                    <td class="text-end align-middle fw-bold">
+                                        ${{ bebida.subtotal|floatformat:2 }}
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                                <tr class="table-light">
+                                    <td colspan="4" class="text-end fw-bold">Subtotal Bebidas:</td>
+                                    <td class="text-end fw-bold">
+                                        ${{ total_bebidas|default:0|floatformat:2 }}
+                                    </td>
+                                </tr>
+                                <tr class="table-light">
+                                    <td colspan="4" class="text-end fw-bold">Total Reserva:</td>
+                                    <td class="text-end fw-bold">
+                                        ${{ reserva.monto_reserva|default:0|floatformat:2 }}
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            {% endif %}
+
+            <!-- Botón de volver -->
+            <div class="d-flex justify-content-start mb-4">
+                <a href="{% url 'reservations:gestion_reservas' %}" class="btn btn-outline-secondary">
+                    <i class="fas fa-arrow-left me-1"></i> Volver al listado
+                </a>
+            </div>
+            
+            <!-- Modal de Cancelación -->
+            <div class="modal fade" id="cancelarReservaModal" tabindex="-1" aria-hidden="true">
+                <div class="modal-dialog">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h5 class="modal-title text-dark">Confirmar Cancelación</h5>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                        </div>
+                        <form id="eliminarReservaForm" method="post" action="{% url 'reservations:eliminar_reserva' reserva.id %}">
+                            {% csrf_token %}
+                            <div class="modal-body">
+                                <input type="hidden" name="reserva_id" value="{{ reserva.id }}">
+                                <p class="text-dark">¿Estás seguro de que deseas cancelar y eliminar esta reserva?</p>
+                                <p class="text-muted">Esta acción es permanente y no se puede deshacer. La reserva sera eliminada completamente de nuestro sistema.</p>
+                                <div class="alert alert-warning mt-3">
+                                    <i class="fas fa-exclamation-triangle me-2"></i>
+                                    <strong>Importante:</strong> Al eliminar la reserva, no podrás recuperar esta información posteriormente.
+                                </div>
+                            </div>
+                            <div class="modal-footer">
+                                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">No, mantener reserva</button>
+                                <button type="submit" class="btn btn-danger">Sí, cancelar reserva</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

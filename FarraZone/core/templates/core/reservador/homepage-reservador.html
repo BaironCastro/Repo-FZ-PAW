@@ -1,0 +1,268 @@
+{% extends 'base-reservador.html' %}
+{% load static %}
+
+{% block title %}Bienvenido a FarraZone{% endblock %}
+
+{% block content %}
+
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Home FarraZone</title>
+
+  </head>
+  <link rel="stylesheet" href="{% static 'core/css/estilos.css' %}">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <!-- INICIO DE LA BARRA DE NAVEGACIÓN -->
+  <header class="navbar">
+    <!-- Sección de barras -->
+    <div class="barras">
+        <!-- NAVBAR CENTRAL - Menú + Logo centrado -->
+        <div class="bottom-bar">
+            <a href="#">Novedades</a>
+            <a href="#">Bares</a>
+            <!-- Buscador centrado-->
+            <div class="search-container">
+                <input type="text" class="search-input" placeholder="Buscar..." />
+                <i class="fas fa-search search-icon"></i>
+            </div>
+            <a href="#">Reservas</a>
+            <a href="#">Contáctanos</a>
+        </div>
+        <!-- Fin navbar-center -->
+    </div>
+    
+  </header>
+
+  <body>
+    <div class="texto-destacado">
+      <h2>Ilumina tu noche</h2>
+      <p>El bar ideal para cada plan, <em>reserva con amigos!</em></p>
+    </div>
+
+    <div class="contenedor">
+      <aside class="menu-lateral">
+        <h2>Eventos</h2>
+        <p>Reserva / Participa</p>
+        <p>
+          Estos son los eventos actuales que están registrados en la página, no
+          te pierdas esta gran oportunidad.
+        </p>
+        <p>Bogotá</p>
+      </aside>
+
+      <!-- Contenedor del carrusel -->
+      <div class="carrusel-container">
+        <!-- Botón para mover a la izquierda -->
+        <button class="btn-carrusel izquierda">&#10094;</button>
+
+        <div class="carrusel">
+          <div class="carrusel-contenedor">
+            <div class="tarjeta">
+              <span class="estado">Abierto</span>
+              <img src="{% static 'core/images/bar1.jpg' %}" alt="Sixty Nine" />
+              <h3>Sixty Nine</h3>
+              <p>📍 Chapinero</p>
+              <button>Reserva</button>
+            </div>
+            <div class="tarjeta">
+              <span class="estado">Abierto</span>
+              <img src="{% static 'core/images/bar2.webp' %}" alt="Paradise" />
+              <h3>Paradise</h3>
+              <p>📍 Kennedy</p>
+              <button>Reserva</button>
+            </div>
+            <div class="tarjeta">
+              <span class="estado">Abierto</span>
+              <img src="{% static 'core/images/bar3.jpg' %}" alt="Petra" />
+              <h3>Petra</h3>
+              <p>📍 Galerías</p>
+              <button>Reserva</button>
+            </div>
+            <div class="tarjeta">
+              <span class="estado">Abierto</span>
+              <img src="{% static 'core/images/bar4.jpg' %}" alt="Cacao Blunt" />
+              <h3>Cacao Blunt</h3>
+              <p>📍 Bosa</p>
+              <button>Reserva</button>
+            </div>
+            <div class="tarjeta">
+              <span class="estado">Abierto</span>
+              <img src="{% static 'core/images/bar5.avif' %}" alt="Dakiti" />
+              <h3>Dakiti</h3>
+              <p>📍 Centro</p>
+              <button>Reserva</button>
+            </div>
+            <div class="tarjeta">
+              <span class="estado">Abierto</span>
+              <img src="{% static 'core/images/bar6.jpg' %}" alt="Santas" />
+              <h3>Santas</h3>
+              <p>📍 Octava</p>
+              <button>Reserva</button>
+            </div>
+            <div class="tarjeta">
+              <span class="estado">Abierto</span>
+              <img src="{% static 'core/images/bar7.jpg' %}" alt="Bunker" />
+              <h3>Bunker</h3>
+              <p>📍 Centro</p>
+              <button>Reserva</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Botón para mover a la derecha -->
+        <button class="btn-carrusel derecha">&#10095;</button>
+      </div>
+    </div>
+
+    <!-- Script -->
+    <script src="{% static 'core/js/carrusel.js' %}"></script>
+  </body>
+  <footer>
+    <div class="footer-container">
+      <div class="subscription">
+        <img src="{% static 'core/images/Logo.png' %}" alt="FarraZone Logo" class="logo" />
+        <p class="title">No te lo pierdas</p>
+        <p>
+          Suscríbete para recibir las últimas novedades en eventos de la ciudad,
+          anuncios de fiestas y más.
+        </p>
+        <form>
+          <input type="email" placeholder="you@example.com" required />
+          <button type="submit">Submit</button>
+        </form>
+        <div class="social-icons">
+          <a href="#"><i class="fab fa-twitter"></i></a>
+          <a href="#"><i class="fab fa-facebook"></i></a>
+          <a href="#"><i class="fab fa-instagram"></i></a>
+          <a href="#"><i class="fab fa-youtube"></i></a>
+        </div>
+      </div>
+      <div class="footer-links">
+        <div>
+          <h4>EMPRESA</h4>
+          <a href="#">Acerca de</a>
+          <a href="#">Developers</a>
+        </div>
+        <div>
+          <h4>ATENCIÓN AL CLIENTE</h4>
+          <a href="#">Contáctenos</a>
+          <a href="#">Mi cuenta</a>
+          <a href="#">Búsqueda de bares</a>
+          <a href="#">Canjear recompensas</a>
+        </div>
+        <div>
+          <h4>MÁS PARA EXPLORAR</h4>
+          <a href="#">Herramientas y consulta</a>
+          <a href="#">Ofertas</a>
+          <a href="#">#DondeBailarBogotá</a>
+          <a href="#">#Raves</a>
+        </div>
+        <div class="contact-info">
+          <p><i class="fas fa-location-dot"></i> Bogotá / Carrera XX #11-10</p>
+          <p><i class="fas fa-envelope"></i> FarraZone@Thebest.page.com</p>
+          <p><i class="fas fa-phone"></i> +57 3019122731</p>
+          <p><i class="fas fa-globe"></i> www.FarraZone.com</p>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>
+        &copy; 2024 Portafolio de diseñadores creativos. Reservados todos los
+        derechos.
+      </p>
+      <a href="#">Políticas de privacidad</a> | <a href="#">Términos de uso</a>
+    </div>
+  </footer>
+</html>
+
+<!-- Hero Section -->
+<section class="hero-section">
+    <div class="container">
+        <div class="row align-items-center min-vh-100">
+            <div class="col-md-6">
+                <h1 class="display-4 fw-bold">¡Bienvenido a FarraZone!</h1>
+                <p class="lead mb-4">La plataforma más completa para reservar y gestionar tus eventos nocturnos.</p>
+                <div class="d-grid gap-3">
+                    <a href="{% url 'accounts:login_reservador' %}" class="btn btn-primary btn-lg">Iniciar Sesión</a>
+                    <a href="{% url 'accounts:registro_usuario_reservador' %}" class="btn btn-outline-primary btn-lg">Registrarse</a>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <img src="{% static 'core/images/Logo.png' %}" alt="FarraZone Hero" class="img-fluid">
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Features Section -->
+<section class="features-section py-5 bg-dark">
+    <div class="container">
+        <h2 class="text-center mb-5">¿Por qué elegir FarraZone?</h2>
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="feature-card text-center p-4">
+                    <i class="fas fa-calendar-check fa-3x mb-3 text-primary"></i>
+                    <h3>Reservas Fáciles</h3>
+                    <p>Reserva tus eventos en segundos con nuestro sistema intuitivo.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="feature-card text-center p-4">
+                    <i class="fas fa-glass-cheers fa-3x mb-3 text-primary"></i>
+                    <h3>Los Mejores Bares</h3>
+                    <p>Accede a los mejores bares y eventos nocturnos de la ciudad.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="feature-card text-center p-4">
+                    <i class="fas fa-hand-holding-usd fa-3x mb-3 text-primary"></i>
+                    <h3>Pagos Seguros</h3>
+                    <p>Paga de forma segura y confiable con múltiples métodos de pago.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- How it Works Section -->
+<section class="how-it-works-section py-5">
+    <div class="container">
+        <h2 class="text-center mb-5">¿Cómo Funciona?</h2>
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="step-card text-center p-4">
+                    <div class="step-number">1</div>
+                    <h3>Elige tu Bar</h3>
+                    <p>Explora nuestro catálogo de bares y eventos nocturnos.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="step-card text-center p-4">
+                    <div class="step-number">2</div>
+                    <h3>Realiza tu Reserva</h3>
+                    <p>Reserva tu mesa o entrada en segundos.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="step-card text-center p-4">
+                    <div class="step-number">3</div>
+                    <h3>Disfruta</h3>
+                    <p>Disfruta de tu evento sin preocupaciones.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Call to Action -->
+<section class="cta-section py-5 bg-primary text-white">
+    <div class="container text-center">
+        <h2>¡Únete a FarraZone hoy mismo!</h2>
+        <p class="lead mb-4">¡Comienza a disfrutar de la mejor experiencia nocturna!</p>
+        <a href="{% url 'accounts:registro_usuario_reservador' %}" class="btn btn-light btn-lg">¡Regístrate Ahora!</a>
+    </div>
+</section>
+{% endblock %}

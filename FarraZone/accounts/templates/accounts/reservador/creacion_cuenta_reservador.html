@@ -1,0 +1,77 @@
+{% extends 'base-reservador.html' %}
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Cuenta Creada</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="{% static 'css/bootstrap.min.css' %}" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #1E1F26;
+            font-family: 'Inter', sans-serif;
+            color: #FFFFFF;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+        }
+
+        .card {
+            background-color: rgba(255, 255, 255, 0.05);
+            border: 1px solid #FFD700;
+            border-radius: 1rem;
+            padding: 3rem;
+            max-width: 500px;
+            text-align: center;
+            box-shadow: 0 0 25px rgba(255, 0, 127, 0.3);
+        }
+
+        .card h1 {
+            color: #FF007F;
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .card p {
+            font-size: 1.1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .btn-custom {
+            background-color: #6A0DAD;
+            color: #FFFFFF;
+            border: none;
+            padding: 0.75rem 2rem;
+            border-radius: 30px;
+            font-weight: bold;
+            font-size: 1rem;
+            transition: background-color 0.3s ease;
+        }
+
+        .btn-custom:hover {
+            background-color: #5c0a9c;
+        }
+
+        .accent-line {
+            height: 4px;
+            width: 60px;
+            margin: 1rem auto;
+            background-color: #FFD700;
+            border-radius: 2px;
+        }
+    </style>
+    <div class="card">
+        <h1>🎉 ¡Felicidades! {{ nombre_completo }}</h1>
+        <div class="accent-line"></div>
+        <p>Tu cuenta ha sido creada con éxito.</p>
+        <p>Con el correo {{ request.user.email }}</p>
+        <p>Por favor, completa los siguientes datos para finalizar tu perfil y comenzar a disfrutar.</p>
+        <a href="{% url 'accounts:registro_reservador' %}" class="btn btn-custom">Completar Registro</a>
+    </div>
+{% endblock %}

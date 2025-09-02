@@ -1,0 +1,63 @@
+{% extends 'base-reservador.html' %}
+{% load humanize %}
+
+{% block title %}Pago Pendiente - FarraZone{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card border-0 shadow">
+                <div class="card-header bg-warning text-dark text-center">
+                    <h2 class="mb-0"><i class="fas fa-clock me-2"></i> Pago Pendiente</h2>
+                </div>
+                <div class="card-body text-center p-5">
+                    <div class="mb-4">
+                        <div class="d-inline-flex align-items-center justify-content-center rounded-circle bg-warning bg-opacity-10 mb-3" style="width: 100px; height: 100px;">
+                            <i class="fas fa-clock text-warning" style="font-size: 3rem;"></i>
+                        </div>
+                        <h3 class="mb-3">Estamos procesando tu pago</h3>
+                        <p class="lead">Tu reserva está siendo procesada.</p>
+                    </div>
+
+                    <div class="alert alert-warning">
+                        <h5 class="alert-heading">Detalles de la transacción:</h5>
+                        <hr>
+                        <div class="row text-start">
+                            <div class="col-md-6">
+                                <p class="mb-1"><strong>Número de reserva:</strong></p>
+                                <p class="mb-1"><strong>Fecha de la transacción:</strong></p>
+                                <p class="mb-1"><strong>Método de pago:</strong></p>
+                                <p class="mb-1"><strong>Monto:</strong></p>
+                                <p class="mb-1"><strong>Estado actual:</strong></p>
+                            </div>
+                            <div class="col-md-6">
+                                <p class="mb-1">#{{ pago.id }}</p>
+                                <p class="mb-1">{{ pago.fecha_creacion|date:"d/m/Y H:i" }}</p>
+                                <p class="mb-1">{{ pago.metodo_pago.get_nombre_display }}</p>
+                                <p class="mb-1">${{ pago.monto|floatformat:0|intcomma }}</p>
+                                <p class="mb-1"><span class="badge bg-warning text-dark">{{ pago.get_estado_display }}</span></p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-4">
+                        <p>Estamos procesando tu pago. Este proceso puede tardar unos minutos.</p>
+                        <p>Recibirás un correo electrónico con la confirmación una vez que el pago sea aprobado.</p>
+                        <p>Si el estado no cambia en los próximos minutos, por favor verifica en tu banco o método de pago.</p>
+                    </div>
+
+                    <div class="d-grid gap-2 d-md-flex justify-content-center mt-4">
+                        <a href="{% url 'reservations:reserva_detail' pago.reserva.id %}" class="btn btn-primary me-md-2">
+                            <i class="fas fa-sync-alt me-1"></i> Actualizar estado
+                        </a>
+                        <a href="{% url 'contacto' %}" class="btn btn-outline-secondary">
+                            <i class="fas fa-headset me-1"></i> Contactar soporte
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

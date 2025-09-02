@@ -1,0 +1,1549 @@
+{% extends 'base-reservador.html' %}
+{% load static %}
+{% load humanize %}
+
+{% block title %}Reservar - {% if tipo_objeto == 'bar' %}{{ bar.nombre_bar }}{% else %}{{ evento.nombre }}{% endif %}{% endblock %}
+
+{% block content %}
+<link rel="stylesheet" href="{% static 'reservations/css/reservador/crear_reserva.css' %}">
+<!-- Bootstrap 5 CSS -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+<!-- Material Icons -->
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+
+<style>
+  /* ==============================
+     VARIABLES CSS AVANZADAS
+  ============================== */
+  :root {
+    --color-bg: #1e1f26;
+    --color-bg-secondary: #252831;
+    --color-card: rgba(255, 255, 255, 0.05);
+    --color-card-hover: rgba(255, 255, 255, 0.08);
+    --color-border: rgba(255, 215, 0, 0.2);
+    --color-border-hover: rgba(255, 215, 0, 0.4);
+    --color-primary: #6a0dad;
+    --color-primary-hover: #5c0a9c;
+    --color-primary-light: rgba(106, 13, 173, 0.1);
+    --color-accent: #ff007f;
+    --color-accent-hover: #e6006b;
+    --color-accent-light: rgba(255, 0, 127, 0.1);
+    --color-details: #ffd700;
+    --color-details-hover: #e6c200;
+    --color-text: #ffffff;
+    --color-text-muted: #b0b0b0;
+    --color-placeholder: #adb5bd;
+    --color-success: #28a745;
+    --color-warning: #ffc107;
+    --color-danger: #dc3545;
+    --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.1);
+    --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.15);
+    --shadow-lg: 0 8px 25px rgba(0, 0, 0, 0.25);
+    --shadow-accent: 0 4px 15px rgba(255, 0, 127, 0.3);
+    --shadow-primary: 0 4px 15px rgba(106, 13, 173, 0.3);
+    --radius-sm: 6px;
+    --radius-md: 8px;
+    --radius-lg: 12px;
+    --radius-xl: 16px;
+    --transition-fast: 0.15s ease;
+    --transition-normal: 0.3s ease;
+    --transition-slow: 0.5s ease;
+  }
+
+  /* ==============================
+     ESTILOS BASE MEJORADOS
+  ============================== */
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: linear-gradient(135deg, var(--color-bg) 0%, var(--color-bg-secondary) 100%);
+    color: var(--color-text);
+    line-height: 1.6;
+    font-weight: 400;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* ==============================
+     SCROLLBAR PERSONALIZADO
+  ============================== */
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: var(--color-bg);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, var(--color-accent), var(--color-primary));
+    border-radius: 4px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(180deg, var(--color-accent-hover), var(--color-primary-hover));
+  }
+
+  /* ==============================
+     CARDS Y CONTAINERS AVANZADOS
+  ============================== */
+  .card-bg {
+    background: linear-gradient(145deg, var(--color-card), rgba(255, 255, 255, 0.02));
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    padding: 1.5rem;
+    position: relative;
+    overflow: hidden;
+    transition: all var(--transition-normal);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+  }
+
+  .card-bg::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 215, 0, 0.1), transparent);
+    transition: left var(--transition-slow);
+  }
+
+  .card-bg:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-lg);
+    border-color: var(--color-border-hover);
+    background: linear-gradient(145deg, var(--color-card-hover), rgba(255, 255, 255, 0.04));
+  }
+
+  .card-bg:hover::before {
+    left: 100%;
+  }
+
+  /* ==============================
+     TEXTOS Y TIPOGRAFÍA MEJORADA
+  ============================== */
+  .header-text {
+    color: var(--color-accent);
+    font-weight: 700;
+    text-shadow: 0 2px 4px rgba(255, 0, 127, 0.3);
+    position: relative;
+    display: inline-block;
+  }
+
+  .header-text::after {
+    content: '';
+    position: absolute;
+    bottom: -4px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--color-accent), var(--color-details));
+    transition: width var(--transition-normal);
+  }
+
+  .header-text:hover::after {
+    width: 100%;
+  }
+
+  .border-details {
+    border-color: var(--color-details) !important;
+    box-shadow: 0 0 10px rgba(255, 215, 0, 0.2);
+  }
+
+  .text-details {
+    color: var(--color-details) !important;
+    font-weight: 600;
+    text-shadow: 0 1px 3px rgba(255, 215, 0, 0.3);
+  }
+
+  .text-muted {
+    color: var(--color-text-muted);
+  }
+
+  /* ==============================
+     BOTONES AVANZADOS
+  ============================== */
+  .btn-main {
+    background: linear-gradient(135deg, var(--color-primary), var(--color-primary-hover));
+    color: var(--color-text);
+    border: none;
+    border-radius: var(--radius-md);
+    padding: 0.75rem 1.5rem;
+    font-weight: 600;
+    font-size: 0.95rem;
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+    transition: all var(--transition-normal);
+    box-shadow: var(--shadow-primary);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .btn-main::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    transition: left var(--transition-normal);
+  }
+
+  .btn-main:hover {
+    transform: translateY(-2px) scale(1.02);
+    box-shadow: 0 6px 20px rgba(106, 13, 173, 0.4);
+    background: linear-gradient(135deg, var(--color-primary-hover), var(--color-primary));
+  }
+
+  .btn-main:hover::before {
+    left: 100%;
+  }
+
+  .btn-main:active {
+    transform: translateY(0) scale(0.98);
+  }
+
+  .btn-secondary {
+    background: transparent;
+    color: var(--color-accent);
+    border: 2px solid var(--color-accent);
+    border-radius: var(--radius-md);
+    padding: 0.6rem 1.2rem;
+    font-weight: 500;
+    transition: all var(--transition-normal);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .btn-secondary::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 0;
+    height: 100%;
+    background: var(--color-accent);
+    transition: width var(--transition-normal);
+    z-index: -1;
+  }
+
+  .btn-secondary:hover {
+    color: var(--color-text);
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-accent);
+  }
+
+  .btn-secondary:hover::before {
+    width: 100%;
+  }
+
+  /* ==============================
+     FORMULARIOS AVANZADOS
+  ============================== */
+  .form-control,
+  .form-select {
+    background: linear-gradient(145deg, #2d3035, #252831);
+    border: 2px solid var(--color-border);
+    color: var(--color-text);
+    border-radius: var(--radius-md);
+    padding: 0.75rem 1rem;
+    font-size: 0.95rem;
+    transition: all var(--transition-normal);
+    position: relative;
+  }
+
+  .form-control:focus,
+  .form-select:focus {
+    background: linear-gradient(145deg, #343a46, #2d3035);
+    border-color: var(--color-primary);
+    color: var(--color-text);
+    box-shadow: 0 0 0 0.2rem var(--color-primary-light), 0 4px 12px rgba(106, 13, 173, 0.2);
+    transform: translateY(-1px);
+  }
+
+  .form-control::placeholder {
+    color: var(--color-placeholder);
+    opacity: 0.7;
+    font-style: italic;
+  }
+
+  .form-floating > label {
+    color: var(--color-text-muted);
+    font-weight: 500;
+  }
+
+  .form-floating > .form-control:focus ~ label,
+  .form-floating > .form-control:not(:placeholder-shown) ~ label {
+    color: var(--color-primary);
+    font-weight: 600;
+  }
+
+  /* ==============================
+     EFECTOS DE CARGA Y ESTADOS
+  ============================== */
+  .loading {
+    position: relative;
+    pointer-events: none;
+    opacity: 0.7;
+  }
+
+  .loading::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 20px;
+    height: 20px;
+    margin: -10px 0 0 -10px;
+    border: 2px solid var(--color-primary);
+    border-top: 2px solid transparent;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+  }
+
+  @keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+  }
+
+  .pulse {
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0% { opacity: 1; }
+    50% { opacity: 0.7; }
+    100% { opacity: 1; }
+  }
+
+  .fade-in {
+    animation: fadeIn 0.5s ease-in;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ==============================
+     ALERTAS Y NOTIFICACIONES
+  ============================== */
+  .alert {
+    border: none;
+    border-radius: var(--radius-md);
+    padding: 1rem 1.25rem;
+    margin-bottom: 1rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .alert-success {
+    background: linear-gradient(135deg, rgba(40, 167, 69, 0.1), rgba(40, 167, 69, 0.05));
+    color: var(--color-success);
+    border-left: 4px solid var(--color-success);
+  }
+
+  .alert-warning {
+    background: linear-gradient(135deg, rgba(255, 193, 7, 0.1), rgba(255, 193, 7, 0.05));
+    color: var(--color-warning);
+    border-left: 4px solid var(--color-warning);
+  }
+
+  .alert-danger {
+    background: linear-gradient(135deg, rgba(220, 53, 69, 0.1), rgba(220, 53, 69, 0.05));
+    color: var(--color-danger);
+    border-left: 4px solid var(--color-danger);
+  }
+
+  /* ==============================
+     RESPONSIVE Y MOBILE
+  ============================== */
+  @media (max-width: 768px) {
+    .card-bg {
+      padding: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .btn-main {
+      width: 100%;
+      padding: 0.875rem 1rem;
+    }
+
+    .form-control,
+    .form-select {
+      font-size: 16px; /* Previene zoom en iOS */
+    }
+  }
+
+  @media (max-width: 576px) {
+    :root {
+      --radius-lg: 8px;
+      --radius-md: 6px;
+    }
+
+    .header-text {
+      font-size: 1.25rem;
+    }
+  }
+
+  /* ==============================
+     UTILIDADES ADICIONALES
+  ============================== */
+  .glass-effect {
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+  }
+
+  .gradient-text {
+    background: linear-gradient(135deg, var(--color-accent), var(--color-details));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    font-weight: 700;
+  }
+
+  .hover-lift {
+    transition: transform var(--transition-normal);
+  }
+
+  .hover-lift:hover {
+    transform: translateY(-2px);
+  }
+
+  .shadow-glow {
+    box-shadow: 0 0 20px rgba(255, 0, 127, 0.3);
+  }
+</style>
+
+<main class="container py-5">
+
+  <div class="">
+    <!-- Top Menu -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+      <div class="container-fluid">
+        <!-- Menú Izquierda -->
+        <div class="d-flex align-items-center">
+          <button class="navbar-toggler me-3" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span> 
+          </button>
+          <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav">
+              <li class="nav-item">
+                    <a href="{% url 'core:reservador_home' %}" class="btn btn-primary mt-3">
+                        <i class="fas fa-home me-2"></i>Inicio
+                    </a>
+                  </li> 
+                  <li class="nav-item">
+                    <a href="{% url 'reservations:reserva_list' %}" class="btn btn-primary mt-3">
+                        <i class="fas fa-list me-2"></i>Mis Reservas
+                    </a>
+                  </li> 
+            </ul>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </div>
+
+  <h2 class="text-center mb-5 header-text">
+    {% if tipo_objeto == 'bar' %}
+      Reserva en {{ bar.nombre_bar }}
+    {% else %}
+      Reserva para {{ evento.nombre }}
+    {% endif %}
+  </h2>
+
+  
+  
+  <!-- Bar/Event Info Section -->
+  <div class="card card-bg border-details mb-5">
+    <div class="row g-0">
+      <!-- Imagen a la izquierda -->
+      <div class="col-md-4">
+        <div class="h-100">
+          {% if tipo_objeto == 'bar' %}
+            {% if bar.imagen_bar %}
+              <img 
+                src="{{ bar.imagen_bar.url }}" 
+                class="img-fluid rounded-start h-100 w-100" 
+                alt="{{ bar.nombre_bar }}"
+                style="object-fit: cover;"
+              >
+            {% else %}
+              <div class="h-100 d-flex align-items-center justify-content-center bg-secondary">
+                <span class="material-icons text-light" style="font-size: 3rem;">local_bar</span>
+              </div>
+            {% endif %}
+          {% else %}
+            {% if evento.imagen_evento %}
+              <img 
+                src="{{ evento.imagen_evento.url }}" 
+                class="img-fluid rounded-start h-100 w-100" 
+                alt="{{ evento.nombre }}"
+                style="object-fit: cover;"
+              >
+            {% else %}
+              <div class="h-100 d-flex align-items-center justify-content-center bg-secondary">
+                <span class="material-icons text-light" style="font-size: 3rem;">event</span>
+              </div>
+            {% endif %}
+          {% endif %}
+        </div>
+      </div>
+      
+      <!-- Información a la derecha -->
+      <div class="col-md-8">
+        <div class="card-body h-100 d-flex flex-column">
+          <h1 class="card-title header-text mb-4">
+            {% if tipo_objeto == 'bar' %}
+              {{ bar.nombre_bar }}
+            {% else %}
+              {{ evento.nombre }}
+              <div class="mt-2">
+                <small class="text-white-50">
+                  <i class="fas fa-store me-1"></i> {{ evento.bar.nombre_bar }}
+                </small>
+              </div>
+            {% endif %}
+          </h1>
+          
+          <div class="mb-3">
+            <div class="d-flex align-items-center mb-2">
+              <span class="material-icons text-details me-2">location_on</span>
+              <p class="card-text mb-0 text-white">
+                {% if tipo_objeto == 'bar' %}
+                  {% if bar.ubicacion %}
+                    {{ bar.ubicacion.direccion }}, {{ bar.ubicacion.localidad.localidad }}
+                  {% else %}
+                    Ubicación no disponible
+                  {% endif %}
+                {% else %}
+                  {% if evento.bar and evento.bar.ubicacion %}
+                    {{ evento.bar.ubicacion.direccion }}, {{ evento.bar.ubicacion.localidad.localidad }}
+                  {% else %}
+                    Ubicación no disponible
+                  {% endif %}
+                {% endif %}
+              </p>
+            </div>
+            
+            <div class="d-flex align-items-center mb-2">
+              <span class="material-icons text-details me-2">{% if tipo_objeto == 'bar' %}schedule{% else %}event{% endif %}</span>
+              <p class="card-text mb-0 text-white">
+                {% if tipo_objeto == 'bar' %}
+                  Hora de apertura: {{ bar.horario_bar|default:"Horario no disponible" }}
+                {% else %}
+                  Fecha: {{ evento.fecha_inicio|date:"l j F Y" }} - Hora: {{ evento.fecha_inicio|time:"g:i A" }}
+                {% endif %}
+              </p>
+            </div>
+
+            <!-- Código de vestimenta -->
+            <div class="d-flex align-items-center mb-2">
+              <span class="material-icons text-details me-2">info</span>
+              <p class="card-text mb-0 text-white">
+                Código de vestimenta: 
+                {% if tipo_objeto == 'bar' %}
+                  {{ bar.codigo_vestimenta|default:"No especificado" }}
+                {% else %}
+                  {{ evento.bar.codigo_vestimenta|default:"No especificado" }}
+                {% endif %}
+              </p>
+            </div>
+              
+            <div class="d-flex mb-3">
+              <span class="material-icons text-details me-2">info</span>
+              <p class="card-text mb-0 text-white">
+                {% if tipo_objeto == 'bar' %}
+                  {{ bar.descripcion|default:"Sin descripción disponible."|truncatewords:30 }}
+                {% else %}
+                  {{ evento.descripcion|default:"Sin descripción disponible."|truncatewords:30 }}
+                {% endif %}
+              </p>
+            </div>
+          </div>
+          
+          <div class="mt-auto">
+            <a 
+              href="{% if tipo_objeto == 'bar' %}{% url 'core:filtros_reservador' %}?bar_id={{ bar.id }}{% else %}{% url 'events:evento_detail' pk=evento.id %}{% endif %}" 
+              class="btn btn-main d-inline-flex align-items-center"
+            >
+              <span class="material-icons me-2">event</span>
+              <span>{% if tipo_objeto == 'bar' %}Ver eventos del bar{% else %}Más información{% endif %}</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <!-- Formulario de Reserva -->
+  <form method="post" class="row g-4" id="reservaForm" action="{% if tipo_objeto == 'bar' %}{% url 'reservations:crear_reserva_bar' bar_id=bar.id %}{% else %}{% url 'reservations:crear_reserva_evento' evento_id=evento.id %}{% endif %}">
+    {% csrf_token %}
+    <!-- Hidden input to store the cover price -->
+    <input type="hidden" id="precio-cover" value="{{ precio_cover|default:0 }}">
+    <!-- Hidden field for combined date and time -->
+    <input type="hidden" id="fecha_hora_completa" name="fecha_hora_completa">
+    <!-- Hidden field for selected drinks -->
+    <input type="hidden" id="bebidas_ids" name="bebidas_ids" value="[]">
+    
+    <div class="col-lg-8">
+      <div class="card card-bg border-details mb-4">
+        <div class="card-body">
+          <h3 class="h4 mb-4 header-text">Detalles de la Reserva</h3>
+          
+          <div class="row g-3">
+            <!-- Fecha de la reserva -->
+            <div class="col-md-6">
+              <label for="fecha" class="form-label text-white">
+                Fecha de la reserva
+              </label>
+              <input 
+                type="date" 
+                id="fecha" 
+                name="fecha" 
+                class="form-control"
+                min="{{ fecha_actual|date:'Y-m-d' }}"
+                {% if evento %}
+                  value="{{ evento.fecha_inicio|date:'Y-m-d' }}"
+                  readonly
+                {% endif %}
+                required
+              >
+            </div>
+            
+            <!-- Hora de la reserva -->
+            <div class="col-md-6">
+              <label for="hora" class="form-label text-white">
+                Hora de la reserva
+              </label>
+              <input 
+                type="time" 
+                id="hora" 
+                name="hora" 
+                class="form-control"
+                {% if evento %}
+                  value="{{ evento.fecha_inicio|time:'H:i' }}"
+                  readonly
+                {% endif %}
+                required
+              >
+            </div>
+            
+            {% if evento %}
+            <div class="col-12">
+              <div class="alert alert-info mb-0">
+                <i class="fas fa-info-circle me-2"></i>
+                La fecha y hora de esta reserva están fijadas según el horario del evento.
+              </div>
+            </div>
+            {% endif %}
+            
+            <!-- Cantidad de personas -->
+            <div class="col-md-6">
+              <label for="cantidad_personas" class="form-label text-white">
+                Cantidad de personas
+              </label>
+              <div class="input-group">
+                <button type="button" class="btn btn-outline-light" onclick="cambiarCantidadPersonas(-1)">-</button>
+                <input 
+                  type="number" 
+                  id="cantidad_personas" 
+                  name="cantidad_personas" 
+                  min="1" 
+                  value="2"
+                  class="form-control text-center"
+                  oninput="if(typeof updateResumen === 'function') updateResumen()"
+                  required
+                >
+                <button type="button" class="btn btn-outline-light" onclick="cambiarCantidadPersonas(1)">+</button>
+              </div>
+            </div>
+            
+            <script>
+              function cambiarCantidadPersonas(cambio) {
+                const input = document.getElementById('cantidad_personas');
+                const nuevoValor = parseInt(input.value || '0') + cambio;
+                if (nuevoValor >= 1) {
+                  input.value = nuevoValor;
+                  // Disparar evento de cambio para asegurar que se actualice
+                  const event = new Event('input');
+                  input.dispatchEvent(event);
+                }
+              }
+              
+              // Asegurarse de que la función esté disponible globalmente
+              window.cambiarCantidadPersonas = cambiarCantidadPersonas;
+            </script>
+            
+            <!-- Tipo de reserva (oculto, definido por el sistema) -->
+            <input type="hidden" id="tipo_reserva" name="tipo_reserva" value="{% if es_evento %}2{% else %}1{% endif %}">
+            
+            <!-- Sugerencias o notas -->
+            <div class="col-12">
+              <label for="sugerencias" class="form-label text-white">
+                Sugerencias o notas especiales (opcional)
+              </label>
+              <textarea 
+                id="sugerencias" 
+                name="sugerencias" 
+                rows="3"
+                class="form-control"
+                placeholder="Ej: Mesa cerca de la ventana, silla alta para bebé, etc."
+              ></textarea>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      {% if bebidas_por_tipo %}
+      <!-- Bebidas -->
+      <div class="card bg-dark border-secondary">
+        <div class="card-body">
+          <h3 class="h4 mb-4 text-white">Bebidas {% if tipo_objeto == 'evento' %}del Bar{% endif %}</h3>
+          <p class="mb-4 text-white-50">
+            Selecciona las bebidas que deseas incluir en tu reserva.
+          </p>
+          
+          <div class="mb-4">
+            <h5 class="text-white mb-3">Bebidas Disponibles</h5>
+            <div class="accordion" id="accordionBebidas">
+              {% for tipo_nombre, data in bebidas_por_tipo.items %}
+              <div class="accordion-item bg-dark border-secondary mb-2">
+                <h2 class="accordion-header" id="heading{{ forloop.counter }}">
+                  <button class="accordion-button collapsed bg-dark text-white" type="button" 
+                          data-bs-toggle="collapse" 
+                          data-bs-target="#collapse{{ forloop.counter }}" 
+                          aria-expanded="false" 
+                          aria-controls="collapse{{ forloop.counter }}">
+                    <div class="d-flex justify-content-between w-100 align-items-center">
+                      <span class="fw-bold">{{ tipo_nombre }}</span>
+                      <span class="badge bg-primary rounded-pill ms-2">{{ data.cantidad }}</span>
+                    </div>
+                  </button>
+                </h2>
+                <div id="collapse{{ forloop.counter }}" 
+                     class="accordion-collapse collapse bg-dark" 
+                     aria-labelledby="heading{{ forloop.counter }}" 
+                     data-bs-parent="#accordionBebidas">
+                  <div class="accordion-body p-0">
+                    <div class="row g-3 mt-2">
+                      {% for bebida in data.bebidas %}
+                      <div class="col-12 bebida-item" data-precio="{{ bebida.precio|floatformat:0 }}">
+                        <div class="card bg-dark border-secondary p-3">
+                          <div class="d-flex justify-content-between align-items-start">
+                            <div class="d-flex align-items-start w-100">
+                              {% if bebida.imagen %}
+                              <div class="flex-shrink-0 me-3" style="width: 80px; height: 80px; overflow: hidden; border-radius: 8px; border: 1px solid #444;">
+                                <img src="{{ bebida.imagen.url }}" 
+                                     alt="{{ bebida.marca.nombre }}" 
+                                     class="img-fluid h-100 w-100" 
+                                     style="object-fit: cover;">
+                              </div>
+                              {% endif %}
+                              <div class="flex-grow-1">
+                                <div class="d-flex align-items-start">
+                                  <div class="form-check form-switch me-3">
+                                  <input 
+                                    class="form-check-input bebida-checkbox" 
+                                    type="checkbox" 
+                                    role="switch" 
+                                    id="bebida-{{ bebida.id }}"
+                                    name="bebidas_ids[]"
+                                    value="{{ bebida.id }}"
+                                    data-bebida-id="{{ bebida.id }}"
+                                    onchange="toggleCantidad(this, 'cantidad-{{ bebida.id }}')"
+                                    style="cursor: pointer;"
+                                  >
+                                </div>
+                                  <div>
+                                    <div class="d-flex align-items-center">
+                                      <h6 class="mb-1 text-white">
+                                        {{ bebida.marca.nombre }} 
+                                        <span class="text-white-50 small">({{ bebida.mililitros }}ml)</span>
+                                      </h6>
+                                      {% if bebida.descripcion %}
+                                      <button type="button" class="btn btn-link btn-sm text-primary ms-2 p-0" data-bs-toggle="modal" data-bs-target="#descripcionModal{{ bebida.id }}">
+                                        <i class="fas fa-info-circle"></i> Ver detalles
+                                      </button>
+                                      {% endif %}
+                                    </div>
+                                    <p class="small text-white-50 mb-1">
+                                      {{ bebida.descripcion|truncatechars:100|default:"" }}
+                                    </p>
+                                    
+                                    <!-- Modal para la descripción completa -->
+                                    <div class="modal fade" id="descripcionModal{{ bebida.id }}" tabindex="-1" aria-hidden="true">
+                                      <div class="modal-dialog modal-dialog-centered">
+                                        <div class="modal-content bg-dark text-white">
+                                          <div class="modal-header border-secondary">
+                                            <h5 class="modal-title">{{ bebida.marca.nombre }}</h5>
+                                            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                                          </div>
+                                          <div class="modal-body">
+                                            <p class="mb-0">{{ bebida.descripcion }}</p>
+                                          </div>
+                                          <div class="modal-footer border-secondary">
+                                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+                                          </div>
+                                        </div>
+                                      </div>
+                                    </div>
+                                    <div class="d-flex align-items-center">
+                                      <span class="text-white fw-bold me-3">
+                                        ${{ bebida.precio|floatformat:0 }}
+                                        <small class="ms-2">
+                                          (<span class="precio-total-bebida">$0</span>)
+                                        </small>
+                                      </span>
+                                    </div>
+                                  </div>
+                                </div>
+                              </div>
+                              <div class="d-flex align-items-center ms-3">
+                                <div class="input-group input-group-sm" style="width: 120px;">
+                                  <button class="btn btn-outline-light btn-decremento" type="button">-</button>
+                                  <input 
+                                    type="number" 
+                                    class="form-control text-center bg-dark text-white border-secondary cantidad" 
+                                    name="cantidad_bebida_{{ bebida.id }}"
+                                    value="0" 
+                                    min="0" 
+                                    max="99" 
+                                    data-precio="{{ bebida.precio|floatformat:0 }}"
+                                    data-bebida-id="{{ bebida.id }}"
+                                    disabled
+                                  >
+                                  <button class="btn btn-outline-light btn-incremento" type="button">+</button>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                      {% endfor %}
+                    </div>
+                  </div>
+                </div>
+              </div>
+              {% endfor %}
+            </div>
+          </div>
+        </div>
+      </div>
+      {% endif %}
+    </div>
+    
+    <!-- Resumen de la Reserva -->
+    <div class="col-lg-4">
+      <div class="card card-bg border-details sticky-top" style="top: 1rem;">
+        <div class="card-body">
+          <h3 class="h4 mb-4 header-text">Resumen de la Reserva</h3>
+          
+          <div class="vstack gap-3">
+            <div class="d-flex justify-content-between">
+              <span class="text-white">Reserva para:</span>
+              <span class="fw-medium text-white">{% if tipo_objeto == 'bar' %}{{ bar.nombre_bar }}{% else %}{{ evento.nombre }}{% endif %}</span>
+            </div>
+            
+            <div class="d-flex justify-content-between">
+              <span class="text-white">Fecha:</span>
+              <span class="fw-medium text-white" id="fecha-resumen">Seleccione una fecha</span>
+            </div>
+            
+            <div class="d-flex justify-content-between">
+              <span class="text-white">Hora:</span>
+              <span class="fw-medium text-white" id="hora-resumen">Seleccione una hora</span>
+            </div>
+            
+            <div class="d-flex justify-content-between">
+              <span class="text-white">Personas:</span>
+              <span class="fw-medium text-white" id="personas-resumen">2</span>
+            </div>
+            
+            <div class="d-flex justify-content-between">
+              <span class="text-white">
+                {% if tipo_objeto == 'bar' %}Cover{% else %}Precio de entrada{% endif %}:
+              </span>
+              <span class="fw-medium text-white" id="cover-resumen">
+                ${{ precio_cover|default:0|intcomma }}
+                <span class="text-white-50">por persona</span>
+              </span>
+            </div>
+            
+            <hr class="my-2 text-white">
+            
+            <div class="vstack gap-2 text-white" id="desglose-precios">
+              <!-- Prices will be updated by JavaScript -->
+               
+               
+            </div>
+            
+            <hr class="my-2 text-white">
+            
+            <div class="d-flex justify-content-between fs-5 fw-bold">
+              <span class="text-white">Total:</span>
+              <span class="header-text" id="total-reserva">$0</span>
+            </div>
+            
+            <button 
+              type="submit" 
+              class="btn btn-main w-100 py-2 mt-3"
+            >
+              Confirmar Reserva
+            </button>
+            
+            <p class="text-white small text-center mt-3 mb-0">
+              Al hacer clic en "Confirmar Reserva", aceptas nuestros Términos de Servicio y Política de Privacidad.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </form>
+</main>
+
+<!-- Bootstrap 5 JS Bundle with Popper -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- Agregar jQuery si no está ya incluido -->
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+<script>
+  // Variable para controlar si ya se está procesando el formulario
+  let isFormSubmitting = false;
+
+  document.addEventListener('DOMContentLoaded', function() {
+    // Manejar el clic en los botones de incremento y decremento
+    document.addEventListener('click', function(e) {
+      // Botón de incremento
+      if (e.target.classList.contains('btn-incremento') || e.target.closest('.btn-incremento')) {
+        const btn = e.target.classList.contains('btn-incremento') ? e.target : e.target.closest('.btn-incremento');
+        const input = btn.parentElement.querySelector('.cantidad');
+        const currentValue = parseInt(input.value) || 0;
+        if (currentValue < 99) {
+          input.value = currentValue + 1;
+          updateBebidaState(input);
+          updateResumen();
+        }
+      }
+      
+      // Botón de decremento
+      if (e.target.classList.contains('btn-decremento') || e.target.closest('.btn-decremento')) {
+        const btn = e.target.classList.contains('btn-decremento') ? e.target : e.target.closest('.btn-decremento');
+        const input = btn.parentElement.querySelector('.cantidad');
+        const currentValue = parseInt(input.value) || 0;
+        if (currentValue > 0) {
+          input.value = currentValue - 1;
+          updateBebidaState(input);
+          updateResumen();
+        }
+      }
+    });
+    
+    // Manejar cambios directos en el input
+    document.addEventListener('change', function(e) {
+      if (e.target.classList.contains('cantidad')) {
+        const input = e.target;
+        input.value = Math.min(99, Math.max(0, parseInt(input.value) || 0));
+        updateBebidaState(input);
+        updateResumen();
+      }
+      
+      // Manejar cambios en los checkboxes
+      if (e.target.classList.contains('bebida-checkbox')) {
+        const checkbox = e.target;
+        const container = checkbox.closest('.bebida-item');
+        const input = container.querySelector('.cantidad');
+        
+        if (checkbox.checked) {
+          if (parseInt(input.value) === 0) {
+            input.value = 1;
+          }
+          input.disabled = false;
+        } else {
+          input.value = 0;
+          input.disabled = true;
+        }
+        updateResumen();
+      }
+    });
+    
+    // Función para actualizar el estado de la bebida (checkbox y botones)
+    function updateBebidaState(input) {
+      const value = parseInt(input.value) || 0;
+      const container = input.closest('.bebida-item');
+      const checkbox = container.querySelector('.bebida-checkbox');
+      const btnDecremento = container.querySelector('.btn-decremento');
+      
+      // Habilitar/deshabilitar botón de decremento
+      if (btnDecremento) {
+        btnDecremento.disabled = value <= 0;
+      }
+      
+      // Marcar/desmarcar el checkbox según la cantidad
+      if (checkbox) {
+        checkbox.checked = value > 0;
+      }
+      
+      // Habilitar/deshabilitar el input según el estado del checkbox
+      input.disabled = !checkbox.checked;
+    }
+    
+    // Función para actualizar el resumen de la reserva
+    function updateResumen() {
+      let totalBebidas = 0;
+      let totalPrecioBebidas = 0;
+      const precioCover = parseFloat(document.getElementById('precio-cover') ? document.getElementById('precio-cover').value : 0) || 0;
+      const cantidadPersonas = parseInt(document.getElementById('cantidad_personas') ? document.getElementById('cantidad_personas').value : 1) || 1;
+      const totalCover = precioCover * cantidadPersonas;
+      
+      // Actualizar el campo oculto de cantidad de personas
+      const cantidadPersonasInput = document.getElementById('cantidad_personas');
+      if (cantidadPersonasInput) {
+        cantidadPersonasInput.value = cantidadPersonas;
+      }
+      
+      // Actualizar el precio del cover
+      const coverResumen = document.getElementById('cover-resumen');
+      if (coverResumen) {
+        coverResumen.innerHTML = `$${precioCover.toLocaleString('es-CO')} <span class="text-white">x ${cantidadPersonas} = $${totalCover.toLocaleString('es-CO')}</span>`;
+      }
+      
+      // Calcular total de bebidas y precio
+      document.querySelectorAll('.bebida-item').forEach(item => {
+        const cantidadInput = item.querySelector('.cantidad');
+        const checkbox = item.querySelector('.bebida-checkbox');
+        
+        if (checkbox && cantidadInput) {
+          const cantidad = parseInt(cantidadInput.value) || 0;
+          const precio = parseFloat(cantidadInput.dataset.precio) || 0;
+          
+          if (checkbox.checked && cantidad > 0) {
+            totalBebidas += cantidad;
+            totalPrecioBebidas += cantidad * precio;
+            
+            // Actualizar el precio total de esta bebida en la interfaz
+            const precioTotalElement = item.querySelector('.precio-total-bebida');
+            if (precioTotalElement) {
+              precioTotalElement.textContent = `$${(cantidad * precio).toLocaleString('es-CO')}`;
+            }
+          }
+        }
+      });
+      
+      // Actualizar el resumen con los totales calculados
+      const desglosePrecios = document.getElementById('desglose-precios');
+      const totalReserva = document.getElementById('total-reserva');
+      
+      // Limpiar el contenedor de precios
+      if (desglosePrecios) {
+        desglosePrecios.innerHTML = '';
+        
+        // Agregar el total del cover
+        if (totalCover > 0) {
+          const coverItem = document.createElement('div');
+          coverItem.className = 'd-flex justify-content-between';
+          coverItem.innerHTML = `
+            <span>Cover (${cantidadPersonas} ${cantidadPersonas === 1 ? 'persona' : 'personas'}):</span>
+            <span>$${totalCover.toLocaleString('es-CO')}</span>
+          `;
+          desglosePrecios.appendChild(coverItem);
+        }
+        
+        // Agregar el total de bebidas si hay
+        if (totalBebidas > 0) {
+          const bebidasItem = document.createElement('div');
+          bebidasItem.className = 'd-flex justify-content-between';
+          bebidasItem.innerHTML = `
+            <span>Bebidas (${totalBebidas} ${totalBebidas === 1 ? 'unidad' : 'unidades'}):</span>
+            <span>$${totalPrecioBebidas.toLocaleString('es-CO')}</span>
+          `;
+          desglosePrecios.appendChild(bebidasItem);
+        }
+      }
+      
+      // Calcular y mostrar el total
+      const totalGeneral = totalCover + totalPrecioBebidas;
+      if (totalReserva) {
+        totalReserva.textContent = `$${totalGeneral.toLocaleString('es-CO')}`;
+      }
+    }
+    
+    // Inicializar el estado de los controles
+    document.querySelectorAll('.cantidad').forEach(input => {
+      updateBebidaState(input);
+    });
+    
+    // Hacer que la función esté disponible globalmente
+    window.updateResumen = function() {
+      let totalBebidas = 0;
+      let totalPrecioBebidas = 0;
+      const precioCover = parseFloat(document.getElementById('precio-cover')?.value || 0) || 0;
+      const cantidadPersonas = parseInt(document.getElementById('cantidad_personas')?.value || 1) || 1;
+      const totalCover = precioCover * cantidadPersonas;
+      
+      // Actualizar el precio del cover
+      const coverResumen = document.getElementById('cover-resumen');
+      if (coverResumen) {
+        coverResumen.innerHTML = `$${precioCover.toLocaleString('es-CO')} <span class="text-white-50">x ${cantidadPersonas} = $${totalCover.toLocaleString('es-CO')}</span>`;
+      }
+      
+      // Calcular total de bebidas y precio
+      document.querySelectorAll('.bebida-item').forEach(item => {
+        const cantidadInput = item.querySelector('.cantidad');
+        const checkbox = item.querySelector('.bebida-checkbox');
+        
+        if (checkbox && cantidadInput) {
+          const cantidad = parseInt(cantidadInput.value) || 0;
+          const precio = parseFloat(cantidadInput.dataset.precio) || 0;
+          
+          if (checkbox.checked && cantidad > 0) {
+            totalBebidas += cantidad;
+            totalPrecioBebidas += cantidad * precio;
+            
+            // Actualizar el precio total de esta bebida en la interfaz
+            const precioTotalElement = item.querySelector('.precio-total-bebida');
+            if (precioTotalElement) {
+              precioTotalElement.textContent = `$${(cantidad * precio).toLocaleString('es-CO')}`;
+            }
+          }
+        }
+      });
+      
+      // Actualizar el resumen con los totales calculados
+      const desglosePrecios = document.getElementById('desglose-precios');
+      const totalReserva = document.getElementById('total-reserva');
+      
+      // Limpiar el contenedor de precios
+      if (desglosePrecios) {
+        desglosePrecios.innerHTML = '';
+        
+        // Agregar el total del cover
+        if (totalCover > 0) {
+          const coverItem = document.createElement('div');
+          coverItem.className = 'd-flex justify-content-between';
+          coverItem.innerHTML = `
+            <span>Cover (${cantidadPersonas} ${cantidadPersonas === 1 ? 'persona' : 'personas'}):</span>
+            <span>$${totalCover.toLocaleString('es-CO')}</span>
+          `;
+          desglosePrecios.appendChild(coverItem);
+        }
+        
+        // Agregar el total de bebidas si hay
+        if (totalBebidas > 0) {
+          const bebidasItem = document.createElement('div');
+          bebidasItem.className = 'd-flex justify-content-between';
+          bebidasItem.innerHTML = `
+            <span>Bebidas (${totalBebidas} ${totalBebidas === 1 ? 'unidad' : 'unidades'}):</span>
+            <span>$${totalPrecioBebidas.toLocaleString('es-CO')}</span>
+          `;
+          desglosePrecios.appendChild(bebidasItem);
+        }
+      }
+      
+      // Calcular y mostrar el total
+      const totalGeneral = totalCover + totalPrecioBebidas;
+      if (totalReserva) {
+        totalReserva.textContent = `$${totalGeneral.toLocaleString('es-CO')}`;
+      }
+    };
+    
+    // Inicializar el resumen
+    updateResumen();
+    
+    // Configurar eventos para actualizar el resumen
+    const cantidadPersonasInput = document.getElementById('cantidad_personas');
+    if (cantidadPersonasInput) {
+      cantidadPersonasInput.addEventListener('input', updateResumen);
+      cantidadPersonasInput.addEventListener('change', updateResumen);
+    }
+  });
+</script>
+
+<script>
+  // Update reservation summary in real-time
+  document.addEventListener('DOMContentLoaded', function() {
+    const fechaInput = document.getElementById('fecha');
+    const horaInput = document.getElementById('hora');
+    const personasInput = document.getElementById('cantidad_personas');
+    const precioCover = parseFloat(document.getElementById('precio-cover') ? document.getElementById('precio-cover').value : 0) || 0;
+    
+    // Format date for display
+    function formatDate(dateString) {
+      if (!dateString) return 'Seleccione una fecha';
+      
+      try {
+        // Crear la fecha en la zona horaria local
+        const date = new Date(dateString);
+        
+        // Verificar si la fecha es válida
+        if (isNaN(date.getTime())) {
+          return 'Fecha inválida';
+        }
+        
+        // Opciones de formato para la fecha en español
+        const options = { 
+          weekday: 'long', 
+          year: 'numeric', 
+          month: 'long', 
+          day: 'numeric',
+          timeZone: 'America/Bogota' // Especificar la zona horaria de Colombia
+        };
+        
+        // Formatear la fecha en español
+        return date.toLocaleDateString('es-ES', options);
+      } catch (error) {
+        return 'Error en la fecha';
+      }
+    }
+    
+    // Update summary when inputs change
+    [fechaInput, horaInput, personasInput].forEach(input => {
+      input?.addEventListener('change', updateSummary);
+    });
+    
+    // Update the summary when drinks are selected/changed
+    document.addEventListener('bebidasUpdated', updateSummary);
+    
+    function updateSummary() {
+      // Update date
+      if (fechaInput && fechaInput.value) {
+        document.getElementById('fecha-resumen').textContent = formatDate(fechaInput.value);
+      }
+      
+      // Update time
+      if (horaInput && horaInput.value) {
+        const [hours, minutes] = horaInput.value.split(':');
+        // Mostrar la hora en formato 12 horas con AM/PM
+        const hora = parseInt(hours, 10);
+        const ampm = hora >= 12 ? 'PM' : 'AM';
+        const hora12 = hora % 12 || 12; // Convertir 0 a 12 para medianoche
+        
+        document.getElementById('hora-resumen').textContent = 
+          `${hora12}:${minutes.padStart(2, '0')} ${ampm}`;
+      } else {
+        document.getElementById('hora-resumen').textContent = 'Seleccione una hora';
+      }
+      
+      // Update number of people
+      const numPeople = personasInput ? parseInt(personasInput.value) || 0 : 0;
+      if (personasInput) {
+        document.getElementById('personas-resumen').textContent = numPeople;
+      }
+      
+      // Calculate total from drinks
+      let totalBebidas = 0;
+      let totalPrecio = 0;
+      document.querySelectorAll('.bebida-item').forEach(item => {
+        const checkbox = item.querySelector('.bebida-checkbox');
+        const cantidad = parseInt(item.querySelector('.cantidad').value) || 0;
+        const precio = parseFloat(checkbox.dataset.precio) || 0;
+        
+        if (checkbox.checked && cantidad > 0) {
+          totalBebidas += cantidad;
+          totalPrecio += cantidad * precio;
+        }
+      });
+      
+      // Calculate cover total
+      const totalCover = precioCover * numPeople;
+      const total = totalCover + totalBebidas;
+      
+      // Update cover price display
+      const coverResumen = document.getElementById('cover-resumen');
+      if (coverResumen) {
+        coverResumen.innerHTML = `
+          $${precioCover.toLocaleString()}
+          <span class="text-white">x ${numPeople} = $${totalCover.toLocaleString()}</span>
+        `;
+      }
+      
+      // Update price breakdown
+      const priceBreakdown = document.getElementById('desglose-precios');
+      if (priceBreakdown) {
+        let html = '';
+        
+        // Add cover to breakdown if there's a cover price
+        if (precioCover > 0) {
+          html += `
+            <div class="d-flex justify-content-between">
+              <span class="text-white">Cover (${numPeople} x $${precioCover.toLocaleString()})</span>
+              <span class="text-white">$${totalCover.toLocaleString()}</span>
+            </div>`;
+        }
+        
+        // Add drinks to breakdown if any
+        if (totalBebidas > 0) {
+          html += `
+            <div class="d-flex justify-content-between mt-2">
+              <span class="text-white">Bebidas</span>
+              <span class="text-white">$${totalBebidas.toLocaleString()}</span>
+            </div>`;
+        }
+        
+        priceBreakdown.innerHTML = html;
+      }
+      
+      // Update total
+      const totalElement = document.getElementById('total-reserva');
+      if (totalElement) {
+        totalElement.textContent = `$${total.toLocaleString()}`;
+      }
+    }
+    
+    // Initial update
+    updateSummary();
+  });
+</script>
+
+<script>
+    // Función para combinar fecha y hora antes de enviar el formulario
+    window.combinarFechaHora = function() {
+      const fechaInput = document.getElementById('fecha');
+      const horaInput = document.getElementById('hora');
+      const fechaHoraCompleta = document.getElementById('fecha_hora_completa');
+      
+      if (fechaInput && horaInput && fechaHoraCompleta) {
+        // Validar que ambos campos tengan valor
+        if (!fechaInput.value || !horaInput.value) {
+          alert('Por favor completa tanto la fecha como la hora de la reserva');
+          return false;
+        }
+        
+        try {
+          // Combinar fecha y hora directamente sin conversión de zona horaria
+          // El backend se encargará de la conversión
+          const fechaISO = `${fechaInput.value}T${horaInput.value}:00`;
+          
+          // Asignar el valor al campo oculto
+          fechaHoraCompleta.value = fechaISO;
+          
+          return true;
+        } catch (error) {
+          alert('Error al procesar la fecha y hora. Por favor, verifica los valores e inténtalo de nuevo.');
+          return false;
+        }
+      }
+      
+      return false;
+    };
+    
+    // Variable para controlar si ya se está procesando el formulario
+    let isProcessing = false;
+    
+    // Función para validar y enviar el formulario
+    window.validarYEnviarFormulario = function(event) {
+      // Prevenir comportamiento por defecto
+      event.preventDefault();
+      event.stopPropagation();
+      
+      // Prevenir el envío múltiple
+      const form = document.getElementById('reservaForm');
+      const submitBtn = form.querySelector('button[type="submit"]');
+      
+      // Verificar si ya se está procesando el formulario
+      if (window.formSubmitted) {
+        event.preventDefault();
+        event.stopImmediatePropagation();
+        return false;
+      }
+      
+      if (isFormSubmitting || isProcessing) {
+        event.preventDefault();
+        event.stopPropagation();
+        return false;
+      }
+      
+      // Marcar como procesando
+      window.formSubmitted = true;
+      isFormSubmitting = true;
+      isProcessing = true;
+      
+      // Deshabilitar el botón de envío
+      submitBtn.disabled = true;
+      const originalBtnText = submitBtn.innerHTML;
+      submitBtn.innerHTML = '<span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span> Procesando...';
+      
+      // Actualizar resumen para asegurar que todos los datos estén actualizados
+      if (typeof updateResumen === 'function') {
+        updateResumen();
+      }
+      
+      // Validar el formulario
+      if (!form.checkValidity()) {
+        form.reportValidity();
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = originalBtnText;
+        window.formSubmitted = false;
+        isFormSubmitting = false;
+        isProcessing = false;
+        return false;
+      }
+      
+      // Combinar fecha y hora
+      if (!combinarFechaHora()) {
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = originalBtnText;
+        window.formSubmitted = false;
+        isFormSubmitting = false;
+        isProcessing = false;
+        return false;
+      }
+      
+      // Obtener los datos del formulario
+      const formData = new FormData(form);
+      
+      // Asegurarse de que la cantidad de personas esté incluida
+      const cantidadPersonas = document.getElementById('cantidad_personas');
+      if (cantidadPersonas) {
+        formData.set('cantidad_personas', cantidadPersonas.value);
+      }
+      
+      // Recolectar bebidas seleccionadas
+      const bebidasSeleccionadas = [];
+      document.querySelectorAll('.bebida-item').forEach(item => {
+        const checkbox = item.querySelector('.bebida-checkbox');
+        const cantidadInput = item.querySelector('.cantidad');
+        const bebidaId = checkbox ? checkbox.value : null;
+        
+        if (checkbox && checkbox.checked && cantidadInput && parseInt(cantidadInput.value) > 0) {
+          bebidasSeleccionadas.push({
+            id: bebidaId,
+            cantidad: parseInt(cantidadInput.value)
+          });
+        }
+      });
+      
+      // Agregar las bebidas como un campo JSON
+      formData.set('bebidas', JSON.stringify(bebidasSeleccionadas));
+      
+      // Generar un ID único para esta solicitud
+      const requestId = 'req_' + Date.now() + '_' + Math.random().toString(36).substr(2, 9);
+      
+      // Enviar el formulario con AJAX
+      $.ajax({
+        url: form.action,
+        type: 'POST',
+        data: formData,
+        processData: false,
+        contentType: false,
+        headers: {
+          'X-Requested-With': 'XMLHttpRequest',
+          'X-Request-ID': requestId  // Identificador único para la solicitud
+        },
+        success: function(response) {
+          // Restaurar el estado del formulario
+          window.formSubmitted = false;
+          isFormSubmitting = false;
+          isProcessing = false;
+          
+          // Solo restaurar el botón si aún existe en el DOM
+          if (document.body.contains(submitBtn)) {
+            submitBtn.disabled = false;
+            submitBtn.innerHTML = originalBtnText;
+          }
+          
+          // Verificar si la respuesta es un objeto JSON válido
+          if (typeof response === 'object' && response !== null) {
+            if (response.redirect) {
+              // Mostrar mensaje de éxito si existe
+              if (response.message) {
+                // Mensaje de éxito manejado
+              }
+              // Redirigir a la página de detalles de la reserva
+              window.location.href = response.redirect;
+              return; // Salir temprano para evitar ejecución adicional
+            } else if (response.success) {
+              window.location.reload();
+              return; // Salir temprano para evitar ejecución adicional
+            }
+          }
+          
+          // La respuesta del servidor no contiene redirección ni indicador de éxito
+        },
+        error: function(xhr, status, error) {
+          let errorMessage = "Ocurrió un error al procesar la reserva. Por favor, inténtalo de nuevo.";
+          
+          // Restaurar el estado del formulario
+          window.formSubmitted = false;
+          isFormSubmitting = false;
+          isProcessing = false;
+          
+          // Solo restaurar el botón si aún existe en el DOM
+          if (document.body.contains(submitBtn)) {
+            submitBtn.disabled = false;
+            submitBtn.innerHTML = originalBtnText;
+          }
+          
+          // Intentar obtener el mensaje de error de la respuesta
+          try {
+            const response = xhr.responseJSON || {};
+            if (response.error) {
+              errorMessage = response.error;
+            } else if (xhr.responseText) {
+              // Intentar extraer mensaje de error de HTML de respuesta
+              const tempDiv = document.createElement('div');
+              tempDiv.innerHTML = xhr.responseText;
+              const errorElement = tempDiv.querySelector('.errorlist, .error');
+              if (errorElement) {
+                errorMessage = errorElement.textContent.trim();
+              }
+            }
+          } catch (e) {
+            // Error al procesar la respuesta de error
+          }  
+          
+          alert(errorMessage);
+          
+          // Restaurar el estado del formulario
+          isFormSubmitting = false;
+          submitBtn.disabled = false;
+          submitBtn.innerHTML = originalBtnText;
+          isProcessing = false;
+        }
+      });
+      
+      return false;
+    };
+    
+    // Asignar el manejador de eventos al formulario
+    document.addEventListener('DOMContentLoaded', function() {
+      const form = document.getElementById('reservaForm');
+      const submitBtn = form ? form.querySelector('button[type="submit"]') : null;
+      
+      if (form && submitBtn) {
+        // Eliminar cualquier manejador de eventos existente para evitar duplicados
+        const newForm = form.cloneNode(true);
+        form.parentNode.replaceChild(newForm, form);
+        
+        // Agregar solo un manejador de eventos para el envío del formulario
+        newForm.addEventListener('submit', function(e) {
+          e.preventDefault();
+          e.stopImmediatePropagation();
+          window.validarYEnviarFormulario(e);
+          return false;
+        });
+        
+        // Deshabilitar el botón de envío después de hacer clic para evitar múltiples clics
+        submitBtn.addEventListener('click', function(e) {
+          if (isFormSubmitting || isProcessing) {
+            e.preventDefault();
+            e.stopPropagation();
+            return false;
+          }
+        });
+      }
+    });
+    </script>
+
+{% endblock %}

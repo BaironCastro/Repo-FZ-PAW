@@ -1,0 +1,248 @@
+:root {
+  /* 🎨 Paleta principal */
+  --color-1: #ff007f;   /* Rosado fuerte */
+  --color-2: #6a0dad;   /* Morado */
+  --color-3: #ffd700;   /* Dorado */
+  --color-4: #1e1f26;   /* Fondo oscuro */
+  --color-light: #ffffff;
+  --color-muted: #a9a9a9;
+  --color-card: #2b2c34;
+}
+
+/* -----------------------------
+   FONDO Y TEXTO GENERAL
+------------------------------ */
+body {
+  background: linear-gradient(120deg, var(--color-4), var(--color-card), var(--color-2));
+  color: var(--color-light);
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  margin: 0;
+  padding: 0;
+  background-size: 200% 200%;
+  animation: bgMove 14s ease-in-out infinite;
+}
+
+@keyframes bgMove {
+  0% { background-position: 0% 0%; }
+  50% { background-position: 100% 100%; }
+  100% { background-position: 0% 0%; }
+}
+
+/* -----------------------------
+   EFECTOS DE ENTRADA
+------------------------------ */
+@keyframes fadeSlide {
+  0% { opacity: 0; transform: translateY(30px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes glowBorder {
+  0% { box-shadow: 0 0 10px var(--color-1); }
+  50% { box-shadow: 0 0 20px var(--color-2); }
+  100% { box-shadow: 0 0 10px var(--color-1); }
+}
+
+/* -----------------------------
+   CARD PRINCIPAL
+------------------------------ */
+.card {
+  background: linear-gradient(135deg, #ff007f, #000000, #af81eb);
+  background-size: 400% 400%;
+  border: 1.5px solid var(--color-3);
+  border-radius: 20px;
+  padding: 1.5rem;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  max-width: 600px;
+  margin: 2rem auto;
+  animation: borderPulse 3s infinite;
+  animation: backgroundMove 8s ease infinite; /* Solo una animación para el fondo */
+}
+
+@keyframes backgroundMove {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 32px rgba(0,0,0,0.6);
+}
+
+/* -----------------------------
+   ENCABEZADO DEL FORMULARIO
+------------------------------ */
+.card-header {
+  text-align: center;
+  padding: 1rem;
+  border-radius: 12px;
+  margin-bottom: 1rem;
+  border-bottom: 1px solid var(--color-3);
+  padding-bottom: 6px;
+}
+
+.card-header h3 {
+  margin: 0;
+  color: var(--color-light);
+  font-size: 2rem;
+  font-weight: 700;
+}
+
+/* -----------------------------
+   LABELS E INPUTS
+------------------------------ */
+label {
+  color: var(--color-3);
+  font-weight: 500;
+  margin-bottom: 0.3rem;
+  font-size: 0.9rem;
+  display: block;
+}
+
+input,
+select,
+textarea {
+  background-color: #2a2b33;
+  color: var(--color-light);
+  border: 1px solid var(--color-1);
+  border-radius: 8px;
+  padding: 8px;
+  width: 100%;
+  font-size: 0.9rem;
+  transition: all 0.3s ease;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  border-color: var(--color-3);
+  box-shadow: 0 0 10px rgba(255, 215, 0, 0.6);
+}
+
+/* -----------------------------
+   BOTONES
+------------------------------ */
+/* Botón especial para Completar Registro */
+.btn-completar {
+  background: linear-gradient(to right, #f7b2d9, #e43737, #000000);
+  border: none;
+  color: var(--color-light);
+  padding: 10px;
+  border-radius: 10px;
+  font-weight: bold;
+  width: 100%;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.3s ease;
+  animation: glowBorder 3s infinite alternate;
+}
+
+.btn-completar:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 15px var(--color-3);
+}
+
+/* Otros botones (por ejemplo Abandonar Registro) */
+.btn-secundario {
+  background-color: #8b0000;
+  color: white;
+  padding: 10px;
+  border-radius: 8px;
+  font-weight: bold;
+  width: 100%;
+  border: 1px solid #666;
+  transition: background 0.3s ease, transform 0.2s ease;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+.btn-secundario:hover {
+  background-color: #666;
+  transform: scale(1.05);
+}
+
+
+/* Botón peligro */
+.btn-danger {
+    background: linear-gradient(135deg, #ff4f4f, #b30000);
+    color: var(--si-white);
+    border: none;
+    border-radius: 12px;
+    padding: 10px 18px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    box-shadow: 0 6px 14px rgba(179, 0, 0, 0.4);
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.3s ease;
+}
+
+/* Brillo animado */
+.btn-danger::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -50%;
+    width: 50%;
+    height: 100%;
+    background: rgba(255, 255, 255, 0.25);
+    transform: skewX(-25deg);
+    transition: left 0.5s ease;
+}
+
+.btn-danger:hover::before {
+    left: 150%;
+}
+
+.btn-danger:hover {
+    transform: scale(1.07);
+    background: linear-gradient(135deg, #ff6666, #cc0000);
+    box-shadow: 0 10px 20px rgba(179, 0, 0, 0.6);
+}
+
+/* -----------------------------
+   LINKS
+------------------------------ */
+a {
+  color: var(--color-1);
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+a:hover {
+  color: var(--color-3);
+  text-decoration: underline;
+}
+
+/* -----------------------------
+   ESPACIADO
+------------------------------ */
+.form-group {
+  margin-bottom: 12px;
+}
+
+.mt-3 { margin-top: 1.5rem; }
+.text-center { text-align: center; }
+
+.card input::-webkit-input-placeholder,
+.card textarea::-webkit-input-placeholder {
+    color: black !important;
+}
+.card input:-ms-input-placeholder,
+.card textarea:-ms-input-placeholder {
+    color: black !important;
+}
+.card input::placeholder,
+.card textarea::placeholder {
+    color: black !important;
+}
+
+input.form-control:focus {
+  border-color: #ff007f;        /* borde rosado */
+  box-shadow: 0 0 5px 2px #ff007f; /* brillo rosado alrededor */
+  outline: none;                /* elimina el borde azul por defecto */
+  background-color: #ffffff; /* opcional: fondo rosado suave al enfocar */
+}

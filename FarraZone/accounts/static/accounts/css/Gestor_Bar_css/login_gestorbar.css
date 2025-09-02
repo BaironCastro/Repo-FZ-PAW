@@ -1,0 +1,197 @@
+/* ----------------------------------------------
+   FUENTE Y FONDO GENERAL
+---------------------------------------------- */
+body {
+    background: linear-gradient(to right, #0f0f0f, #350073);
+    color: white;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    padding: 0;
+}
+
+/* ----------------------------------------------
+   ANIMACIONES
+---------------------------------------------- */
+@keyframes slideFadeIn {
+    0% {
+        opacity: 0;
+        transform: translateY(180px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes borderGlow {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* ----------------------------------------------
+   CONTENEDOR PRINCIPAL
+---------------------------------------------- */
+.login-wrapper {
+    min-height: calc(100vh - 60px); /* Ajuste para navbar */
+    display: flex;
+    justify-content: center;
+    align-items: start;
+    padding-top: 25px;
+    padding-bottom: 0;
+    margin-bottom: 0;
+    animation: slideFadeIn 1s ease-out;
+}
+
+/* ----------------------------------------------
+   CARD DE LOGIN
+---------------------------------------------- */
+.login-card {
+    background: rgba(10, 10, 10, 0.6);
+    padding: 40px;
+    border: 1.5px solid #ffd700;
+    width: 100%;
+    max-width: 400px;
+    background-clip: padding-box;
+    position: relative;
+    z-index: 0;
+    overflow: hidden;
+    animation: borderPulse 3s infinite;
+    border-radius: 20px;
+}
+
+
+
+
+.login-card::before {
+    content: "";
+    position: absolute;
+    top: -2px;
+    left: -2px;
+    right: -2px;
+    bottom: -2px;
+    z-index: -1;
+    background: linear-gradient(135deg, #ff007f, #000000, #af81eb);
+    background-size: 400% 400%;
+    animation: borderGlow 6s ease infinite;
+    border-radius: 10px;
+}
+
+/* ----------------------------------------------
+   TITULOS Y TEXTOS
+---------------------------------------------- */
+.login-card h2,
+.login-card h3 {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.login-card p {
+    text-align: center;
+    margin-bottom: 15px;
+    font-size: 0.95rem;
+}
+
+.login-card button {
+    margin-bottom: 20px;
+}
+
+/* ----------------------------------------------
+   FORMULARIO E INPUTS
+---------------------------------------------- */
+.form-group {
+    margin-bottom: 5px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 5px;
+    color: #ffffff; /* Label blanco */
+}
+
+.form-group input {
+    width: 100%;
+    padding: 10px;
+    border-radius: 8px;
+    border: none;
+    background: #1c1c1c;
+    color: white;
+    outline: none;
+    transition: box-shadow 0.3s ease;
+}
+
+/* Placeholders blancos */
+.form-group input::placeholder {
+    color: white;
+    opacity: 0.9;
+}
+
+.form-group input:focus {
+    box-shadow: 0 0 5px 2px #ff007f;
+}
+
+/* ----------------------------------------------
+   BOTONES PRINCIPALES
+---------------------------------------------- */
+.btn {
+    background: linear-gradient(to right, #f7b2d9, #e43737, #000000);
+    border: none;
+    color: white;
+    padding: 10px;
+    border-radius: 10px;
+    font-weight: bold;
+    width: 100%;
+    transition: transform 0.2s ease, box-shadow 0.3s ease;
+}
+
+.btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 10px #ff00ff;
+}
+
+/* ----------------------------------------------
+   ENLACES
+---------------------------------------------- */
+.btn-alt {
+    color: #f8a5c2; /* rosado pastel */
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.text-center a {
+    color: #ff007f;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.text-center a:hover {
+    text-decoration: underline;
+}
+
+/* ----------------------------------------------
+   ESPACIADOS
+---------------------------------------------- */
+.login-wrapper {
+    margin-bottom: 0 !important;
+    padding-bottom: 0 !important;
+}
+
+.login-card {
+    margin-bottom: 0 !important;
+    padding-bottom: 1rem;
+}
+
+footer {
+    margin-top: 0 !important;
+    padding-top: 1rem;
+}
+
+
+
+
+
+
+
+
+
+

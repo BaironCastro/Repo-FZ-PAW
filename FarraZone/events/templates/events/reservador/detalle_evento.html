@@ -1,0 +1,125 @@
+{% extends 'base-reservador.html' %}
+{% load static %}
+
+{% block title %}{{ evento.nombre }} - Detalles del Evento{% endblock %}
+
+{% block content %}
+<link rel="stylesheet" href="{% static 'events/css/detalle_evento.css' %}">
+<div class="container py-5">
+    <div class="row">
+        <!-- Columna de la imagen -->
+        <div class="col-md-6 mb-4">
+            {% if evento.imagen_evento %}
+                <img src="{{ evento.imagen_evento.url }}" class="img-fluid rounded shadow" alt="{{ evento.nombre }}" style="max-height: 400px; width: 100%; object-fit: cover;">
+            {% else %}
+                <div class="bg-light rounded shadow d-flex align-items-center justify-content-center" style="height: 300px;">
+                    <span class="text-muted">Sin imagen</span>
+                </div>
+            {% endif %}
+        </div>
+        
+        <!-- Columna de la información -->
+        <div class="col-md-6">
+            <h1 class="mb-3">{{ evento.nombre }}</h1>
+            
+            <!-- Estado del evento -->
+            {% if evento.estado == 'ACTIVO' %}
+                <span class="badge bg-success mb-3">Activo</span>
+            {% elif evento.estado == 'CANCELADO' %}
+                <span class="badge bg-danger mb-3">Cancelado</span>
+            {% else %}
+                <span class="badge bg-secondary mb-3">{{ evento.get_estado_display }}</span>
+            {% endif %}
+            
+            <!-- Fechas -->
+            <div class="card mb-4">
+                <div class="card-body">
+                    <h5 class="card-title"><i class="far fa-calendar-alt me-2"></i>Fecha y Hora</h5>
+                    <p class="card-text">
+                        <strong>Inicio:</strong> {{ evento.fecha_inicio|date:"l, d F Y H:i" }}<br>
+                        <strong>Fin:</strong> {{ evento.fecha_fin|date:"l, d F Y H:i" }}
+                    </p>
+                </div>
+            </div>
+            
+            <!-- Información del bar -->
+            <div class="card mb-4">
+                <div class="card-body">
+                    <h5 class="card-title"><i class="fas fa-beer me-2"></i>Lugar</h5>
+                    <p class="card-text">
+                        <strong>{{ evento.bar.nombre_bar }}</strong><br>
+                        {% if evento.bar.ubicacion %}
+                            <a href="https://www.google.com/maps/search/?api=1&query={{ evento.bar.ubicacion.direccion|urlencode }},{{ evento.bar.ubicacion.localidad|urlencode }}" target="_blank" class="text-decoration-none">
+                                <i class="fas fa-map-marker-alt text-danger"></i> 
+                                {{ evento.bar.ubicacion.direccion }}, {{ evento.bar.ubicacion.localidad }}
+                            </a>
+                        {% else %}
+                            <span class="text-muted">Ubicación no disponible</span>
+                        {% endif %}
+                    </p>
+                    <a href="{% url 'bars:detalle_bar' evento.bar.id %}" class="btn btn-outline-primary btn-sm">
+                        Ver información del bar
+                    </a>
+                </div>
+            </div>
+            
+            <!-- Descripción -->
+            <div class="card mb-4">
+                <div class="card-body">
+                    <h5 class="card-title"><i class="fas fa-info-circle me-2"></i>Descripción</h5>
+                    <p class="card-text">{{ evento.descripcion|default:"Sin descripción disponible." }}</p>
+                </div>
+            </div>
+            
+            <!-- Precio y botones de acción -->
+            <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                <div class="me-md-2 mb-2 mb-md-0">
+                    <h4 class="text-primary">${{ evento.precio_entrada|default:0|floatformat:0 }}</h4>
+                    <small class="text-white">Precio por persona</small>
+                </div>
+                <div>
+                    <a href="{% url 'reservations:crear_reserva_evento' evento_id=evento.id %}" class="btn btn-primary btn-lg">
+                        <i class="fas fa-ticket-alt me-2"></i>Comprar entrada
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Sección de información adicional -->
+    <div class="row mt-5">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title"><i class="fas fa-info-circle me-2"></i>Información adicional</h5>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <p><strong><i class="fas fa-tag me-2"></i>Categoría:</strong> 
+                                {{ evento.categoria.nombre|default:"No especificada" }}</p>
+                            <p><strong><i class="fas fa-users me-2"></i>Capacidad:</strong> 
+                                {{ evento.cupos_disponibles }} personas disponibles</p>
+                        </div>
+                        <div class="col-md-6">
+                            <p><strong><i class="fas fa-clock me-2"></i>Duración:</strong> 
+                                {{ evento.duracion_horas }} horas</p>
+                            {% if evento.edad_minima %}
+                                <p><strong><i class="fas fa-user-check me-2"></i>Edad mínima:</strong> 
+                                    {{ evento.edad_minima }} años</p>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Botón de volver -->
+    <div class="row mt-4">
+        <div class="col-12">
+            <a href="javascript:history.back()" class="btn btn-outline-secondary">
+                <i class="fas fa-arrow-left me-2"></i>Volver a la lista de eventos
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}

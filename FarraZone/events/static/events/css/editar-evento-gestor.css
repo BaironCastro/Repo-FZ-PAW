@@ -1,0 +1,686 @@
+/* ===================================================================
+   EDITAR EVENTO GESTOR - ESTILOS CSS
+   Archivo: editar-evento-gestor.css
+   Propósito: Estilos para la página de edición de eventos del gestor
+   Tema: Oscuro con acentos rosa/morado y animaciones
+=================================================================== */
+
+/* ===========================
+   VARIABLES CSS GLOBALES
+=========================== */
+:root {
+    /* Colores principales del tema */
+    --color-bg: #0e0e14;           /* Fondo principal oscuro */
+    --color-card: #2b2c34;         /* Fondo de tarjetas */
+    --color-accent: #ff007f;       /* Rosa principal */
+    --color-purple: #6a0dad;       /* Morado secundario */
+    --color-gold: #ffd700;         /* Dorado para acentos */
+    --color-text: #ffffff;         /* Texto principal */
+
+    /* Paleta de colores secundarios */
+    --si-primary: #6366f1;         /* Azul primario */
+    --si-pink: #d63384;           /* Rosa Bootstrap */
+    --si-gray: #9ca3af;           /* Gris neutro */
+    --si-white: #fff;             /* Blanco puro */
+    --si-black: #000;             /* Negro puro */
+}
+
+/* ===========================
+   CONFIGURACIÓN GLOBAL
+=========================== */
+/* Fondo animado con textura de fibra de carbono */
+body {
+    background-image: url("https://www.transparenttextures.com/patterns/carbon-fibre.png");
+    background-repeat: repeat;
+    background-color: #181a1f;
+    background-attachment: fixed;
+    background-size: auto;
+    color: var(--color-purple);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    padding: 0;
+    animation: moverFondo 80s linear infinite;
+}
+
+/* Animación sutil del fondo */
+@keyframes moverFondo {
+    0% { background-position: 0 0; }
+    100% { background-position: 400px 400px; }
+}
+
+/* ===========================
+   CONTENEDOR PRINCIPAL
+=========================== */
+.container-fluid {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.py-3 {
+    padding-top: 1rem !important;
+    padding-bottom: 1rem !important;
+}
+
+/* ===========================
+   SISTEMA DE GRID BOOTSTRAP
+=========================== */
+.row {
+    margin-left: -0.75rem;
+    margin-right: -0.75rem;
+}
+
+.col-12, .col-md-6 {
+    padding-left: 0.75rem;
+    padding-right: 0.75rem;
+}
+
+.mb-3 {
+    margin-bottom: 1rem !important;
+}
+
+.mt-4 {
+    margin-top: 1.5rem !important;
+}
+
+.mb-2 {
+    margin-bottom: 0.5rem !important;
+}
+
+.mt-1 {
+    margin-top: 0.25rem !important;
+}
+
+.mb-0 {
+    margin-bottom: 0 !important;
+}
+
+.me-1 {
+    margin-right: 0.25rem !important;
+}
+
+/* ===========================
+   ENCABEZADO DE PÁGINA
+=========================== */
+.page-title-box {
+    background-color: rgba(30, 30, 35, 0.7);
+    padding: 12px 18px;
+    border-radius: 8px;
+    backdrop-filter: blur(10px);
+    border: 1px var(--color-accent) solid;
+}
+
+.page-title {
+    font-size: 1.6rem;
+    font-weight: 600;
+    color: var(--color-accent);
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+/* Flexbox utilities */
+.d-flex {
+    display: flex !important;
+}
+
+.justify-content-between {
+    justify-content: space-between !important;
+}
+
+.align-items-center {
+    align-items: center !important;
+}
+
+.d-inline {
+    display: inline !important;
+}
+
+.d-none {
+    display: none !important;
+}
+
+/* ===========================
+   TARJETAS Y CONTENEDORES
+=========================== */
+.card {
+    background-color: rgba(24, 26, 31, 0.95);
+    border: 1px solid var(--color-accent);
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+    backdrop-filter: blur(5px);
+    overflow: hidden;
+    animation: fadeInUp 0.6s ease-out;
+}
+
+.card-body {
+    padding: 2rem;
+    position: relative;
+}
+
+/* ===========================
+   FORMULARIOS - CAMPOS BASE
+=========================== */
+.form-control {
+    background-color: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    color: #ffffff !important;
+    transition: all 0.3s ease;
+    padding: 12px 15px;
+    border-radius: 8px;
+    font-size: 1rem;
+    backdrop-filter: blur(5px);
+}
+
+.form-control:focus {
+    border-color: #1e88e5;
+    box-shadow: 0 0 0 0.2rem rgba(255, 215, 0, 0.25);
+    background-color: rgba(255, 255, 255, 0.08);
+    outline: none;
+    transform: translateY(-1px);
+}
+
+/* ===========================
+   CAMPOS SELECT
+=========================== */
+.form-select {
+    background-color: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    color: #ffffff !important;
+    padding: 10px 12px;
+    border-radius: 8px;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+    appearance: none;
+    background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg fill='%23ffffff' height='20' viewBox='0 0 20 20' width='20' xmlns='http://www.w3.org/2000/svg'%3E%3Cpolygon points='0,0 20,0 10,10'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+    background-size: 12px;
+    cursor: pointer;
+}
+
+.form-select:focus {
+    border-color: #1e88e5;
+    box-shadow: 0 0 0 0.2rem rgba(30, 136, 229, 0.25);
+    outline: none;
+    background-color: rgba(255, 255, 255, 0.08);
+}
+
+/* Estilos mejorados para las opciones del select */
+.form-select option {
+    background-color: #2b2c34 !important;
+    color: #ffffff !important;
+    padding: 12px 15px;
+    font-weight: 500;
+    border: none;
+}
+
+.form-select option:hover {
+    background-color: rgba(255, 0, 127, 0.2) !important;
+    color: #ffffff !important;
+}
+
+.form-select option:checked {
+    background-color: var(--color-accent) !important;
+    color: #ffffff !important;
+    font-weight: 600;
+}
+
+/* Estilos específicos para select en diferentes navegadores */
+select.form-control,
+select.form-select {
+    background-color: rgba(255, 255, 255, 0.05) !important;
+    color: #ffffff !important;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    padding: 10px 12px;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    appearance: none;
+    background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg fill='%23ffffff' height='20' viewBox='0 0 20 20' width='20' xmlns='http://www.w3.org/2000/svg'%3E%3Cpolygon points='0,0 20,0 10,10'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+    background-size: 12px;
+    cursor: pointer;
+}
+
+/* Para navegadores WebKit (Chrome, Safari) */
+select.form-control option,
+select.form-select option {
+    background: #2b2c34 !important;
+    color: #ffffff !important;
+    padding: 10px;
+}
+
+/* Para Firefox */
+@-moz-document url-prefix() {
+    .form-select {
+        background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg fill='%23ffffff' height='20' viewBox='0 0 20 20' width='20' xmlns='http://www.w3.org/2000/svg'%3E%3Cpolygon points='0,0 20,0 10,10'/%3E%3C/svg%3E");
+    }
+    
+    .form-select option {
+        background-color: #2b2c34 !important;
+        color: #ffffff !important;
+    }
+}
+
+/* ===========================
+   ETIQUETAS Y TEXTO
+=========================== */
+.form-label,
+label {
+    color: #ffffff !important;
+    font-weight: 600;
+    font-size: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 0.5rem;
+    display: block;
+}
+
+.form-label.required::after,
+label.required::after {
+    content: " *";
+    color: #ff007f;
+    font-weight: bold;
+}
+
+.crispy-field label,
+.form-group label {
+    color: #ffffff !important;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.form-label:hover,
+label:hover {
+    color: #ff007f !important;
+    transition: color 0.3s ease;
+}
+
+.form-text {
+    color: #ffffff !important;
+    font-size: 1rem;
+    margin-top: 5px;
+}
+
+::placeholder {
+    color: rgba(255, 255, 255, 0.6) !important;
+    font-style: italic;
+}
+
+/* ===========================
+   GRUPOS DE INPUT
+=========================== */
+.input-group {
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: stretch;
+    width: 100%;
+}
+
+.input-group .form-control {
+    position: relative;
+    flex: 1 1 auto;
+    width: 1%;
+    min-width: 0;
+    border-top-right-radius: 0;
+    border-bottom-right-radius: 0;
+}
+
+.input-group-text {
+    background-color: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    color: #fff;
+    transition: all 0.3s ease;
+    border-radius: 0 8px 8px 0;
+    border-left: none;
+    padding: 12px 15px;
+    display: flex;
+    align-items: center;
+    font-size: 1.1rem;
+}
+
+.input-group:hover .input-group-text {
+    background-color: rgba(255, 0, 127, 0.1);
+    border-color: var(--color-accent);
+}
+
+/* ===========================
+   CAMPOS DE ARCHIVO E IMAGEN
+=========================== */
+.img-thumbnail {
+    border-radius: 8px;
+    border: 2px solid rgba(255, 255, 255, 0.15);
+    padding: 4px;
+    background-color: rgba(255, 255, 255, 0.05);
+}
+
+.form-check {
+    position: relative;
+    display: block;
+    padding-left: 1.25rem;
+}
+
+.form-check-input {
+    position: absolute;
+    margin-top: 0.3rem;
+    margin-left: -1.25rem;
+}
+
+.form-check-input:checked {
+    background-color: var(--color-accent);
+    border-color: var(--color-accent);
+}
+
+.form-check-label {
+    color: #ffffff !important;
+    font-weight: 500;
+    margin-bottom: 0;
+}
+
+.text-success {
+    color: #28a745 !important;
+    font-weight: 500;
+}
+
+/* ===========================
+   BOTONES
+=========================== */
+.btn {
+    display: inline-block;
+    font-weight: 500;
+    line-height: 1.5;
+    color: #fff;
+    text-align: center;
+    text-decoration: none;
+    vertical-align: middle;
+    cursor: pointer;
+    border: 1px solid transparent;
+    padding: 12px 24px;
+    font-size: 1rem;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.btn-primary {
+    background-color: var(--color-accent);
+    border-color: var(--color-accent);
+    box-shadow: 0 4px 12px rgba(255, 0, 127, 0.3);
+}
+
+.btn-primary:hover {
+    background-color: var(--color-purple);
+    border-color: var(--color-purple);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(106, 13, 173, 0.4);
+}
+
+.btn-outline-secondary {
+    color: #ffffff;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    background-color: transparent;
+}
+
+.btn-outline-secondary:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+    border-color: rgba(255, 255, 255, 0.5);
+    color: #ffffff;
+    transform: translateY(-1px);
+}
+
+.btn-danger {
+    background: linear-gradient(135deg, #ff4f4f, #b30000);
+    border-color: transparent;
+    box-shadow: 0 6px 14px rgba(179, 0, 0, 0.4);
+    position: relative;
+    overflow: hidden;
+}
+
+.btn-danger::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -50%;
+    width: 50%;
+    height: 100%;
+    background: rgba(255, 255, 255, 0.2);
+    transform: skewX(-25deg);
+    transition: left 0.5s ease;
+}
+
+.btn-danger:hover::before {
+    left: 150%;
+}
+
+.btn-danger:hover {
+    transform: scale(1.07);
+    background: linear-gradient(135deg, #ff6666, #cc0000);
+    box-shadow: 0 10px 20px rgba(179, 0, 0, 0.6);
+}
+
+/* ===========================
+   ICONOS BOOTSTRAP
+=========================== */
+.bi {
+    display: inline-block;
+    width: 1em;
+    height: 1em;
+    vertical-align: -0.125em;
+    fill: currentcolor;
+}
+
+/* ===========================
+   RESPONSIVE DESIGN
+=========================== */
+@media (max-width: 768px) {
+    .page-title-box {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .page-title-box a {
+        margin-top: 10px;
+    }
+    
+    .card-body {
+        padding: 1.5rem;
+    }
+    
+    .btn {
+        width: 100%;
+        margin-bottom: 10px;
+        margin-right: 0;
+    }
+    
+    .d-flex.justify-content-between {
+        flex-direction: column;
+    }
+}
+
+@media (max-width: 576px) {
+    .page-title {
+        font-size: 1.3rem;
+    }
+    
+    .card-body {
+        padding: 1rem;
+    }
+    
+    .form-control,
+    .form-select {
+        font-size: 16px; /* Evita zoom en iOS */
+    }
+}
+
+/* ===========================
+   ANIMACIONES Y TRANSICIONES
+=========================== */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.form-control:focus,
+.form-select:focus {
+    animation: focusGlow 0.3s ease-out;
+}
+
+@keyframes focusGlow {
+    0% {
+        box-shadow: 0 0 0 0 rgba(255, 215, 0, 0.4);
+    }
+    100% {
+        box-shadow: 0 0 0 0.2rem rgba(255, 215, 0, 0.25);
+    }
+}
+
+.btn-primary:active,
+.btn-danger:active {
+    animation: buttonPulse 0.3s ease-out;
+}
+
+@keyframes buttonPulse {
+    0% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(0.95);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+/* ===========================
+   UTILIDADES ADICIONALES
+=========================== */
+::selection {
+    background-color: rgba(255, 0, 127, 0.3);
+    color: white;
+}
+
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--color-accent);
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--color-purple);
+}
+
+/* ===========================
+   FOOTER
+=========================== */
+.footer {
+    background-color: #ffffff !important;
+    color: #000000 !important;
+    padding: 20px 0;
+    border-top: 2px solid var(--color-accent);
+    margin-top: 2rem;
+    border-radius: 0;
+}
+
+.footer a {
+    color: #1e88e5 !important;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.footer a:hover {
+    text-decoration: underline;
+    color: var(--color-accent) !important;
+}
+
+.footer .text-muted {
+    color: #666666 !important;
+}
+
+.footer .bg-light {
+    background-color: #ffffff !important;
+}
+
+
+/* ===========================
+   NAVBAR Y BUSCADOR
+=========================== */
+.navbar {
+    background: linear-gradient(90deg, #ffffff, #ffffff);
+    border-bottom: 2px solid var(--color-accent);
+    border-radius: 8px;
+}
+
+.navbar .nav-link,
+.navbar-brand {
+    color: #000000 !important;
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+
+.navbar .nav-link:hover {
+    color: #1e88e5 !important;
+    transform: translateY(-1px);
+}
+
+.navbar .input-group .form-control {
+    background-color: rgba(255, 255, 255, 0.95) !important;
+    border: 1px solid rgba(255, 0, 127, 0.3);
+    color: #333333 !important;
+    padding: 8px 12px;
+    border-radius: 6px 0 0 6px;
+    font-size: 1rem;
+    min-width: 200px;
+}
+
+.navbar .input-group .form-control:focus {
+    border-color: var(--color-accent);
+    box-shadow: 0 0 0 0.2rem rgba(255, 0, 127, 0.25);
+    background-color: #ffffff !important;
+    outline: none;
+}
+
+.navbar .input-group .form-control::placeholder {
+    color: rgba(51, 51, 51, 0.6) !important;
+    font-style: italic;
+}
+
+.navbar .btn-primary {
+    background-color: var(--color-accent);
+    border-color: var(--color-accent);
+    border-radius: 0 6px 6px 0;
+    padding: 8px 12px;
+    transition: all 0.3s ease;
+}
+
+.navbar .btn-primary:hover {
+    background-color: var(--color-purple);
+    border-color: var(--color-purple);
+    transform: translateY(-1px);
+}
+
+.navbar .btn-primary i {
+    font-size: 1rem;
+}
+
+/* Forzar visibilidad del buscador */
+.navbar form.d-none.d-lg-block {
+    display: block !important;
+}
+
+.d-none.d-lg-block.me-3 {
+    display: block !important;
+}

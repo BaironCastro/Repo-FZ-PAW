@@ -1,0 +1,397 @@
+{% extends 'base-reservador.html' %}
+{% load static %}
+{% load humanize %}
+
+{% block title %}Mis Reservas{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'reservations/css/reservador/mis_reservas.css' %}">
+{% endblock %}
+
+{% block extra_js %}
+    <script src="{% static 'reservations/js/cancelar_reserva.js' %}"></script>
+{% endblock %}
+
+{% block content %}
+<!-- Modal de Cancelación -->
+<div class="modal fade" id="cancelarReservaModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <form id="cancelarReservaForm" method="post" action="">
+                {% csrf_token %}
+                <div class="modal-header">
+                    <h5 class="modal-title" id="cancelarReservaModalLabel">Confirmar Cancelación</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                </div>
+                <div class="modal-body">
+                    <p>¿Estás seguro de que deseas cancelar esta reserva?</p>
+                    <p class="text-danger"><small>Esta acción no se puede deshacer.</small></p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+                    <button type="submit" class="btn btn-danger" id="confirmarCancelacion" data-bs-dismiss="modal">Sí, cancelar reserva</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+
+<!-- Barra de filtros y botón de inicio -->
+<script>
+    // Variable global con la URL del home del reservador
+    const HOME_URL = "{% url 'core:homepage_reservador' %}";
+    
+    // Recargar la página cuando se cierre el modal de cancelación
+    document.addEventListener('DOMContentLoaded', function() {
+        const modal = document.getElementById('cancelarReservaModal');
+        if (modal) {
+            modal.addEventListener('hidden.bs.modal', function () {
+                window.location.reload();
+            });
+        }
+    });
+</script>
+<div class="container py-0">
+    <div class="row mb-0">
+        <div class="col-md-8">
+            <h1 class="mb-0">Mis Reservas</h1>
+            <p class="text-muted">Gestiona y revisa el estado de tus reservas</p>
+        </div>
+        <div class="col-md-4 text-md-end mt-3 mt-md-0">
+            <a href="{% url 'core:homepage_reservador' %}" class="btn btn-outline-primary">
+                <i class="fas fa-home me-1"></i> Volver al Inicio
+            </a>
+        </div>
+    </div>
+    
+    <!-- Barra de filtros -->
+    <div class="card mb-4">
+        <div class="card-body">
+            <form method="get" class="row g-3 align-items-end">
+                <div class="col-md-3">
+                    <label for="busqueda" class="form-label">Buscar:</label>
+                    <input type="text" 
+                           class="form-control" 
+                           id="busqueda" 
+                           name="busqueda" 
+                           placeholder="Bar, evento o # reserva"
+                           value="{{ request.GET.busqueda|default:'' }}">
+                </div>
+                <div class="col-md-3">
+                    <label for="tipo_reserva" class="form-label">Tipo de reserva:</label>
+                    <select name="tipo_reserva" id="tipo_reserva" class="form-select">
+                        <option value="">Todos los tipos</option>
+                        <option value="1" {% if request.GET.tipo_reserva == '1' %}selected{% endif %}>Bar</option>
+                        <option value="2" {% if request.GET.tipo_reserva == '2' %}selected{% endif %}>Evento</option>
+                    </select>
+                </div>
+                <div class="col-md-2">
+                    <label for="estado" class="form-label">Estado:</label>
+                    <select name="estado" id="estado" class="form-select">
+                        <option value="">Todos los estados</option>
+                        <option value="ACTIVA" {% if request.GET.estado == 'ACTIVA' %}selected{% endif %}>Activas</option>
+                        <option value="CANCELADA" {% if request.GET.estado == 'CANCELADA' %}selected{% endif %}>Canceladas</option>
+                        <option value="PENDIENTE_POR_PAGO" {% if request.GET.estado == 'PENDIENTE_POR_PAGO' %}selected{% endif %}>Pendiente por Pago</option>
+                        <option value="POR PAGAR" {% if request.GET.estado == 'POR PAGAR' %}selected{% endif %}>Por Pagar</option>
+                        <option value="RECHAZADA" {% if request.GET.estado == 'RECHAZADA' %}selected{% endif %}>Rechazadas</option>
+                        <option value="ASISTIO" {% if request.GET.estado == 'ASISTIO' %}selected{% endif %}>Asistió</option>
+                        <option value="NO_ASISTIO" {% if request.GET.estado == 'NO_ASISTIO' %}selected{% endif %}>No Asistió</option>
+                    </select>
+                </div>
+                <div class="col-md-2">
+                    <label for="orden" class="form-label">Ordenar por fecha:</label>
+                    <select name="orden" id="orden" class="form-select">
+                        <option value="-" {% if not request.GET.orden or request.GET.orden == '-' %}selected{% endif %}>Más recientes primero</option>
+                        <option value="" {% if request.GET.orden == '' %}selected{% endif %}>Más antiguas primero</option>
+                    </select>
+                </div>
+                <div class="col-md-2 d-flex">
+                    <button type="submit" class="btn btn-primary w-100">
+                        <i class="fas fa-filter"></i> Filtrar
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Sección de reservas de la semana actual -->
+    <div class="card mb-4">
+        <div class="card-header bg-primary text-white">
+            <div class="d-flex justify-content-between align-items-center">
+                <h5 class="mb-0">
+                    <i class="fas fa-calendar-week me-2"></i>
+                    Reservas para esta semana
+                    <small class="text-white-50 ms-2">
+                        ({{ fecha_inicio_semana|date:"d M" }} - {{ fecha_fin_semana|date:"d M Y" }})
+                    </small>
+                </h5>
+            </div>
+        </div>
+        <div class="card-body">
+            <!-- Paginación superior para reservas de la semana -->
+            {% if semana_actual_pagina.paginator.num_pages > 1 %}
+            <nav aria-label="Navegación de reservas semanales" class="mb-4">
+                <ul class="pagination justify-content-center">
+                    {% if semana_actual_pagina.has_previous %}
+                        <li class="page-item">
+                            <a class="page-link" href="?page_semana=1" aria-label="Primera">
+                                <span aria-hidden="true">&laquo;&laquo;</span>
+                            </a>
+                        </li>
+                        <li class="page-item">
+                            <a class="page-link" href="?page_semana={{ semana_actual_pagina.previous_page_number }}" aria-label="Anterior">
+                                <span aria-hidden="true">&laquo;</span>
+                            </a>
+                        </li>
+                    {% endif %}
+                    
+                    {% for num in semana_actual_pagina.paginator.page_range %}
+                        {% if semana_actual_pagina.number == num %}
+                            <li class="page-item active"><span class="page-link">{{ num }}</span></li>
+                        {% else %}
+                            <li class="page-item"><a class="page-link" href="?page_semana={{ num }}">{{ num }}</a></li>
+                        {% endif %}
+                    {% endfor %}
+                    
+                    {% if semana_actual_pagina.has_next %}
+                        <li class="page-item">
+                            <a class="page-link" href="?page_semana={{ semana_actual_pagina.next_page_number }}" aria-label="Siguiente">
+                                <span aria-hidden="true">&raquo;</span>
+                            </a>
+                        </li>
+                        <li class="page-item">
+                            <a class="page-link" href="?page_semana={{ semana_actual_pagina.paginator.num_pages }}" aria-label="Última">
+                                <span aria-hidden="true">&raquo;&raquo;</span>
+                            </a>
+                        </li>
+                    {% endif %}
+                </ul>
+                <p class="text-center text-muted small mb-0">
+                    Página {{ semana_actual_pagina.number }} de {{ semana_actual_pagina.paginator.num_pages }} - Mostrando {{ semana_actual_pagina.start_index }}-{{ semana_actual_pagina.end_index }} de {{ semana_actual_pagina.paginator.count }} reservas
+                </p>
+            </nav>
+            {% endif %}
+            
+            {% if semana_actual %}
+            <div class="row">
+                {% for reserva in semana_actual %}
+                <div class="col-md-6 col-lg-4 mb-4">
+                    <div class="card reserva-card h-100">
+                        <div class="card-header bg-light d-flex justify-content-between align-items-center">
+                            <small class="text-muted">
+                                Fecha Inicio: {{ reserva.dia_reserva|date:"D, d M Y" }}
+                                <i class="far fa-clock ms-2"></i>
+                                {{ reserva.dia_reserva|time:"H:i" }}
+                            </small>
+                            <!-- badge para mostrar si es bar o evento -->
+                            {% if reserva.tipo_objeto == 'bar' %}
+                                <span class="badge text-bg-primary">Bar</span>
+                            {% elif reserva.tipo_objeto == 'evento' %}
+                                <span class="badge text-bg-success">Evento</span>
+                            {% else %}
+                                <span class="badge text-bg-warning">Tipo desconocido ({{ reserva.tipo_objeto|default:'No definido' }})</span>
+                            {% endif %}
+                        </div>
+                        
+                        <div class="card-body">
+                            <h6 class="card-title">
+                                {% if reserva.tipo_objeto == 'evento' %}
+                                    {{ reserva.evento.nombre }}
+                                    <small class="text-muted d-block">{{ reserva.bar.nombre_bar }}</small>
+                                {% else %}
+                                    {{ reserva.bar.nombre_bar }}
+                                {% endif %}
+                            </h6>
+                            <p class="card-text">
+                                <i class="fas fa-users me-2"></i>{{ reserva.cantidad_sillas }} persona{{ reserva.cantidad_sillas|pluralize }}<br>
+                                <i class="fas fa-tag me-2"></i>{{ reserva.tipo_reserva.get_nombre_display }}
+                            </p>
+                            <div class="d-flex justify-content-between">
+                                <span class="badge {% if reserva.estado == 'ACTIVA' %}bg-success{% elif reserva.estado == 'CANCELADA' %}bg-danger{% else %}bg-secondary{% endif %}">
+                                    {{ reserva.get_estado_display }}
+                                </span>
+                                <a href="{% url 'reservations:reserva_detail' reserva.id %}" class="btn btn-sm btn-outline-primary">
+                                    Ver detalles
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+            {% else %}
+            <div class="text-center py-4">
+                <i class="far fa-calendar-times fa-3x text-muted mb-3"></i>
+                <p class="text-muted">No tienes reservas para esta semana</p>
+            </div>
+            {% endif %}
+            
+        </div>
+    </div>
+    
+    <!-- Sección de todas las reservas -->
+    <div class="card mb-4">
+        <div class="card-header bg-primary text-white">
+            <div class="d-flex justify-content-between align-items-center">
+                <h5 class="mb-0">
+                    <i class="fas fa-calendar-week me-2"></i>
+                    Todas las reservas
+                </h5>
+            </div>
+        </div>
+        <div class="card-body">
+            <!-- Paginación superior para todas las reservas -->
+            {% if is_paginated %}
+            <nav aria-label="Navegación de todas las reservas" class="mb-4">
+                <ul class="pagination justify-content-center">
+                    {% if page_obj.has_previous %}
+                        <li class="page-item">
+                            <a class="page-link" href="?page=1" aria-label="Primera">
+                                <span aria-hidden="true">&laquo;&laquo;</span>
+                            </a>
+                        </li>
+                        <li class="page-item">
+                            <a class="page-link" href="?page={{ page_obj.previous_page_number }}" aria-label="Anterior">
+                                <span aria-hidden="true">&laquo;</span>
+                            </a>
+                        </li>
+                    {% endif %}
+                    
+                    {% for num in page_obj.paginator.page_range %}
+                        {% if page_obj.number == num %}
+                            <li class="page-item active"><span class="page-link">{{ num }}</span></li>
+                        {% elif num > page_obj.number|add:'-3' and num < page_obj.number|add:'3' %}
+                            <li class="page-item"><a class="page-link" href="?page={{ num }}">{{ num }}</a></li>
+                        {% endif %}
+                    {% endfor %}
+                    
+                    {% if page_obj.has_next %}
+                        <li class="page-item">
+                            <a class="page-link" href="?page={{ page_obj.next_page_number }}" aria-label="Siguiente">
+                                <span aria-hidden="true">&raquo;</span>
+                            </a>
+                        </li>
+                        <li class="page-item">
+                            <a class="page-link" href="?page={{ page_obj.paginator.num_pages }}" aria-label="Última">
+                                <span aria-hidden="true">&raquo;&raquo;</span>
+                            </a>
+                        </li>
+                    {% endif %}
+                </ul>
+                <p class="text-center text-muted small mb-0">
+                    Página {{ page_obj.number }} de {{ page_obj.paginator.num_pages }} - Mostrando {{ page_obj.start_index }}-{{ page_obj.end_index }} de {{ page_obj.paginator.count }} reservas
+                </p>
+            </nav>
+            {% endif %}
+            
+            <!-- Todas las reservas -->
+            {% if reservas %}
+            <div class="row">
+                {% for reserva in reservas %}
+                <div class="col-md-6 col-lg-4 mb-4">
+                    <div class="card reserva-card h-100">
+                        <div class="card-header bg-light d-flex justify-content-between align-items-center">
+                            <small class="text-muted">
+                                Creada el {{ reserva.fecha_creacion|date:"d M Y" }}
+                            </small>
+                            <!-- badge para mostrar si es evento o bar -->
+                            {% if reserva.tipo_objeto == 'bar' %}
+                                <span class="badge text-bg-primary">Bar</span>
+                            {% elif reserva.tipo_objeto == 'evento' %}
+                                <span class="badge text-bg-success">Evento</span>
+                            {% elif reserva.evento %}
+                                <span class="badge text-bg-success">Evento</span>
+                            {% else %}
+                                <span class="badge text-bg-warning">Tipo desconocido</span>
+                            {% endif %}
+                        </div>
+                        
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between align-items-start mb-3">
+                                <div>
+                                    <h6 class="mb-0">Reserva #{{ reserva.id }}</h6>
+                                    <small class="text-muted">
+                                        <i class="far fa-calendar-alt me-1"></i>
+                                        {{ reserva.dia_reserva|date:"d M Y" }}
+                                        <i class="far fa-clock ms-2 me-1"></i>
+                                        {{ reserva.dia_reserva|time:"H:i" }}
+                                    </small>
+                                </div>
+                                <span class="badge {% if reserva.estado == 'ACTIVA' %}bg-success{% elif reserva.estado == 'CANCELADA' %}bg-danger{% else %}bg-secondary{% endif %}">
+                                    {{ reserva.get_estado_display }}
+                                </span>
+                            </div>
+                            
+                            <h6 class="mt-3">
+                                <i class="fas fa-store me-2"></i>
+                                {% if reserva.tipo_objeto == 'evento' and reserva.evento %}
+                                    {{ reserva.evento.nombre }}
+                                    <small class="text-muted d-block">{{ reserva.bar.nombre_bar }}</small>
+                                {% else %}
+                                    {{ reserva.bar.nombre_bar }}
+                                {% endif %}
+                            </h6>
+                            
+                            <div class="mt-3">
+                                <div class="mb-2">
+                                    <i class="fas fa-users me-2"></i>
+                                    <strong>{{ reserva.cantidad_sillas }} persona{{ reserva.cantidad_sillas|pluralize }}</strong>
+                                </div>
+                                
+                                <div class="mb-2">
+                                    <i class="fas fa-tag me-2"></i>
+                                    {{ reserva.tipo_reserva.get_nombre_display }}
+                                </div>
+                                
+                                {% if reserva.sugerencias %}
+                                <div class="mb-2">
+                                    <i class="fas fa-comment-alt me-2"></i>
+                                    <em>"{{ reserva.sugerencias|truncatechars:50 }}"</em>
+                                </div>
+                                {% endif %}
+                            </div>
+                            
+                            <div class="d-flex justify-content-between align-items-center mt-3 pt-2 border-top">
+                                <a href="{% url 'reservations:reserva_detail' reserva.id %}" class="btn btn-sm btn-outline-primary">
+                                    <i class="fas fa-eye me-1"></i> Ver
+                                </a>
+                                {% if reserva.estado == 'PENDIENTE_POR_PAGO' %}
+                                <a href="{% url 'reservations:reserva_detail' reserva.id %}" class="btn btn-sm btn-outline-success">
+                                    <i class="fas fa-money-bill-wave me-1"></i> Pagar
+                                </a>
+                                {% endif %}
+                                {% if reserva.estado == 'ACTIVA' %}
+                                <button type="button" 
+                                        class="btn btn-sm btn-outline-danger cancelar-reserva-btn" 
+                                        data-bs-toggle="modal" 
+                                        data-bs-target="#cancelarReservaModal"
+                                        data-reserva-id="{{ reserva.id }}">
+                                    <i class="fas fa-times-circle me-1"></i> Cancelar
+                                </button>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+            
+        {% else %}
+            <div class="row">
+                <div class="col-12">
+                    <div class="sin-reservas">
+                        <i class="far fa-calendar-check"></i>
+                        <h3>No tienes reservas</h3>
+                        <p class="text-muted">Aún no has realizado ninguna reserva. ¡Explora nuestros bares y haz tu primera reserva!</p>
+                        <a href="{% url 'core:reservador_home' %}"class="btn btn-primary">
+                            <i class="fas fa-search-location me-2"></i>Explorar Bares
+                        </a>
+                    </div>
+                </div>
+            </div>
+        {% endif %}    
+    </div>
+    
+</div>
+{% endblock %}

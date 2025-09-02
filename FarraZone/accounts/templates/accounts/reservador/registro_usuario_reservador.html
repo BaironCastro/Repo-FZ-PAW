@@ -1,0 +1,116 @@
+{% extends 'base-reservador.html' %}
+
+{% load crispy_forms_tags %}
+
+{% load static %}
+
+{% block title %}Registro Usuario Reservador{% endblock %}
+
+{% block content %}
+<link rel="stylesheet" href="{% static 'accounts/css/Reservador_css/registro_usuario_reservador.css' %}">
+
+<section class="registro-wrapper">
+    <div class="registro-container">
+        <!-- Encabezado -->
+        <div class="registro-header">
+            <h2>Registro</h2>
+        </div>
+
+        <!-- Formulario de registro -->
+        <form method="post" class="registro-form">
+            {% csrf_token %}
+        
+            <div class="mb-3">
+                <input type="text" name="nombre" 
+                       class="form-control" 
+                       placeholder="Ingresa tu nombre"
+                       required>
+            </div>
+            
+            <div class="mb-3">
+                <input type="text" name="apellido" 
+                       class="form-control" 
+                       placeholder="Ingresa tu apellido"
+                       required>
+            </div>
+            
+            <div class="mb-3">
+                <input type="tel" name="telefono" 
+                       class="form-control" 
+                       placeholder="Número de teléfono"
+                       required>
+            </div>
+            
+            <div class="mb-3">
+                <input type="text" name="username" 
+                       class="form-control" 
+                       placeholder="Nombre de usuario"
+                       required>
+            </div>
+            
+            <div class="mb-3">
+                <input type="email" name="email" 
+                       class="form-control" 
+                       placeholder="Correo electrónico"
+                       required>
+            </div>
+            
+            <div class="mb-3">
+                <div class="input-group">
+                    <input type="password" name="password1" 
+                           class="form-control" 
+                           placeholder="Contraseña"
+                           required>
+                    <span class="input-group-text">
+                        <i class="fas fa-exclamation-circle text-warning" 
+                           data-bs-toggle="tooltip" 
+                           data-bs-placement="top" 
+                           data-bs-html="true"
+                           title="Requisitos de contraseña:
+                                  • No puede asemejarse a su información personal
+                                  • Debe contener por lo menos 8 caracteres
+                                  • No puede ser una clave común
+                                  • No puede ser completamente numérica"
+                           style="cursor: help;">
+                        </i>
+                    </span>
+                </div>
+            </div>
+            
+            <div class="mb-3">
+                <input type="password" name="password2" 
+                       class="form-control" 
+                       placeholder="Confirmar contraseña"
+                       required>
+            </div>
+
+            <div class="registro-botones">
+                <button type="submit" class="btn btn-register">Registrarse</button>
+            </div>
+        </form>
+
+        <!-- Pie de página -->
+        <div class="registro-footer">
+            <p>
+                ¿Ya tienes cuenta? 
+                <a href="{% url 'accounts:login_reservador' %}">
+                    Iniciar sesión como reservador
+                </a>
+            </p>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+
+{% block extra_js %}
+<script>
+    // Inicializar tooltips de Bootstrap
+    document.addEventListener('DOMContentLoaded', function() {
+        var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'));
+        var tooltipList = tooltipTriggerList.map(function (tooltipTriggerEl) {
+            return new bootstrap.Tooltip(tooltipTriggerEl);
+        });
+    });
+</script>
+{% endblock %}

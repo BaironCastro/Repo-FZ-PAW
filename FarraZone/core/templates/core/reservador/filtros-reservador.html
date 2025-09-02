@@ -1,0 +1,417 @@
+{% extends 'base-reservador.html' %}
+
+{% load static %}
+
+{% block title %}Resultados de Búsqueda - Reservador{% endblock %}
+
+{% block content %}
+<link rel="stylesheet" href="{% static 'core/css/reservador/filtros-reservador.css' %}">
+<div class="container mt-4">
+    <div class="row mb-4">
+        <div class="col-12">
+            <h2>Resultados de Búsqueda</h2>
+            
+            <!-- Mostrar filtros aplicados -->
+            {% if filtros.busqueda or filtros.localidad or filtros.musica or filtros.tipo %}
+            <div class="alert alert-info">
+                <h5>Filtros aplicados:</h5>
+                <ul class="mb-0">
+                    {% if filtros.busqueda %}<li><strong>Búsqueda:</strong> {{ filtros.busqueda }}</li>{% endif %}
+                    {% if filtros.localidad %}<li><strong>Localidad:</strong> {{ filtros.localidad }}</li>{% endif %}
+                    {% if filtros.musica %}<li><strong>Tipo de música:</strong> {{ filtros.musica }}</li>{% endif %}
+                    {% if filtros.tipo == 'bar' %}<li><strong>Tipo:</strong> Bares</li>{% endif %}
+                    {% if filtros.tipo == 'evento' %}<li><strong>Tipo:</strong> Eventos</li>{% endif %}
+                </ul>
+                <a href="{% url 'core:reservador_home' %}" class="btn btn-sm btn-outline-secondary mt-2">
+                    <i class="fas fa-times me-1"></i> Limpiar filtros
+                </a>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+
+    <div class="sticky-top">
+        <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+          <div class="container-fluid">
+            <!-- Menú Izquierda -->
+            <div class="d-flex align-items-center">
+              <button class="navbar-toggler me-3" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+              </button>
+              <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav">
+                  <li class="nav-item">
+                    <a href="{% url 'core:reservador_home' %}" class="btn btn-primary mt-3">
+                        <i class="fas fa-home me-2"></i>Inicio
+                    </a>
+                  </li>  
+                </ul>
+              </div>
+            </div>
+      
+            <!-- Centro: Filtros y Búsqueda -->
+            <div class="d-flex flex-grow-1 justify-content-center">
+              <form action="{% url 'core:filtros_reservador' %}" method="get" class="w-75">
+                <div class="d-flex align-items-center justify-content-center navbar-search-container">
+                  <!-- Filtro de localidad -->
+                  <div class="me-3">
+                    <div class="dropdown">
+                      <button class="btn btn-outline-secondary dropdown-toggle" type="button" id="locationDropdown"
+                        data-bs-toggle="dropdown" aria-expanded="false">
+                        <i class="fas fa-map-marker-alt me-2"></i> 
+                        <span id="locationText">Localidad</span>
+                      </button>
+                      <ul class="dropdown-menu" aria-labelledby="locationDropdown">
+                        <li><a class="dropdown-item location-option" href="#" data-value="">Todas</a></li>
+                        {% for localidad in localidades %}
+                        <li><a class="dropdown-item location-option" href="#" data-value="{{ localidad.localidad }}">{{ localidad.localidad }}</a></li>
+                        {% endfor %}
+                      </ul>
+                      <input type="hidden" name="localidad" id="localidadInput" value="">
+                    </div>
+                  </div>
+      
+                  <!-- Filtro de tipo de música -->
+                  <div class="me-3">
+                    <div class="dropdown">
+                      <button class="btn btn-outline-secondary dropdown-toggle" type="button" id="musicDropdown"
+                        data-bs-toggle="dropdown" aria-expanded="false">
+                        <i class="fas fa-music me-2"></i>
+                        <span id="musicText">Tipo de música</span>
+                      </button>
+                      <ul class="dropdown-menu" aria-labelledby="musicDropdown">
+                        <li><a class="dropdown-item music-option" href="#" data-value="">Todas</a></li>
+                        {% for tipo in tipos_musica %}
+                        <li><a class="dropdown-item music-option" href="#" data-value="{{ tipo.tipo }}">{{ tipo.tipo }}</a></li>
+                        {% endfor %}
+                      </ul>
+                      <input type="hidden" name="musica" id="musicaInput" value="">
+                    </div>
+                  </div>
+      
+                  <!-- Barra de Búsqueda -->
+                  <div class="input-group me-2 flex-grow-1">
+                    <input type="text" class="form-control" name="busqueda" placeholder="Buscar bares, eventos..." value="{{ request.GET.busqueda|default:'' }}">
+                    <button class="btn btn-primary" type="submit">
+                      <i class="fas fa-search"></i>
+                    </button>
+                  </div>
+      
+                  <!-- Botón Filtros Avanzados -->
+                  <div class="dropdown">
+                    <button class="btn btn-outline-secondary" type="button" id="filterDropdown" data-bs-toggle="dropdown"
+                      aria-expanded="false" title="Filtros">
+                      <i class="fas fa-sliders-h"></i>
+                    </button>
+                    <div class="dropdown-menu dropdown-menu-end p-3 filter-dropdown">
+                      <h6 class="dropdown-header">Filtrar por</h6>
+                      <div class="mb-3">
+                        <label class="form-label">Tipo de lugar</label>
+                        <select class="form-select" name="tipo">
+                          <option value="">Todos</option>
+                          <option value="bar" {% if request.GET.tipo == 'bar' %}selected{% endif %}>Bares</option>
+                          <option value="evento" {% if request.GET.tipo == 'evento' %}selected{% endif %}>Eventos</option>
+                        </select>
+                      </div>
+                      <div class="mb-3" style="min-width: 300px">
+                        <label class="form-label">Precio máximo</label>
+                        <input type="range" class="form-range" min="0" max="4" name="precio" value="{{ request.GET.precio|default:'4' }}">
+                        <div class="d-flex justify-content-between">
+                          <small>$0</small>
+                          <small>$20.000</small>
+                          <small>$50.000</small>
+                          <small>$100.000</small>
+                          <small>$200.000</small>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <button type="submit" class="btn btn-primary">Filtrar</button>
+                </div>
+              </form>
+            </div>
+      
+            <!-- Script para manejar los dropdowns -->
+            <script>
+              // Manejar selección de localidad
+              document.querySelectorAll('.location-option').forEach(option => {
+                option.addEventListener('click', function(e) {
+                  e.preventDefault();
+                  const value = this.getAttribute('data-value');
+                  const text = this.textContent;
+                  document.getElementById('locationText').textContent = text || 'Localidad';
+                  document.getElementById('localidadInput').value = value;
+                });
+              });
+      
+              // Manejar selección de tipo de música
+              document.querySelectorAll('.music-option').forEach(option => {
+                option.addEventListener('click', function(e) {
+                  e.preventDefault();
+                  const value = this.getAttribute('data-value');
+                  const text = this.textContent;
+                  document.getElementById('musicText').textContent = text || 'Tipo de música';
+                  document.getElementById('musicaInput').value = value;
+                });
+              });
+      
+              // Manejar envío del formulario
+              document.querySelector('form').addEventListener('submit', function(e) {
+                // Asegurarse de que los valores seleccionados se envíen correctamente
+                const localidad = document.getElementById('localidadInput').value;
+                const musica = document.getElementById('musicaInput').value;
+                
+                // Si no hay valores seleccionados, mantener los valores por defecto (vacíos)
+                if (localidad === '') {
+                  document.getElementById('localidadInput').disabled = true;
+                }
+                if (musica === '') {
+                  document.getElementById('musicaInput').disabled = true;
+                }
+              });
+            </script>
+          </div>
+        </nav>
+      </div>
+
+    <!-- Sección de Bares -->
+    <section class="mb-5">
+        <div class="container">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h2 class="h4 mb-0">Bares encontrados</h2>
+                <a href="{% url 'core:reservador_home' %}" class="btn btn-link text-decoration-none">Ver todos</a>
+            </div>
+            
+            {% if bares %}
+            <div class="row g-4">
+                {% for bar in bares %}
+                <div class="col-md-4 col-lg-3">
+                    <div class="card border-0 shadow-sm h-100">
+                        <div class="position-relative">
+                            {% if bar.imagen_bar %}
+                                <img src="{{ bar.imagen_bar.url }}" class="card-img-top" alt="{{ bar.nombre_bar }}" style="height: 180px; object-fit: cover;">
+                            {% else %}
+                                <div class="bg-light d-flex align-items-center justify-content-center" style="height: 180px;">
+                                    <i class="fas fa-store fa-3x text-muted"></i>
+                                </div>
+                            {% endif %}
+                           
+                            <span class="position-absolute top-0 start-0 m-2">
+                                <span class="badge {% if bar.usuario.is_active %}bg-success{% else %}bg-secondary{% endif %}">
+                                    {% if bar.usuario.is_active %}
+                                        Activo
+                                    {% else %}
+                                        Cerrado
+                                    {% endif %}
+                                </span>
+                            </span>
+                        </div>
+                        <div class="card-body">
+                            <h5 class="card-title mb-1">{{ bar.nombre_bar }}</h5>
+                            <p class="card-text text-muted small mb-2">
+                                <i class="fas fa-music me-1"></i> {{ bar.tipo_musica.tipo|default:"Variado" }}
+                            </p>
+                            <p class="card-text text-muted small">
+                                <i class="fas fa-map-marker-alt me-1"></i> 
+                                {% if bar.ubicacion %}
+                                    {{ bar.ubicacion.localidad.localidad }}
+                                {% else %}
+                                    Ubicación no disponible
+                                {% endif %}
+                            </p>
+                            <div class="d-grid gap-2">
+                                <a href="{% url 'bars:detalle_bar' bar.id %}" class="btn btn-primary btn-sm">
+                                    Ver detalles
+                                </a>
+                                <a href="{% url 'reservations:crear_reserva_bar' bar_id=bar.id %}" class="btn btn-outline-primary btn-sm">
+                                    Reservar ahora
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+            
+            <!-- Paginación -->
+            {% if bares.has_other_pages %}
+            <nav aria-label="Paginación de bares" class="mt-4">
+                <ul class="pagination justify-content-center">
+                    {% if bares.has_previous %}
+                        <li class="page-item">
+                            <a class="page-link" href="?page={{ bares.previous_page_number }}{% for key, value in request.GET.items %}{% if key != 'page' %}&{{ key }}={{ value }}{% endif %}{% endfor %}" aria-label="Anterior">
+                                <span aria-hidden="true">&laquo;</span>
+                            </a>
+                        </li>
+                    {% else %}
+                        <li class="page-item disabled">
+                            <span class="page-link">&laquo;</span>
+                        </li>
+                    {% endif %}
+                    
+                    {% for i in bares.paginator.page_range %}
+                        {% if bares.number == i %}
+                            <li class="page-item active">
+                                <span class="page-link">{{ i }} <span class="visually-hidden">(actual)</span></span>
+                            </li>
+                        {% else %}
+                            <li class="page-item">
+                                <a class="page-link" href="?page={{ i }}{% for key, value in request.GET.items %}{% if key != 'page' %}&{{ key }}={{ value }}{% endif %}{% endfor %}">{{ i }}</a>
+                            </li>
+                        {% endif %}
+                    {% endfor %}
+                    
+                    {% if bares.has_next %}
+                        <li class="page-item">
+                            <a class="page-link" href="?page={{ bares.next_page_number }}{% for key, value in request.GET.items %}{% if key != 'page' %}&{{ key }}={{ value }}{% endif %}{% endfor %}" aria-label="Siguiente">
+                                <span aria-hidden="true">&raquo;</span>
+                            </a>
+                        </li>
+                    {% else %}
+                        <li class="page-item disabled">
+                            <span class="page-link">&raquo;</span>
+                        </li>
+                    {% endif %}
+                </ul>
+            </nav>
+            {% endif %}
+            
+            {% else %}
+                <div class="col-12 text-center py-4">
+                    <div class="alert alert-info mb-0">
+                        <i class="fas fa-info-circle me-2"></i>
+                        No se encontraron bares que coincidan con tu búsqueda.
+                    </div>
+                </div>
+            {% endif %}
+        </div>
+    </section>
+
+    <!-- Sección de Eventos -->
+    <section class="mb-5">
+        <div class="container">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h2 class="h4 mb-0">Eventos</h2>
+                <a href="#" class="btn btn-link text-decoration-none">Ver todos</a>
+            </div>
+            
+            {% if eventos %}
+            <div class="row g-4">
+                {% for evento in eventos %}
+                <div class="col-md-4 col-lg-3">
+                    <div class="card border-0 shadow-sm h-100">
+                        <div class="position-relative">
+                            {% if evento.imagen_evento %}
+                                <img src="{{ evento.imagen_evento.url }}" class="card-img-top" alt="{{ evento.nombre }}" style="height: 180px; object-fit: cover;">
+                            {% else %}
+                                <div class="bg-light d-flex align-items-center justify-content-center" style="height: 180px;">
+                                    <i class="fas fa-calendar-alt fa-3x text-muted"></i>
+                                </div>
+                            {% endif %}
+                            <span class="position-absolute top-0 end-0 m-2">
+                                <button class="btn btn-sm btn-light rounded-circle">
+                                    <i class="far fa-heart"></i>
+                                </button>
+                            </span>
+                            <span class="position-absolute top-0 start-0 m-2">
+                                <span class="badge {% if evento.estado|lower == 'activo' %}bg-success{% else %}bg-secondary{% endif %}">
+                                    {{ evento.get_estado_display }}
+                                </span>
+                            </span>
+                        </div>
+                        <div class="card-body">
+                            <h5 class="card-title mb-1">{{ evento.nombre }}</h5>
+                            <p class="card-text text-muted small mb-2">
+                                <i class="far fa-calendar-alt me-1"></i> {{ evento.fecha_inicio|date:"d M Y H:i" }}
+                            </p>
+                            <p class="card-text text-muted small">
+                                <i class="fas fa-map-marker-alt me-1"></i>
+                                {% if evento.bar.ubicacion %}
+                                    {{ evento.bar.ubicacion.localidad.localidad }}
+                                {% else %}
+                                    Ubicación no disponible
+                                {% endif %}
+                            </p>
+                            <div class="d-grid gap-2">
+                                <a href="{% url 'events:evento_detail' pk=evento.id %}" class="btn btn-primary btn-sm">
+                                    Ver detalles
+                                </a>
+                                <a href="{% url 'reservations:crear_reserva_evento' evento_id=evento.id %}" class="btn btn-outline-primary btn-sm">
+                                    Comprar entrada
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+            
+            <!-- Paginación -->
+            {% if eventos.has_other_pages %}
+            <nav aria-label="Paginación de eventos" class="mt-4">
+                <ul class="pagination justify-content-center">
+                    {% if eventos.has_previous %}
+                        <li class="page-item">
+                            <a class="page-link" href="?page_events={{ eventos.previous_page_number }}&{% for key, value in request.GET.items %}{% if key != 'page_events' and key != 'page' %}{{ key }}={{ value }}&{% endif %}{% endfor %}" aria-label="Anterior">
+                                <span aria-hidden="true">&laquo;</span>
+                            </a>
+                        </li>
+                    {% else %}
+                        <li class="page-item disabled">
+                            <span class="page-link">&laquo;</span>
+                        </li>
+                    {% endif %}
+                    
+                    {% for i in eventos.paginator.page_range %}
+                        {% if eventos.number == i %}
+                            <li class="page-item active">
+                                <span class="page-link">{{ i }} <span class="visually-hidden">(actual)</span></span>
+                            </li>
+                        {% else %}
+                            <li class="page-item">
+                                <a class="page-link" href="?page_events={{ i }}&{% for key, value in request.GET.items %}{% if key != 'page_events' and key != 'page' %}{{ key }}={{ value }}&{% endif %}{% endfor %}">{{ i }}</a>
+                            </li>
+                        {% endif %}
+                    {% endfor %}
+                    
+                    {% if eventos.has_next %}
+                        <li class="page-item">
+                            <a class="page-link" href="?page_events={{ eventos.next_page_number }}&{% for key, value in request.GET.items %}{% if key != 'page_events' and key != 'page' %}{{ key }}={{ value }}&{% endif %}{% endfor %}" aria-label="Siguiente">
+                                <span aria-hidden="true">&raquo;</span>
+                            </a>
+                        </li>
+                    {% else %}
+                        <li class="page-item disabled">
+                            <span class="page-link">&raquo;</span>
+                        </li>
+                    {% endif %}
+                </ul>
+            </nav>
+            {% endif %}
+            
+            {% else %}
+                <div class="col-12 text-center py-4">
+                    <div class="alert alert-info mb-0">
+                        <i class="fas fa-info-circle me-2"></i>
+                        No se encontraron eventos que coincidan con tu búsqueda.
+                    </div>
+                </div>
+            {% endif %}
+        </div>
+    </section>
+
+    <!-- Mensaje cuando no hay resultados -->
+    {% if not bares.exists and not eventos.exists %}
+    <div class="row">
+        <div class="col-12 text-center py-5">
+            <i class="fas fa-search fa-4x text-muted mb-3"></i>
+            <h3>No se encontraron resultados</h3>
+            <p class="text-muted">Intenta con otros términos de búsqueda o ajusta los filtros.</p>
+            <a href="{% url 'core:reservador_home' %}" class="btn btn-primary mt-3">
+                <i class="fas fa-arrow-left me-2"></i>Volver al inicio
+            </a>
+        </div>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

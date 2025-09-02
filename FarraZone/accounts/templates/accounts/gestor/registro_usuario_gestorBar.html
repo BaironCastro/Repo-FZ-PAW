@@ -1,0 +1,89 @@
+{% extends 'base-gestorBar.html' %}
+
+{% load crispy_forms_tags %}
+
+{% block title %}Registro Usuario Gestor de Bar{% endblock %}
+
+{% load static %}
+
+
+{% block content %}
+<link rel="stylesheet" href="{% static 'accounts/css/Gestor_Bar_css/registro_usuario_gestorBar.css' %}">
+<div class="container mt-1">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="text-center">Registro</h2>
+                    <h3 class="text-center">Gestor Bar</h3>
+                </div>
+                <div class="card-body">
+                    <form method="post">
+                        {% csrf_token %}
+                        
+                        <!-- Datos personales -->
+                        <div class="mb-3">
+                            <input type="text" name="{{ form.nombre.name }}" 
+                                   class="form-control" 
+                                   placeholder="Ingresa tu nombre"
+                                   value="{{ form.nombre.value|default:'' }}"
+                                   required>
+                        </div>
+                        <div class="mb-3">
+                            <input type="text" name="{{ form.apellido.name }}" 
+                                   class="form-control" 
+                                   placeholder="Ingresa tu apellido"
+                                   value="{{ form.apellido.value|default:'' }}"
+                                   required>
+                        </div>
+                        <div class="mb-3">
+                            <input type="tel" name="{{ form.telefono.name }}" 
+                                   class="form-control" 
+                                   placeholder="Número de teléfono"
+                                   value="{{ form.telefono.value|default:'' }}"
+                                   required>
+                        </div>
+
+                        <!-- Datos de usuario -->
+                        <div class="mb-3">
+                            <input type="text" name="{{ form.username.name }}" 
+                                   class="form-control" 
+                                   placeholder="Nombre de usuario"
+                                   value="{{ form.username.value|default:'' }}"
+                                   required>
+                        </div>
+                        <div class="mb-3">
+                            <input type="email" name="{{ form.email.name }}" 
+                                   class="form-control" 
+                                   placeholder="Correo electrónico"
+                                   value="{{ form.email.value|default:'' }}"
+                                   required>
+                        </div>
+
+                        <!-- Contraseñas -->
+                        <div class="mb-3">
+                            <input type="password" name="{{ form.password1.name }}" 
+                                   class="form-control" 
+                                   placeholder="Contraseña"
+                                   required>
+                        </div>
+                        <div class="mb-3">
+                            <input type="password" name="{{ form.password2.name }}" 
+                                   class="form-control" 
+                                   placeholder="Confirmar contraseña"
+                                   required>
+                        </div>
+
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-primary">Registrarse</button>
+                        </div>
+                    </form>
+                    <div class="text-center mt-3">
+                        <p>¿Ya tienes cuenta? <a href="{% url 'accounts:login_gestorbar' %}">Iniciar sesión como gestor de bar</a></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

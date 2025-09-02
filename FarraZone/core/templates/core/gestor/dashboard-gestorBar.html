@@ -1,0 +1,517 @@
+{% extends 'base-dashboard-gestorBar.html' %}
+{% load humanize static %}
+
+{% block extra_css %}
+<style>
+    /* Estilos para el menú de filtros */
+    .filter-menu-container {
+        position: relative;
+        display: inline-block;
+    }
+    
+    .filter-dropdown {
+        display: none;
+        position: absolute;
+        right: 0;
+        top: 100%;
+        margin-top: 5px;
+        min-width: 200px;
+        background: white;
+        border: 1px solid #ddd;
+        border-radius: 4px;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        z-index: 1000; /* Reducido de 1100 a 1000 */
+        padding: 5px 0;
+        list-style: none;
+        margin: 0;
+        opacity: 0;
+        visibility: hidden;
+        transition: opacity 0.2s ease, visibility 0.2s ease;
+        /* Asegurar que no afecte a los eventos del datepicker */
+        pointer-events: auto;
+    }
+    
+    .filter-dropdown.show {
+        display: block !important;
+        opacity: 1 !important;
+        visibility: visible !important;
+    }
+    
+    .filter-option {
+        padding: 8px 15px;
+        cursor: pointer;
+        transition: background-color 0.2s;
+    }
+    
+    .filter-option:hover {
+        background-color: #f1f1f1;
+    }
+    
+    .filter-divider {
+        height: 1px;
+        background-color: #eee;
+        margin: 5px 0;
+    }
+    
+    /* Estilos para el menú desplegable */
+    .dropdown-menu {
+        display: none;
+        position: absolute;
+        z-index: 999; /* Reducido de 1000 a 999 */
+        min-width: 12rem;
+        padding: 0.5rem 0;
+        margin: 0.125rem 0 0;
+        font-size: 0.875rem;
+        color: #212529;
+        text-align: left;
+        list-style: none;
+        background-color: #fff;
+        background-clip: padding-box;
+        border: 1px solid rgba(0, 0, 0, 0.15);
+        border-radius: 0.375rem;
+        box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15);
+        /* Asegurar que no afecte a los eventos del datepicker */
+        pointer-events: auto;
+    }
+    
+    .dropdown-menu.show {
+        display: block;
+    }
+    
+    .dropdown-item {
+        display: block;
+        width: 100%;
+        padding: 0.25rem 1.5rem;
+        clear: both;
+        font-weight: 400;
+        color: #212529;
+        text-align: inherit;
+        white-space: nowrap;
+        background-color: transparent;
+        border: 0;
+    }
+    
+    .dropdown-item:focus, 
+    .dropdown-item:hover {
+        color: #1e2125;
+        background-color: #e9ecef;
+    }
+    
+    .dropdown-divider {
+        height: 0;
+        margin: 0.5rem 0;
+        overflow: hidden;
+        border-top: 1px solid rgba(0, 0, 0, 0.15);
+    }
+</style>
+
+<!-- Date Range Picker CSS -->
+<link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/daterangepicker/daterangepicker.css" />
+<!-- FullCalendar CSS -->
+<link href='https://cdn.jsdelivr.net/npm/fullcalendar@5.11.3/main.min.css' rel='stylesheet' />
+{% endblock %}
+
+{% block content %}
+<!-- Contenido Principal -->
+<div class="container-fluid py-3">
+    <!-- Encabezado -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="d-flex justify-content-between align-items-center">
+                <div>
+                    <h2 class="mb-1">Panel de Control</h2>
+                    <p class="text-muted mb-0">Bienvenido, {{ request.user.get_full_name|default:'Gestor' }}</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tarjetas de Resumen -->
+    <div class="row g-4 mb-4">
+        <!-- Tarjeta de Reservas -->
+        <div class="col-xl-3 col-md-6">
+            <div class="card h-100 border-0 shadow-sm">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <div class="mb-3">
+                                <span class="text-muted small">Reservas Hoy</span>
+                                <h3 class="mt-1 mb-0">{{ reservas_hoy|default:'0' }}</h3>
+                                <small class="text-muted">{{ hoy }}</small>
+                            </div>
+                            <div class="pt-2 border-top">
+                                <span class="text-muted small">Reservas Esta Semana</span>
+                                <h3 class="mt-1 mb-0">{{ reservas_semana|default:'0' }}</h3>
+                                <small class="text-muted">Del {{ inicio_semana }} al {{ fin_semana }}</small>
+                            </div>
+                        </div>
+                        <div class="bg-primary bg-opacity-10 p-3 rounded">
+                            <i class="bi bi-calendar-check text-primary" style="font-size: 1.75rem;"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-footer bg-transparent border-top-0 pt-0">
+                    <a href="{% url 'reservations:gestion_reservas' %}" class="text-primary small">
+                        Ver todas <i class="bi bi-arrow-right ms-1"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tarjeta de Eventos -->
+        <div class="col-xl-3 col-md-6">
+            <div class="card h-100 border-0 shadow-sm">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <span class="text-muted small">Eventos Activos</span>
+                            <h3 class="mt-1 mb-0">{{ eventos_activos|default:'0' }}</h3>
+                            <div class="mt-2">
+                                <span class="badge bg-success bg-opacity-10 text-success">
+                                    <i class="bi bi-arrow-up"></i> 5%
+                                </span>
+                                <span class="text-muted small ms-1">vs mes pasado</span>
+                            </div>
+                        </div>
+                        <div class="bg-success bg-opacity-10 p-3 rounded">
+                            <i class="bi bi-calendar-event text-success" style="font-size: 1.75rem;"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-footer bg-transparent border-top-0 pt-0">
+                    <a href="{% url 'events:evento_list' %}" class="text-primary small">
+                        Ver eventos <i class="bi bi-arrow-right ms-1"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tarjeta de Bebidas -->
+        <div class="col-xl-3 col-md-6">
+            <div class="card h-100 border-0 shadow-sm">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <span class="text-muted small">Bebidas en Stock</span>
+                            <h3 class="mt-1 mb-0">{{ bebidas_stock|default:'0' }}</h3>
+                            <div class="mt-2">
+                                <span class="badge bg-danger bg-opacity-10 text-danger">
+                                    <i class="bi bi-exclamation-triangle"></i> {{ bebidas_bajo_stock|default:'0' }} bajo
+                                    stock
+                                </span>
+                            </div>
+                        </div>
+                        <div class="bg-info bg-opacity-10 p-3 rounded">
+                            <i class="bi bi-cup-straw text-info" style="font-size: 1.75rem;"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-footer bg-transparent border-top-0 pt-0">
+                    <a href="{% url 'drinks:gestion_bebidas' %}" class="text-primary small">
+                        Gestionar <i class="bi bi-arrow-right ms-1"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tarjeta de Pagos -->
+        <div class="col-xl-3 col-md-6">
+            <div class="card h-100 border-0 shadow-sm">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <span class="text-muted small">Ingresos Hoy</span>
+                            <h3 class="mt-1 mb-0">${{ ingresos_hoy|default:'0'|intcomma }}</h3>
+                            <div class="mt-2">
+                                <span class="badge bg-success bg-opacity-10 text-success">
+                                    <i class="bi bi-arrow-up"></i> 23%
+                                </span>
+                                <span class="text-muted small ms-1">vs ayer</span>
+                            </div>
+                        </div>
+                        <div class="bg-warning bg-opacity-10 p-3 rounded">
+                            <i class="bi bi-cash-coin text-warning" style="font-size: 1.75rem;"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-footer bg-transparent border-top-0 pt-0">
+                    <a href="{% url 'payments:reporte_pagos' %}" class="text-primary small">
+                        Ver reporte <i class="bi bi-arrow-right ms-1"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Fin de Tarjetas de Resumen -->
+
+    <!-- Sección de Gráficos -->
+    <div class="row g-4 mb-4">
+        <!-- Gráfico de Reservas -->
+        <div class="col-lg-8">
+            <div class="card h-100 border-0 shadow-sm">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <h5 class="card-title mb-0">Reservas por Día</h5>
+
+                        <!-- Filtros por fecha -->
+                        <div class="btn-group">
+                            <button class="btn btn-sm btn-outline-secondary" type="button" id="reservationsDateRange">
+                                <i class="bi bi-calendar3 me-1"></i>
+                                <span>Últimos 7 Días</span>
+                            </button>
+                        </div>
+
+                        <!-- Filtros por tipo de reserva -->
+                        <div class="filter-menu-container">
+                            <button class="btn btn-sm btn-outline-secondary d-flex align-items-center" type="button" id="filterButton" aria-expanded="false" aria-haspopup="true" aria-controls="filterMenu">
+                                <i class="bi bi-funnel me-1"></i>
+                                <span id="filterText">Todas</span>
+                            </button>
+                            <ul id="filterMenu" class="filter-dropdown" role="menu" aria-labelledby="filterMenu">
+                                <li class="filter-option" data-filter="all" role="menuitem" tabindex="0">Todas</li>
+                                <li class="filter-divider" role="separator"></li>
+                                <li class="filter-option" data-filter="RESERVA EN GRUPO" role="menuitem" tabindex="0">Reservas en Grupo</li>
+                                <li class="filter-option" data-filter="EVENTO RESERVA" role="menuitem" tabindex="0">Eventos</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Contenedor del gráfico con overlay de carga -->
+                    <div class="position-relative" style="height: 300px;">
+                        <!-- Overlay de carga -->
+                        <div id="reservationsLoading"
+                            class="position-absolute w-100 h-100 d-flex align-items-center justify-content-center bg-white bg-opacity-75 d-none"
+                            style="z-index: 10;">
+                            <div class="text-center">
+                                <div class="spinner-border text-primary" role="status">
+                                    <span class="visually-hidden">Cargando...</span>
+                                </div>
+                                <p class="mt-2 mb-0">Cargando datos de reservas...</p>
+                            </div>
+                        </div>
+
+                        <!-- Gráfico de reservas -->
+                        <div class="chart-container h-100">
+                            <canvas id="reservationsChart"></canvas>
+                        </div>
+                    </div>
+                    <div class="mt-3 d-flex justify-content-around">
+                        <div class="text-center">
+                            <h6 class="mb-1 text-muted">Total Reservas</h6>
+                            <h4 class="mb-0" id="totalReservations">0</h4>
+                        </div>
+                        <div class="text-center">
+                            <h6 class="mb-1 text-muted">Promedio por Reserva</h6>
+                            <h4 class="mb-0" id="averagePerReservation">$0</h4>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Resumen de Estado -->
+        <div class="col-lg-4">
+            <div class="card h-100 border-0 shadow-sm">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <h5 class="card-title mb-0">Estado de Reservas</h5>
+                    </div>
+
+                    <div class="mb-4">
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <div class="d-flex align-items-center">
+                                <span class="badge bg-success me-2">•</span>
+                                <span>Activas</span>
+                            </div>
+                            <span class="text-muted" id="activeCount">0</span>
+                        </div>
+                        <div class="progress" style="height: 6px;">
+                            <div class="progress-bar bg-success" role="progressbar" style="width: 0%;"
+                                id="activeProgress"></div>
+                        </div>
+                    </div>
+
+                    <div class="mb-4">
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <div class="d-flex align-items-center">
+                                <span class="badge bg-warning me-2">•</span>
+                                <span>Pendientes de Pago</span>
+                            </div>
+                            <span class="text-muted" id="pendingCount">0</span>
+                        </div>
+                        <div class="progress" style="height: 6px;">
+                            <div class="progress-bar bg-warning" role="progressbar" style="width: 0%;"
+                                id="pendingProgress"></div>
+                        </div>
+                    </div>
+
+                    <div class="mb-4">
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <div class="d-flex align-items-center">
+                                <span class="badge bg-info me-2">•</span>
+                                <span>Por Pagar</span>
+                            </div>
+                            <span class="text-muted" id="toPayCount">0</span>
+                        </div>
+                        <div class="progress" style="height: 6px;">
+                            <div class="progress-bar bg-info" role="progressbar" style="width: 0%;" id="toPayProgress">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <div class="d-flex align-items-center">
+                                <span class="badge bg-danger me-2">•</span>
+                                <span>Canceladas/Rechazadas</span>
+                            </div>
+                            <span class="text-muted" id="cancelledCount">0</span>
+                        </div>
+                        <div class="progress" style="height: 6px;">
+                            <div class="progress-bar bg-danger" role="progressbar" style="width: 0%;"
+                                id="cancelledProgress"></div>
+                        </div>
+                    </div>
+
+                    <div class="mt-4 pt-3 border-top">
+                        <div class="d-flex justify-content-between mb-2">
+                            <span class="text-muted">Asistencia</span>
+                            <span class="fw-medium" id="attendanceRate">0%</span>
+                        </div>
+                        <div class="progress" style="height: 8px;">
+                            <div class="progress-bar bg-primary" role="progressbar" style="width: 0%;"
+                                id="attendanceProgress"></div>
+                        </div>
+                        <div class="d-flex justify-content-between mt-1">
+                            <small class="text-muted">Asistieron: <span id="attendedCount">0</span></small>
+                            <small class="text-muted">No asistieron: <span id="notAttendedCount">0</span></small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- Sección de Estadísticas de Eventos -->
+    <div class="dashboard-events">
+    <div class="row g-4 mb-4">
+        <div class="col-12">
+            <div class="card border-0 shadow-sm">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <h5 class="card-title mb-0">Estadísticas de Eventos</h5>
+                        <div class="dropdown">
+                            <button class="btn btn-sm btn-outline-secondary dropdown-toggle" type="button"
+                                data-bs-toggle="dropdown" id="eventsDropdownButton">
+                                Últimos 30 días
+                            </button>
+                            <ul class="dropdown-menu dropdown-menu-end" id="eventsFilter">
+                                <li><a class="dropdown-item active" href="#" data-days="7">Últimos 7 días</a></li>
+                                <li><a class="dropdown-item" href="#" data-days="30">Últimos 30 días</a></li>
+                                <li><a class="dropdown-item" href="#" data-days="90">Últimos 90 días</a></li>
+                                <li><a class="dropdown-item" href="#" data-days="all">Todos los tiempos</a></li>
+                            </ul>
+                        </div> 
+                    </div>
+                    <div class="row g-4">
+                        <!-- Gráfico principal -->
+                        <div class="col-lg-8">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <div class="chart-container" style="height: 300px;">
+                                        <canvas id="eventsChart"></canvas>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Estadísticas rápidas -->
+                        <div class="col-lg-4">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <div class="mb-4">
+                                        <h6 class="text-muted mb-2">Eventos Totales</h6>
+                                        <h3 class="mb-0" data-metric="total-eventos">0</h3>
+                                        <small class="text-muted">
+                                            <span class="eventos-trend">Cargando...</span>
+                                        </small>
+                                    </div>
+                                    <div class="mb-4">
+                                        <h6 class="text-muted mb-2">Distribución por Categoría</h6>
+                                        <div id="categoryStats">
+                                            <div class="text-center py-3">
+                                                <div class="spinner-border spinner-border-sm text-muted" role="status">
+                                                    <span class="visually-hidden">Cargando...</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="mt-auto">
+                                        <div class="alert alert-light border" style="font-size: 0.85rem;">
+                                            <i class="bi bi-info-circle me-2"></i>
+                                            Los datos se actualizan según el período seleccionado.
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Eventos Activos -->
+                        <div class="col-lg-6">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <h6 class="text-muted mb-3">Eventos Activos</h6>
+                                    <div id="activeEventsList">
+                                        <div class="text-center py-3">
+                                            <div class="spinner-border spinner-border-sm text-muted" role="status">
+                                                <span class="visually-hidden">Cargando eventos activos...</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Resumen por Categoría -->
+                        <div class="col-lg-6">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <h6 class="text-muted mb-3">Resumen por Categoría</h6>
+                                    <div id="eventsByCategory">
+                                        <div class="text-center py-3">
+                                            <div class="spinner-border spinner-border-sm text-muted" role="status">
+                                                <span class="visually-hidden">Cargando categorías...</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+
+
+</div>
+
+
+
+
+{% endblock %}
+
+{% block extra_js %}
+<!-- Cargar dependencias -->
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.29.1/moment.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.29.1/locale/es.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/daterangepicker/daterangepicker.min.js"></script>
+
+<!-- Cargar el resto de los módulos -->
+<script src="{% static 'core/js/dashboard-modules.js' %}"></script>
+{% endblock %}

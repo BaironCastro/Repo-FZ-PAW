@@ -1,0 +1,615 @@
+/* ===========================
+   VARIABLES GLOBALES
+=========================== */
+:root {
+  /* Colores principales */
+  --primary-color: #ff007f;
+  --secondary-color: #6a0dad;
+  --accent-color: #ffd700;
+  --dark-color: #1a1a1a;
+  --darker-color: #0f0f0f;
+  --light-color: #ffffff;
+  --muted-color: #888888;
+  
+  /* Gradientes */
+  --gradient-primary: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+  --gradient-dark: linear-gradient(135deg, #1a1a1a, #2d2d2d);
+  --gradient-card: linear-gradient(145deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.05));
+  
+  /* Sombras */
+  --shadow-card: 0 8px 32px rgba(0, 0, 0, 0.3);
+  --shadow-hover: 0 12px 40px rgba(255, 0, 127, 0.2);
+  --shadow-glow: 0 0 20px rgba(255, 0, 127, 0.3);
+  
+  /* Transiciones */
+  --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ===========================
+   ESTILOS BASE
+=========================== */
+body {
+  background: var(--dark-color);
+  color: var(--light-color);
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  font-size: 1.1rem;
+  line-height: 1.6;
+}
+
+/* Scrollbar personalizado */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--darker-color);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--gradient-primary);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(135deg, #ff1a8c, #7d1aff);
+}
+
+/* ===========================
+   NAVBAR Y NAVEGACIÓN
+=========================== */
+.navbar {
+  border-bottom: 2px solid var(--primary-color);
+}
+
+.navbar-search-container {
+  width: 90%;
+  max-width: 900px;
+}
+
+.navbar-search-container .form-control {
+  font-size: 1.1rem;
+  padding: 0.8rem 1.2rem;
+  border-radius: 25px;
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  color: var(--light-color);
+  min-height: 50px;
+}
+
+.navbar-search-container .form-control:focus {
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 0.2rem rgba(255, 0, 127, 0.25);
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.navbar-search-container .form-control::placeholder {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+/* Botones de navegación */
+.btn-primary {
+    background: var(--gradient-primary);
+    border: none;
+    padding: 1rem 2rem;
+    border-radius: 25px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: var(--transition-bounce);
+    position: relative;
+    overflow: hidden;
+    font-size: 1rem;
+    margin: 0 0.25rem;
+  }
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-glow);
+  color: white;
+}
+
+.btn-outline-secondary {
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  color: var(--light-color);
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  border-radius: 25px;
+  padding: 0.8rem 1.2rem;
+  font-weight: 600;
+  transition: var(--transition-smooth);
+  margin: 0 0.25rem;
+}
+
+.btn-outline-secondary:hover {
+  background: white;
+  border-color: white;
+  color: black;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 15px rgba(255, 255, 255, 0.3);
+}
+
+/* ===========================
+   ALERTAS Y MENSAJES
+=========================== */
+.alert-info {
+  background: var(--gradient-card);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 0, 127, 0.3);
+  color: var(--light-color);
+  padding: 1.5rem;
+  border-radius: 15px;
+  margin: 2rem 0;
+  box-shadow: var(--shadow-card);
+}
+
+.alert-info i {
+  margin-right: 0.75rem;
+  color: var(--primary-color);
+  font-size: 1.2rem;
+}
+
+.alert-info h5 {
+  color: var(--light-color);
+  font-weight: 700;
+}
+
+.alert-info ul li {
+  color: var(--light-color);
+  margin-bottom: 0.5rem;
+}
+
+/* ===========================
+   CARDS DE BARES Y EVENTOS
+=========================== */
+.card {
+  background: var(--gradient-card) !important;
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  border-radius: 20px;
+  box-shadow: var(--shadow-card) !important;
+  transition: var(--transition-smooth);
+  position: relative;
+  overflow: hidden;
+}
+
+.card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: var(--gradient-primary);
+  transform: scaleX(0);
+  transition: var(--transition-smooth);
+  z-index: 2;
+}
+
+.card:hover {
+  transform: translateY(-10px) scale(1.02);
+  box-shadow: var(--shadow-hover) !important;
+  border-color: rgba(255, 0, 127, 0.4) !important;
+}
+
+.card:hover::before {
+  transform: scaleX(1);
+}
+
+.card-body {
+  background: transparent;
+  color: white;
+}
+
+.card-title {
+  color: white !important;
+  font-weight: 700;
+  font-size: 1.2rem;
+}
+
+.card-text {
+  color: white !important;
+}
+
+.card-text i {
+  color: var(--primary-color);
+  margin-right: 0.5rem;
+}
+
+/* Badges */
+.badge {
+  background: var(--gradient-primary) !important;
+  color: white !important;
+  font-weight: 700;
+  padding: 0.5rem 1rem;
+  border-radius: 15px;
+}
+
+.badge.bg-success {
+  background: linear-gradient(135deg, #28a745, #20c997) !important;
+}
+
+.badge.bg-secondary {
+  background: linear-gradient(135deg, #6c757d, #495057) !important;
+}
+
+/* Botones en cards */
+.card .btn-primary {
+  background: var(--gradient-primary);
+  border: none;
+  color: white;
+  font-weight: 600;
+  padding: 0.75rem 1.5rem;
+  border-radius: 12px;
+  transition: var(--transition-smooth);
+}
+
+.card .btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-glow);
+  color: white;
+}
+
+.card .btn-outline-primary {
+  color: var(--primary-color);
+  border: 2px solid var(--primary-color);
+  background: transparent;
+  font-weight: 600;
+  padding: 0.75rem 1.5rem;
+  border-radius: 12px;
+  transition: var(--transition-smooth);
+}
+
+.card .btn-outline-primary:hover {
+  background: var(--gradient-primary);
+  color: white;
+  border-color: var(--primary-color);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-glow);
+}
+
+/* Botón de corazón */
+.card .btn-light {
+  background: rgba(255, 255, 255, 0.9);
+  border: none;
+  color: var(--dark-color);
+  transition: var(--transition-smooth);
+}
+
+.card .btn-light:hover {
+  background: var(--primary-color);
+  color: white;
+  transform: scale(1.1);
+}
+
+/* Fondo oscuro para imágenes sin contenido */
+.card .bg-light {
+  background: var(--gradient-dark) !important;
+  color: var(--light-color) !important;
+  border: 2px dashed rgba(255, 255, 255, 0.2);
+}
+
+.card .bg-light i {
+  color: var(--primary-color) !important;
+}
+
+/* ===========================
+   PAGINACIÓN
+=========================== */
+.pagination {
+  margin: 2rem 0;
+  gap: 0.5rem;
+}
+
+.pagination .page-item {
+  margin: 0;
+}
+
+.pagination .page-link {
+  background: var(--gradient-card);
+  backdrop-filter: blur(10px);
+  border: 2px solid rgba(255, 255, 255, 0.1);
+  color: var(--light-color);
+  padding: 0.75rem 1rem;
+  border-radius: 12px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: var(--transition-smooth);
+  min-width: 45px;
+  text-align: center;
+}
+
+.pagination .page-link:hover {
+  background: var(--gradient-primary);
+  border-color: rgba(255, 0, 127, 0.6);
+  color: white;
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-glow);
+}
+
+.pagination .page-item.active .page-link {
+  background: var(--gradient-primary);
+  border-color: var(--primary-color);
+  color: white;
+  box-shadow: var(--shadow-glow);
+  transform: scale(1.05);
+}
+
+.pagination .page-item.disabled .page-link {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: rgba(255, 255, 255, 0.1);
+  color: var(--muted-color);
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.pagination .page-item.disabled .page-link:hover {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: rgba(255, 255, 255, 0.1);
+  color: var(--muted-color);
+  transform: none;
+  box-shadow: none;
+}
+
+/* ===========================
+   TÍTULOS Y ENCABEZADOS
+=========================== */
+h2, h4 {
+  color: var(--light-color);
+  font-weight: 700;
+}
+
+h2.h4 {
+  position: relative;
+  padding-bottom: 0.5rem;
+}
+
+h2.h4::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 60px;
+  height: 3px;
+  background: var(--gradient-primary);
+  border-radius: 2px;
+}
+
+/* Enlaces "Ver todos" */
+.btn-link {
+  color: var(--primary-color);
+  text-decoration: none;
+  font-weight: 600;
+  transition: var(--transition-smooth);
+}
+
+.btn-link:hover {
+  color: var(--secondary-color);
+  text-decoration: underline;
+}
+
+/* ===========================
+   MENSAJES SIN RESULTADOS
+=========================== */
+.text-center.py-5 {
+  padding: 4rem 0;
+}
+
+.text-center.py-5 i {
+  color: var(--primary-color);
+  margin-bottom: 2rem;
+}
+
+.text-center.py-5 h3 {
+  color: var(--light-color);
+  font-weight: 700;
+  margin-bottom: 1rem;
+}
+
+.text-center.py-5 p {
+  color: var(--muted-color);
+  font-size: 1.1rem;
+}
+
+/* ===========================
+   DROPDOWNS
+=========================== */
+.dropdown-menu {
+  background: white;
+  backdrop-filter: blur(15px);
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  border-radius: 15px;
+  box-shadow: var(--shadow-card);
+  max-height: 300px;
+  overflow-y: auto;
+}
+
+.dropdown-item {
+  color: black;
+  transition: var(--transition-smooth);
+  padding: 0.75rem 1.25rem;
+}
+
+.dropdown-item:hover {
+  background: rgba(0, 0, 0, 0.1);
+  color: black;
+}
+
+.dropdown-toggle {
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  color: var(--light-color);
+  border-radius: 25px;
+  padding: 0.75rem 1.25rem;
+  font-weight: 600;
+  transition: var(--transition-smooth);
+}
+
+.dropdown-toggle:hover {
+  background: rgba(255, 255, 255, 0.3);
+  border-color: rgba(255, 255, 255, 0.5);
+  color: white;
+}
+
+/* ===========================
+   FORMULARIOS
+=========================== */
+.form-control {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  color: var(--light-color);
+  border-radius: 25px;
+  padding: 0.75rem 1.25rem;
+  transition: var(--transition-smooth);
+}
+
+.form-control:focus {
+  background: rgba(255, 255, 255, 0.15);
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 0.2rem rgba(255, 0, 127, 0.25);
+  color: var(--light-color);
+}
+
+.form-control::placeholder {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.form-select {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  color: var(--light-color);
+  border-radius: 25px;
+  padding: 0.75rem 1.25rem;
+  transition: var(--transition-smooth);
+}
+
+.form-select:focus {
+  background: rgba(255, 255, 255, 0.15);
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 0.2rem rgba(255, 0, 127, 0.25);
+  color: var(--light-color);
+}
+
+.form-range {
+  accent-color: var(--primary-color);
+}
+
+/* ===========================
+   RESPONSIVE DESIGN
+=========================== */
+@media (max-width: 992px) {
+  .navbar-search-container {
+    width: 85%;
+    max-width: 800px;
+  }
+
+  .navbar-search-container .form-control {
+    font-size: 1rem;
+    padding: 0.7rem 1rem;
+    min-height: 45px;
+  }
+
+  .card-title {
+    font-size: 1.1rem;
+  }
+}
+
+@media (max-width: 768px) {
+  body {
+    font-size: 1rem;
+  }
+
+  .navbar-search-container {
+    width: 100%;
+    max-width: none;
+  }
+
+  .navbar-search-container .form-control {
+    font-size: 1.1rem;
+    padding: 0.6rem 1rem;
+    min-height: 42px;
+  }
+
+  .btn-primary, .btn-outline-primary, .btn-outline-secondary {
+    padding: 0.6rem 1.2rem;
+    font-size: 0.9rem;
+  }
+
+  .card-title {
+    font-size: 1rem;
+  }
+
+  .card-text {
+    font-size: 0.9rem;
+  }
+
+  .pagination .page-link {
+    padding: 0.6rem 0.8rem;
+    font-size: 1rem;
+  }
+}
+
+@media (max-width: 576px) {
+  .alert-info {
+    padding: 1rem;
+    margin: 1rem 0;
+  }
+
+  .card-body {
+    padding: 1rem;
+  }
+
+  .btn-primary, .btn-outline-primary {
+    width: 100%;
+    margin-bottom: 0.5rem;
+  }
+
+  .pagination .page-link {
+    padding: 0.5rem 0.7rem;
+    font-size: 0.85rem;
+    min-width: 40px;
+  }
+
+  h2.h4 {
+    font-size: 1.1rem;
+  }
+}
+
+/* ===========================
+   UTILIDADES ADICIONALES
+=========================== */
+.text-muted {
+  color: rgba(255, 255, 255, 0.7) !important;
+}
+
+.text-decoration-none {
+  text-decoration: none !important;
+}
+
+.text-decoration-none:hover {
+  text-decoration: underline !important;
+}
+
+/* Footer */
+footer {
+  background: var(--darker-color);
+  border-top: 2px solid var(--primary-color);
+  color: var(--light-color);
+  margin-top: 4rem;
+}
+
+footer a {
+  color: var(--muted-color);
+  transition: var(--transition-smooth);
+}
+
+footer a:hover {
+  color: var(--primary-color);
+}

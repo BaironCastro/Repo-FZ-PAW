@@ -1,0 +1,162 @@
+{% extends 'base-reservador.html' %}
+{% load static %}
+
+{% block title %}Soporte y FAQ - FarraZone{% endblock %}
+
+{% block extra_css %}
+  <link rel="stylesheet" href="{% static 'core/css/reservador/soporte_FaQ-reservador.css' %}">
+{% endblock %}
+
+{% block content %}
+  <section class="faq-section">
+    <h1>Preguntas Frecuentes</h1>
+    
+    <!-- Sección de Tarjetas Destacadas -->
+    <div class="faq-container">
+      <div class="faq-card">
+        <img src="https://images.unsplash.com/photo-1541975902628-b157a9411603?q=80&w=1467&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Reserva en bares">
+        <div class="content">
+          <h3>¿Cómo reservo una silla en un bar?</h3>
+          <p>Selecciona un bar disponible, elige la fecha, número de personas y tu bebida, haz el pago y dale al botón "Reservar"</p>
+        </div>
+      </div>
+      
+      <div class="faq-card">
+        <img src="https://images.unsplash.com/photo-1637657461735-12602e7a03d8?q=80&w=1634&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Bebidas">
+        <div class="content">
+          <h3>¿Puedo elegir una bebida al momento de reservar?</h3>
+          <p>Sí, puedes incluir una bebida durante la reserva.</p>
+        </div>
+      </div>
+
+      <div class="faq-card">
+        <img src="https://images.unsplash.com/photo-1627310670374-5d47b19879a3?q=80&w=1470&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Reservas grupales">
+        <div class="content">
+          <h3>¿Puedo hacer reservas para otras personas?</h3>
+          <p>Sí, pero asegúrate de que todos cumplan con los requisitos del bar (Cantidad de sillas, bebidas o cover).</p>
+        </div>
+      </div>
+
+      <div class="faq-card">
+        <img src="https://images.unsplash.com/photo-1596977652341-2e1fe2ba5dcd?q=80&w=686&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Costos">
+        <div class="content">
+          <h3>¿Cuánto cuesta hacer una reserva?</h3>
+          <p>Depende del bar y las bebidas y cover que tenga el bar que escogiste.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sección: Gestión de Reservas -->
+  <section class="faq-section">
+    <h2>Gestión de Reservas</h2>
+    <div class="faq-grid">
+      <div class="faq-card">
+        <h3>¿Cómo veo mis reservas activas?</h3>
+        <p>Ve al menú principal y entra a la sección "Mis Reservas"</p>
+      </div>
+
+      <div class="faq-card">
+        <h3>¿Puedo cancelar una reserva?</h3>
+        <p>Sí, puedes cancelar hasta 2 horas antes del evento (política de FarraZone).</p>
+      </div>
+
+      <div class="faq-card">
+        <h3>¿Qué pasa si llego tarde o no asisto?</h3>
+        <p>Algunas reservas pueden ser canceladas si no llegas a tiempo.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sección: Cuenta y Registro -->
+  <section class="faq-section">
+    <h2>Cuenta y Registro</h2>
+    <div class="faq-item">
+      <div class="faq-question">¿Cómo creo una cuenta en FarraZone?</div>
+      <div class="faq-answer">Solo necesitas un correo electrónico, contraseña y algunos datos personales. El registro es rápido y gratuito.</div>
+    </div>
+  </section>
+
+  <!-- Sección: Soporte y Seguridad -->
+  <section class="faq-section">
+    <h2>Soporte y Seguridad</h2>
+    <div class="faq-item">
+      <div class="faq-question">¿Qué hago si tengo un problema con un bar o reserva?</div>
+      <div class="faq-answer">Contáctanos a través del correo Farrazonesopotec@gmail.com</div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-question">¿Mis datos personales están protegidos?</div>
+      <div class="faq-answer">Sí, usamos cifrado y protegemos tu información bajo normas de privacidad.</div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-question">¿FarraZone cobra alguna tarifa por usar la app?</div>
+      <div class="faq-answer">No, el uso de la plataforma es gratuito para los clientes. Solo pagas si haces una reserva.</div>
+    </div>
+  </section>
+
+  <!-- Sección: Eventos y Promociones -->
+  <section class="faq-section">
+    <h2>Eventos y Promociones</h2>
+    <div class="faq-item">
+      <div class="faq-question">¿Dónde veo los eventos especiales o promociones?</div>
+      <div class="faq-answer">En la sección de "Eventos", donde los bares publican sus novedades.</div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-question">¿FarraZone tiene programa de puntos o recompensas?</div>
+      <div class="faq-answer">Próximamente lanzaremos un sistema de recompensas para usuarios frecuentes.</div>
+    </div>
+  </section>
+
+  <!-- Script para el funcionamiento de las preguntas frecuentes -->
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      // Agregar evento de clic a las preguntas
+      document.querySelectorAll('.faq-question').forEach(question => {
+        question.addEventListener('click', () => {
+          // Cerrar todas las respuestas
+          document.querySelectorAll('.faq-answer').forEach(answer => {
+            if (answer !== question.nextElementSibling) {
+              answer.style.display = 'none';
+              answer.previousElementSibling.classList.remove('active');
+            }
+          });
+          
+          // Alternar la respuesta actual
+          const answer = question.nextElementSibling;
+          const isActive = question.classList.contains('active');
+          
+          // Cerrar todas las respuestas primero
+          document.querySelectorAll('.faq-question').forEach(q => {
+            q.classList.remove('active');
+          });
+          document.querySelectorAll('.faq-answer').forEach(a => {
+            a.style.display = 'none';
+          });
+          
+          // Abrir la respuesta actual si no estaba activa
+          if (!isActive) {
+            question.classList.add('active');
+            answer.style.display = 'block';
+          }
+        });
+      });
+      
+      // Cerrar al hacer clic fuera de una pregunta
+      document.addEventListener('click', (e) => {
+        if (!e.target.closest('.faq-item') && !e.target.classList.contains('faq-question')) {
+          document.querySelectorAll('.faq-question').forEach(question => {
+            question.classList.remove('active');
+            question.nextElementSibling.style.display = 'none';
+          });
+        }
+      });
+    });
+  </script>
+{% endblock %}
+
+{% block extra_js %}
+<!-- El script de funcionalidad ya está incluido en el bloque content -->
+{% endblock %}

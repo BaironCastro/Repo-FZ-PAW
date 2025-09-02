@@ -1,0 +1,244 @@
+:root{
+    /* 🎨 Colores principales */
+    --color-bg: #0e0e14;
+    --color-card: #2b2c34;
+    --color-accent: #ff007f;
+    --color-purple: #6a0dad;
+    --color-gold: #ffd700;
+    --color-text: #ffffff;
+
+    /* Paleta */
+    --si-primary: #6366f1;
+    --si-pink: #d63384;
+    --si-gray: #9ca3af;
+    --si-white: #fff;
+    --si-black: #000;
+}
+
+/* -----------------------------
+   Estructura base + fondo
+   ----------------------------- */
+html, body {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+}
+
+/* Usamos body como contenedor flexible para empujar el footer */
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+
+    /* Fondo animado (radial) -- background-size mayor para que la animación sea visible */
+    background: radial-gradient(circle at 30% 10%,
+                #ff007f 0%,
+                #6a0dad 40%,
+                var(--color-bg) 100%);
+    background-size: 200% 200%;
+    animation: backgroundMove 14s ease-in-out infinite;
+    font-family: 'Segoe UI', sans-serif;
+    color: var(--color-text);
+}
+
+/* área principal del documento para empujar footer */
+main{ flex: 1; padding: 20px; }
+
+/* -----------------------------
+   Keyframes del fondo
+   ----------------------------- */
+@keyframes backgroundMove {
+    0%   { background-position: 0% 0%; }
+    50%  { background-position: 100% 100%; }
+    100% { background-position: 0% 0%; }
+}
+
+@keyframes gradientBG {
+    0%{background-position:0% 50%}
+    50%{background-position:100% 50%}
+    100%{background-position:0% 50%}
+}
+
+/* -----------------------------
+   Card (form)
+   ----------------------------- */
+.card {
+    background: var(--color-card);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-radius: 14px;
+    padding: 20px;
+    max-width: 520px;    /* ancho un poco reducido */
+    margin: 28px auto;   /* centrado y separación vertical */
+    transition: transform .25s ease, box-shadow .25s ease;
+    background: linear-gradient(135deg, #af81eb, #000000, #ff007f); 
+    background-size: 400% 400%;
+    animation: borderGlow 6s ease infinite;
+}
+
+@keyframes borderGlow {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+
+/* leve elevación on hover */
+.card:hover{
+    transform: translateY(-6px);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.6);
+}
+
+/* card header */
+.card-header{
+    padding: 12px;
+    text-align: center;
+    margin-bottom: 14px;
+}
+.card-header h3{
+    margin: 0;
+    color: var(--color-text);
+    font-size: 2rem;
+    font-weight: 700;
+}
+
+/* -----------------------------
+   Formularios / inputs
+   ----------------------------- */
+form .form-control{
+    background-color: rgba(255,255,255,0.08);
+    border: 1px solid #ffd700;
+    color: var(--si-white);
+    padding: 8px 10px;
+    border-radius: 8px;
+    font-size: 0.95rem;
+}
+
+/* texto dentro de inputs (si quieres otro color) */
+form .form-control,
+form .form-control::placeholder {
+    color: #f3f3f3;
+}
+
+/* focus */
+form .form-control:focus{
+    outline: none;
+    border-color: var(--color-accent);
+    box-shadow: 0 0 8px #ff007f2e;
+    background-color: #ffffff;
+}
+
+/* Select claro (opciones blancas) */
+select.form-control{
+    background: #fff !important;
+    color: #000 !important;
+    border: 1px solid var(--color-gold);
+}
+
+/* -----------------------------
+   Etiquetas / espaciado
+   ----------------------------- */
+form label{
+    display:block;
+    margin-bottom:6px;
+    color: #ff008096;
+    font-size: 1rem;
+    font-weight: 600;
+}
+.mb-3{ margin-bottom: 0.6rem !important; } /* reduces space between fields */
+
+/* -----------------------------
+   Botones
+   ----------------------------- */
+.btn{
+    display:inline-block;
+    padding: 9px 14px;
+    border-radius: 10px;
+    font-weight: 700;
+    cursor:pointer;
+    border: none;
+    transition: transform .18s ease, box-shadow .18s ease, background .18s ease;
+}
+
+.btn-primary{
+    background: linear-gradient(90deg, var(--color-accent), var(--color-purple));
+    color: var(--si-white);
+    box-shadow: 0 6px 16px rgba(0,0,0,0.35);
+}
+.btn-primary:hover {
+    background: linear-gradient(to right, var(--color-gold), var(--si-pink));
+    color: var(--si-black);
+}
+
+.btn-outline-secondary{
+    background: transparent;
+    border: 1.5px solid var(--color-gold);
+    color: var(--si-gray);
+    padding: 9px 14px;
+    border-radius: 10px;
+}
+.btn-outline-secondary:hover{
+    background: var(--si-gray);
+    color: var(--si-white);
+}
+
+.btn-danger {
+    background: linear-gradient(135deg, #ff4f4f, #b30000);
+    color: var(--si-white);
+    border: none;
+    border-radius: 12px;
+    padding: 10px 18px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    box-shadow: 0 6px 14px rgba(179, 0, 0, 0.4);
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.3s ease;
+}
+
+/* Efecto de brillo animado */
+.btn-danger::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -50%;
+    width: 50%;
+    height: 100%;
+    background: rgba(255, 255, 255, 0.2);
+    transform: skewX(-25deg);
+    transition: left 0.5s ease;
+}
+
+.btn-danger:hover::before {
+    left: 150%;
+}
+
+.btn-danger:hover {
+    transform: scale(1.07);
+    background: linear-gradient(135deg, #ff6666, #cc0000);
+    box-shadow: 0 10px 20px rgba(179, 0, 0, 0.6);
+}
+
+
+/* footer básico para que no quede pegado */
+footer{
+    background: rgba(0,0,0,0.55);
+    color: #ddd;
+    padding: 18px;
+    text-align:center;
+}
+
+/* -----------------------------
+   Util: responsive
+   ----------------------------- */
+@media (max-width: 576px){
+    .card{ padding: 14px; margin: 18px; max-width: calc(100% - 36px); }
+    .card-header h3{ font-size: 1.05rem; }
+    .btn{ width: 100%; }
+}
+
+
+
+
+
+

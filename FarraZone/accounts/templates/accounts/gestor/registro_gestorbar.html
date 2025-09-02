@@ -1,0 +1,87 @@
+{% extends 'base-gestorBar.html' %}
+
+{% load crispy_forms_tags %}
+
+{% load static %}
+
+{% block content %}
+<link rel="stylesheet" href="{% static 'accounts/css/Gestor_Bar_css/registro_gestorbar.css' %}">
+<div class="container mt-0">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="text-center">Registro de Gestor de Bar</h3>
+                </div>
+                <div class="card-body">
+                    <form method="post" enctype="multipart/form-data">
+                        {% csrf_token %}
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <input type="text" name="{{ form.nombre_bar.name }}" class="form-control" placeholder="Nombre del Bar" {% if form.nombre_bar.value %}value="{{ form.nombre_bar.value }}"{% endif %} required>
+                                </div>
+                                <div class="mb-3">
+                                    <input type="text" name="{{ form.NIT.name }}" class="form-control" placeholder="NIT" {% if form.NIT.value %}value="{{ form.NIT.value }}"{% endif %} pattern="[0-9]{10}" required>
+                                </div>
+                                <div class="mb-3">
+                                    <input type="number" name="{{ form.valor_cover.name }}" class="form-control" placeholder="Valor del Cover" {% if form.valor_cover.value %}value="{{ form.valor_cover.value }}"{% endif %} min="0">
+                                </div>
+                                <div class="mb-3">
+                                    <select name="{{ form.codigo_vestimenta.name }}" class="form-select">
+                                        <option value="">Código de Vestimenta</option>
+                                        <option value="NO_APLICA" {% if form.codigo_vestimenta.value == 'NO_APLICA' %}selected{% endif %}>No aplica</option>
+                                        <option value="CASUAL" {% if form.codigo_vestimenta.value == 'CASUAL' %}selected{% endif %}>Casual</option>
+                                        <option value="SMART_CASUAL" {% if form.codigo_vestimenta.value == 'SMART_CASUAL' %}selected{% endif %}>Smart Casual</option>
+                                        <option value="FORMAL" {% if form.codigo_vestimenta.value == 'FORMAL' %}selected{% endif %}>Formal</option>
+                                        <option value="DEPORTIVO" {% if form.codigo_vestimenta.value == 'DEPORTIVO' %}selected{% endif %}>Deportivo</option>
+                                    </select>
+                                </div>
+                                <div class="mb-3">
+                                    <select name="{{ form.tipo_musica.name }}" class="form-select">
+                                        <option value="">Tipo de Música</option>
+                                        {% for choice in form.tipo_musica.field.choices %}
+                                            <option value="{{ choice.0 }}" {% if form.tipo_musica.value == choice.0 %}selected{% endif %}>{{ choice.1 }}</option>
+                                        {% endfor %}
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <input type="url" name="{{ form.pagina_web.name }}" class="form-control" placeholder="Página Web" {% if form.pagina_web.value %}value="{{ form.pagina_web.value }}"{% endif %}>
+                                </div>
+                                <div class="mb-3">
+                                    <textarea name="{{ form.descripcion.name }}" class="form-control" rows="3" placeholder="Descripción del Bar">{% if form.descripcion.value %}{{ form.descripcion.value }}{% endif %}</textarea>
+                                </div>
+                                <div class="mb-3">
+                                    <input type="text" name="{{ form.horario_bar.name }}" class="form-control" placeholder="Horario del Bar" {% if form.horario_bar.value %}value="{{ form.horario_bar.value }}"{% endif %}>
+                                </div>
+                                <div class="mb-3">
+                                    <input type="text" name="{{ form.direccion.name }}" class="form-control" placeholder="Dirección del Bar" {% if form.direccion.value %}value="{{ form.direccion.value }}"{% endif %} required>
+                                </div>
+                                <div class="mb-3">
+                                    <select name="{{ form.localidad.name }}" class="form-select" required>
+                                        <option value="">Localidad</option>
+                                        {% for choice in form.localidad.field.choices %}
+                                            <option value="{{ choice.0 }}" {% if form.localidad.value == choice.0 %}selected{% endif %}>{{ choice.1 }}</option>
+                                        {% endfor %}
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mt-3">
+                            {{ form.imagen_bar|as_crispy_field }}
+                        </div>
+                        <div class="mt-3">
+                            <div class="d-grid gap-2">
+                               <button type="submit" class="btn-completar">Completar Registro</button>
+                                <a href="{{ abandonar_registro_url }}" class="btn-secundario">Abandonar Registro</a>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

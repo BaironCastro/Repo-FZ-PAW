@@ -1,0 +1,53 @@
+/* Navbar / Top Bar */
+.top-bar {
+    position: relative;
+    z-index: 1000;
+    background-color: var(--secondary-color);
+    padding: 20px;
+}
+
+.logo {
+    max-width: 200px;
+}
+
+.logo-img {
+    max-height: 40px;
+    width: auto;
+}
+
+/* Social Icons */
+.social-icons {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    margin: 0 auto;
+    width: fit-content;
+}
+
+.social-icons a {
+    color: white;
+    font-size: 1.2rem;
+    transition: color 0.3s ease;
+}
+
+.social-icons a:hover {
+    color: var(--primary-color);
+}
+
+/* Botones de registro/login */
+.btn.register {
+    background-color: var(--primary-color);
+    color: white;
+}
+
+.btn.login {
+    background-color: transparent;
+    border: 1px solid var(--primary-color);
+    color: var(--primary-color);
+}
+
+.btn.register:hover,
+.btn.login:hover {
+    background-color: var(--primary-color);
+    color: white;
+}

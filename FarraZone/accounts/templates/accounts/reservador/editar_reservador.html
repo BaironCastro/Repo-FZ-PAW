@@ -1,0 +1,121 @@
+{% extends 'base-reservador.html' %}
+
+{% load crispy_forms_tags %}
+
+{% block title %}Editar Perfil de Reservador{% endblock %}
+
+{% load static %}
+
+{% block content %}
+<link rel="stylesheet" href="{% static 'accounts/css/Reservador_css/editar_reservador.css' %}">
+<div class="container mt-1">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card">
+                <div class="card-header text-light">
+                    <h3 class="text-center mb-0">Editar Perfil Reservador</h3>
+                </div>
+                <div class="card-body">
+                    <form method="post" class="needs-validation" novalidate>
+                        {% csrf_token %}
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Nombre</label>
+                                <input type="text" name="{{ usuario_form.nombre.name }}" 
+                                       class="form-control" 
+                                       placeholder="Ingresa tu nombre"
+                                       value="{{ usuario_form.nombre.value|default:'' }}"
+                                       required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Apellido</label>
+                                <input type="text" name="{{ usuario_form.apellido.name }}" 
+                                       class="form-control" 
+                                       placeholder="Ingresa tu apellido"
+                                       value="{{ usuario_form.apellido.value|default:'' }}"
+                                       required>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Nombre de Usuario</label>
+                                <p class="form-control-plaintext text-white">{{ usuario_form.instance.username }}</p>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Email</label>
+                                <p class="form-control-plaintext text-white">{{ usuario_form.instance.email }}</p>
+                            </div>
+                        </div>
+                        <div class="row text-red">
+                            <div class="col-12 mb-3">
+                                <label class="form-label">Celular</label>
+                                <input type="tel" name="{{ usuario_form.telefono.name }}" 
+                                       class="form-control" 
+                                       placeholder="Número de teléfono"
+                                       value="{{ usuario_form.telefono.value|default:'' }}"
+                                       required>
+                            </div>
+                        </div>
+
+                        <hr class="my-4">
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Fecha de Nacimiento</label>
+                                <p class="form-control-plaintext text-white">{{ reservador_form.get_fecha_nacimiento_formateada }}</p>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Sexo</label>
+                                <select name="{{ reservador_form.genero.name }}" class="form-control" required>
+                                    <option value="">Selecciona tu género</option>
+                                    {% for choice in reservador_form.genero.field.choices %}
+                                        <option value="{{ choice.0 }}" {% if choice.0 == reservador_form.genero.value %}selected{% endif %}>
+                                            {{ choice.1 }}
+                                        </option>
+                                    {% endfor %}
+                                </select>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Tipo de Documento</label>
+                                <p class="form-control-plaintext text-white">{{ reservador_form.instance.get_tipo_documento_display }}</p>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Número de Documento</label>
+                                <p class="form-control-plaintext text-white">{{ reservador_form.instance.documento }}</p>
+                            </div>
+                        </div>
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-primary">Guardar Cambios</button>
+                            <a href="{% url 'core:reservador_home' %}" class="btn btn-outline-secondary">Cancelar</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+
+{% block extra_js %}
+<script>
+    // Validación del formulario hola
+    (function () {
+        'use strict'
+        var forms = document.querySelectorAll('.needs-validation')
+        Array.prototype.slice.call(forms)
+            .forEach(function (form) {
+                form.addEventListener('submit', function (event) {
+                    if (!form.checkValidity()) {
+                        event.preventDefault()
+                        event.stopPropagation()
+                    }
+                    form.classList.add('was-validated')
+                }, false)
+            })
+    })()
+</script>
+{% endblock %}

@@ -1,0 +1,137 @@
+{% extends 'base-gestorBar.html' %}
+
+{% load crispy_forms_tags %}
+
+{% load static %}
+
+{% block content %}
+<link rel="stylesheet" href="{% static 'accounts/css/Gestor_Bar_css/editar_gestorbar.css' %}">
+<div class="container">
+    <div class="row justify-content-center mt-5">
+        <div class="col-md-8">
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="text-center">Editar Perfil de Bar</h3>
+                </div>
+                <div class="card-body">
+                    <form method="post" enctype="multipart/form-data">
+                        {% csrf_token %}
+                        
+                        <!-- Sección de imagen -->
+                        <div class="mb-3">
+                            <!-- Mostrar imagen actual si existe -->
+                            {% if gestor_form.instance.imagen_bar %}
+                                <div class="mb-3">
+                                    <img src="{{ gestor_form.instance.imagen_bar.url }}" 
+                                         class="img-fluid rounded" 
+                                         style="max-height: 100px; object-fit: cover;"
+                                         alt="Imagen del bar">
+                                </div>
+                            {% endif %}
+                            
+                            <!-- Campo para subir/actualizar imagen -->
+                            <div class="form-group">
+                                {{ gestor_form.imagen_bar.label_tag }}
+                                {{ gestor_form.imagen_bar }}
+                                {% if gestor_form.imagen_bar.help_text %}
+                                    <small class="form-text text-muted">{{ gestor_form.imagen_bar.help_text }}</small>
+                                {% endif %}
+                                {% if gestor_form.imagen_bar.errors %}
+                                    <div class="invalid-feedback d-block">
+                                        {{ gestor_form.imagen_bar.errors|striptags }}
+                                    </div>
+                                {% endif %}
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6">
+                                <!-- Datos del usuario -->
+                                <div class="mb-3">
+                                    <label class="form-label">Nombre</label>
+                                    <input type="text" name="{{ user_form.nombre.name }}" class="form-control-plaintext text-white" placeholder="Nombre" {% if user_form.nombre.value %}value="{{ user_form.nombre.value }}"{% endif %} required>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">Apellido</label>
+                                    <input type="text" name="{{ user_form.apellido.name }}" class="form-control-plaintext text-white" placeholder="Apellido" {% if user_form.apellido.value %}value="{{ user_form.apellido.value }}"{% endif %} required>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">Nombre de Usuario</label>
+                                    <input type="text" name="{{ user_form.username.name }}" class="form-control-plaintext text-white" placeholder="Nombre de Usuario" value="{{ user_form.username.value }}" readonly>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">Correo Electrónico</label>
+                                    <input type="email" name="{{ user_form.email.name }}" class="form-control-plaintext text-white" placeholder="Correo Electrónico" value="{{ user_form.email.value }}" readonly>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">Teléfono</label>
+                                    <input type="text" name="{{ user_form.telefono.name }}" class="form-control" placeholder="Teléfono" {% if user_form.telefono.value %}value="{{ user_form.telefono.value }}"{% endif %}>
+                                </div>
+                                <!-- NIT (solo lectura) -->
+                                <div class="mb-3">
+                                    <label class="form-label">NIT</label>
+                                    <input type="text" class="form-control-plaintext text-white" placeholder="NIT" value="{{ gestor_form.instance.NIT }}" readonly>
+                                </div>
+                            </div>
+                            <div class="col-md-6"> 
+                                <!-- Campos editables -->
+                                <div class="mb-3">
+                                    <label class="form-label">Nombre del Bar</label>
+                                    <input type="text" name="{{ gestor_form.nombre_bar.name }}" class="form-control-plaintext text-white" {% if gestor_form.nombre_bar.value %}value="{{ gestor_form.nombre_bar.value }}"{% endif %} required>
+                                </div>
+                                <div class="mb-3">
+                                    <input type="number" name="{{ gestor_form.valor_cover.name }}" class="form-control" placeholder="Valor del Cover" {% if gestor_form.valor_cover.value %}value="{{ gestor_form.valor_cover.value }}"{% endif %} min="0">
+                                </div>
+                                <div class="mb-3">
+                                    <select name="{{ gestor_form.codigo_vestimenta.name }}" class="form-select">
+                                        <option value="">Código de Vestimenta</option>
+                                        <option value="NO_APLICA" {% if gestor_form.codigo_vestimenta.value == 'NO_APLICA' %}selected{% endif %}>No aplica</option>
+                                        <option value="CASUAL" {% if gestor_form.codigo_vestimenta.value == 'CASUAL' %}selected{% endif %}>Casual</option>
+                                        <option value="SMART_CASUAL" {% if gestor_form.codigo_vestimenta.value == 'SMART_CASUAL' %}selected{% endif %}>Smart Casual</option>
+                                        <option value="FORMAL" {% if gestor_form.codigo_vestimenta.value == 'FORMAL' %}selected{% endif %}>Formal</option>
+                                        <option value="DEPORTIVO" {% if gestor_form.codigo_vestimenta.value == 'DEPORTIVO' %}selected{% endif %}>Deportivo</option>
+                                    </select>
+                                </div>
+                                <div class="mb-3">
+                                    <select name="{{ gestor_form.tipo_musica.name }}" class="form-select">
+                                        <option value="">Tipo de Música</option>
+                                        {% for choice in gestor_form.tipo_musica.field.choices %}
+                                            <option value="{{ choice.0 }}" {% if gestor_form.tipo_musica.value == choice.0 %}selected{% endif %}>{{ choice.1 }}</option>
+                                        {% endfor %}
+                                    </select>
+                                </div>
+                                <div class="mb-3">
+                                    <input type="url" name="{{ gestor_form.pagina_web.name }}" class="form-control" placeholder="Página Web" {% if gestor_form.pagina_web.value %}value="{{ gestor_form.pagina_web.value }}"{% endif %}>
+                                </div>
+                                <div class="mb-3">
+                                    <textarea name="{{ gestor_form.descripcion.name }}" class="form-control" rows="3" placeholder="Descripción del Bar">{% if gestor_form.descripcion.value %}{{ gestor_form.descripcion.value }}{% endif %}</textarea>
+                                </div>
+                                <div class="mb-3">
+                                    <input type="text" name="{{ gestor_form.horario_bar.name }}" class="form-control" placeholder="Horario del Bar" {% if gestor_form.horario_bar.value %}value="{{ gestor_form.horario_bar.value }}"{% endif %}>
+                                </div>
+                                <div class="mb-3">
+                                    <input type="text" name="{{ gestor_form.direccion.name }}" class="form-control" placeholder="Dirección" {% if gestor_form.direccion.value %}value="{{ gestor_form.direccion.value }}"{% endif %} required>
+                                </div>
+                                <div class="mb-3">
+                                    <select name="{{ gestor_form.localidad.name }}" class="form-select" required>
+                                        <option value="">Localidad</option>
+                                        {% for choice in gestor_form.localidad.field.choices %}
+                                            <option value="{{ choice.0 }}" {% if gestor_form.localidad.value == choice.0 %}selected{% endif %}>{{ choice.1 }}</option>
+                                        {% endfor %}
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mt-3">
+                            <div class="d-grid gap-2">
+                                <button type="submit" class="btn btn-primary">Guardar Cambios</button>
+                                <a href="{% url 'accounts:editar_perfil_gestor' %}" class="btn btn-secondary">Cancelar</a>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
